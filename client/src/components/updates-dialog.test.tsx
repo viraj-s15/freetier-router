@@ -55,7 +55,7 @@ describe('desktop update checks', () => {
     await render(unsupported)
     expect(fetchMock).toHaveBeenCalledWith('/api/update/check', expect.any(Object))
     expect(document.body.textContent).toContain('Update available')
-    expect(document.querySelector('a[href="https://github.com/tashfeenahmed/freellmapi/releases/latest"]')).not.toBeNull()
+    expect(document.querySelector('a[href="https://github.com/viraj-s15/freetier-router/releases/latest"]')).not.toBeNull()
     expect(document.body.textContent).not.toContain('Checking…')
   })
 
