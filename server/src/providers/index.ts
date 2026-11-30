@@ -10,6 +10,8 @@ import { LinkupProvider } from './linkup.js';
 import { ParallelProvider } from './parallel.js';
 import { KeenableProvider } from './keenable.js';
 import { OutcrawlProvider } from './outcrawl.js';
+import { TinyFishProvider } from './tinyfish.js';
+import { LlmKiwiProvider } from './llmkiwi.js';
 import { KeylessDecisionProvider } from './decision-only.js';
 import { CloudflareProvider } from './cloudflare.js';
 import { AIHordeProvider } from './aihorde.js';
@@ -17,6 +19,7 @@ import { ModelScopeProvider } from './modelscope.js';
 import { PollinationsProvider } from './pollinations.js';
 import { ZhipuProvider } from './zhipu.js';
 import { PuterProvider } from './puter.js';
+import { NutrientProvider } from './nutrient.js';
 import { SailProvider } from './sail.js';
 import { AclideProvider } from './aclide.js';
 import { SpekaProvider } from './speka.js';
@@ -34,6 +37,7 @@ import { JamaiProvider } from './jamai.js';
 import { NabhProvider } from './nabh.js';
 import { ZroProvider } from './zro.js';
 import { NovaiProvider } from './novai.js';
+import { ApifyProvider } from './apify.js';
 import { FreeInferenceProvider } from './freeinference.js';
 import { FreeModelProvider } from './freemodel.js';
 import { ElectronHubProvider } from './electronhub.js';
@@ -50,6 +54,7 @@ import { TypecastProvider, CartesiaProvider } from './voice-gateways.js';
 import { SilvrProvider } from './silvr.js';
 import { FreeTtsProvider } from './freetts.js';
 import { FreeAiProvider } from './freeai.js';
+import { RoboflowProvider } from './roboflow.js';
 import { BlazeProvider } from './blaze.js';
 import { LucidityProvider } from './lucidity.js';
 import { AirforceProvider } from './airforce.js';
@@ -75,6 +80,9 @@ function register(provider: BaseProvider) {
 register(new GoogleProvider({ timeoutMs: 60_000 }));
 register(new KeylessDecisionProvider('halx', 'HAL-X'));
 register(new KeylessDecisionProvider('aisense', 'AI SENSE'));
+register(new KeylessDecisionProvider('classifierdev', 'classifier.dev'));
+register(new KeylessDecisionProvider('tanod', 'Tanod'));
+register(new NutrientProvider());
 
 // Groq - OpenAI-compatible
 register(new OpenAICompatProvider({
@@ -114,6 +122,7 @@ register(new JamaiProvider());
 register(new NabhProvider());
 register(new ZroProvider());
 register(new NovaiProvider());
+register(new ApifyProvider());
 register(new FreeInferenceProvider());
 register(new FreeModelProvider());
 register(new BeatApiProvider());
@@ -146,6 +155,7 @@ register(new SilvrProvider());
 register(new FreeTtsProvider());
 register(new FreeAiProvider());
 register(new BlazeProvider());
+register(new RoboflowProvider());
 // Five more OpenAI-compatible gateways. Each pins the response model to the
 // requested route (502 on substitution); rows stay in the hosted catalog.
 register(new LucidityProvider());
@@ -213,6 +223,24 @@ register(new OpenAICompatProvider({
   name: 'cheapllm.shop',
   baseUrl: 'https://cheapllm.shop/v1',
   timeoutMs: 180_000,
+}));
+
+// LLM.kiwi - free plan serves `auto` and `hrllm` (see llmkiwi.ts for the key
+// check). Model rows live in the hosted catalog.
+register(new LlmKiwiProvider());
+
+// TokenReply - OpenAI-compatible relay (https://api.tokenreply.com/v1). Its one
+// roster mixes free, trial and paid models, so only live-verified free ids go
+// in the hosted catalog (no migration seed). Some free ids answer 403
+// access_denied unless the account has linked Discord. GET /v1/models answers
+// 401 with no key or a bad key, so the default validation probe is meaningful
+// and free. Several free routes are reasoning models (5-7s for a one-word
+// answer on 2026-11-23), so allow 60s.
+register(new OpenAICompatProvider({
+  platform: 'tokenreply',
+  name: 'TokenReply',
+  baseUrl: 'https://api.tokenreply.com/v1',
+  timeoutMs: 60_000,
 }));
 
 // AMD Radeon Cloud TokenFactory — the shared Model API is OpenAI-compatible
@@ -297,6 +325,7 @@ register(new ParallelProvider());
 // Keyless: public endpoint by default, the keyed endpoint with a real key.
 register(new KeenableProvider());
 register(new OutcrawlProvider());
+register(new TinyFishProvider());
 
 // Cloudflare Workers AI - OpenAI-compatible endpoint (key = "account_id:token")
 register(new CloudflareProvider());

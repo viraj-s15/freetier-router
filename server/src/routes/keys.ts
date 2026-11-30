@@ -12,9 +12,16 @@ import { encrypt, decrypt, maskKey } from '../lib/crypto.js';
 import { parseKeysFromFile, stripJsoncComments, stripTrailingCommas } from '../lib/key-parser.js';
 import { assessProviderUrl } from '../lib/url-guard.js';
 import { budgetInputSchema } from '../lib/budget-input.js';
-import { verifyCredentials, recordReauthFailure, clearReauthFailures } from '../services/auth.js';
+import {
+  verifyCredentials,
+  recordReauthFailure,
+  clearReauthFailures,
+  isSessionRecentlyReauthenticated,
+  type SessionUser,
+} from '../services/auth.js';
 import { getActiveCooldownsForKeys, clearCooldownsForKey, clearApinexCheckinCooldownsForKey } from '../services/ratelimit.js';
 import { getMonthlyBudgetCaps, getMonthlyUsage, nextMonthResetAt } from '../services/key-budget.js';
+import { visibleHealthError } from '../services/health.js';
 import { resolveCustomEndpointKey, customEndpointKeyIds, siblingEndpointKeyId, endpointHasCredential, normalizeGroupLabel, setCustomEndpointGroup } from '../services/custom-endpoint.js';
 import { registerCustomModels, registerCustomChatModels } from '../services/custom-model-register.js';
 import { registerCustomMediaModel } from '../services/custom-media-register.js';
@@ -78,6 +85,7 @@ const PLATFORMS = [
   'nabh',
   'zro',
   'novai',
+  'apify',
   'varosity',
   'speechflow',
   'meldport',
@@ -87,6 +95,7 @@ const PLATFORMS = [
   'silvr',
   'freetts',
   'freeinference',
+  'roboflow',
   'freemodel',
   'beatapi',
   'apinex',
@@ -95,13 +104,16 @@ const PLATFORMS = [
   'serpsearch',
   'brave',
   'outcrawl',
+  'tinyfish',
   'halx',
   'aisense',
+  'classifierdev',
+  'nutrient', 'tanod',
   'freeai',
   'google', 'groq', 'cerebras', 'sail', 'electronhub', 'experiential', 'router9', 'septor', 'clod', 'speechify', 'blaze', 'lucidity', 'airforce', 'dreamprompting', 'waterfall', 'logfare', 'bai', 'radeon', 'nvidia', 'mistral',
   'openrouter', 'cohere', 'tavily', 'exa', 'firecrawl', 'linkup', 'parallel', 'keenable', 'cloudflare', 'zhipu', 'ollama',
   'kilo', 'pollinations', 'llm7', 'huggingface', 'opencode', 'ovh', 'agnes', 'reka', 'siliconflow',
-  'routeway', 'bazaarlink', 'ainative', 'aion', 'anyapi', 'powertokens', 'cheapllm', 'puter', 'requesty', 'navy', 'nara', 'sealion', 'orcarouter', 'unorouter', 'xkiro', 'modelscope',
+  'routeway', 'bazaarlink', 'ainative', 'aion', 'anyapi', 'powertokens', 'cheapllm', 'llmkiwi', 'tokenreply', 'puter', 'requesty', 'navy', 'nara', 'sealion', 'orcarouter', 'unorouter', 'xkiro', 'modelscope',
   'qianfan', 'volcengine', 'longcat', 'xfyun', 'aihorde', 'custom',
 ] as const;
 
@@ -489,12 +501,17 @@ keysRouter.get('/', (_req: Request, res: Response) => {
     // month" instead of only the cap (OpenRouter's GET /api/v1/key returns
     // limit_remaining for the same reason).
     const monthlyUsage = getMonthlyUsage(Number(row.id));
+    const provider = resolveProvider(row.platform);
+    const apiUrl = row.platform === 'custom'
+      ? (row.base_url ?? null)
+      : (provider?.getApiBaseUrl(realKey) ?? null);
     return {
       id: row.id,
       platform: row.platform,
       label: row.label,
       maskedKey,
       baseUrl: row.base_url ?? null,
+      apiUrl,
       // Optional custom-endpoint group label (#1176); null = legacy single
       // "Custom" group.
       groupLabel: row.group_label ?? null,
@@ -519,6 +536,11 @@ keysRouter.get('/', (_req: Request, res: Response) => {
       // unexplained "unchecked". modelsAvailable says whether this install has
       // any of the provider's models to serve that first request with.
       autoHealthCheck: resolveProvider(row.platform)?.supportsKeyValidation !== false,
+      // #1545: why it is never checked, so the dashboard can explain it in
+      // neutral copy ("can't check without spending quota") instead of red.
+      ...(resolveProvider(row.platform)?.keyCheckUnavailableReason
+        ? { keyCheckUnavailable: resolveProvider(row.platform)!.keyCheckUnavailableReason! }
+        : {}),
       // Search keys serve engines, not models, so they never count as missing models.
       ...(resolveProvider(row.platform)?.supportsKeyValidation === false && !isSearchPlatform(row.platform)
         ? { modelsAvailable: modelCountFor(row.platform) }
@@ -536,7 +558,8 @@ keysRouter.get('/', (_req: Request, res: Response) => {
       // Null = never verified. Exposed so the dashboard can say which it is;
       // it changes no routing.
       verificationBasis: row.verification_basis ?? null,
-      lastHealthError: row.last_health_error ?? null,
+      // #1545: never a stale probe error for a provider that is not probed.
+      lastHealthError: visibleHealthError(row.platform, row.base_url, row.last_health_error),
       // The model_id list this key is limited to; null = serves everything (#657).
       modelScope: scope ? [...scope] : null,
       // The per-key proxy override with its password masked (#590). '' = no
@@ -625,7 +648,19 @@ function skipsReauth(req: Request): boolean {
 // otherwise the response has been sent.
 function passesReauth(req: Request, res: Response, action: string): boolean {
   if (skipsReauth(req)) return true;
-  const user = (req as any).user as { userId: number; email: string };
+  const user = (req as any).user as SessionUser;
+  // #2008: OIDC sessions can step-up re-authenticate with the IdP (prompt=login,
+  // max_age=60) for a 5-minute window instead of re-entering a local password.
+  if (isSessionRecentlyReauthenticated(user)) return true;
+  if (!user.hasLocalPassword && user.authSource === 'oidc') {
+    res.status(403).json({
+      error: {
+        message: `SSO re-verification required to ${action}`,
+        type: 'oidc_reauth_required',
+      },
+    });
+    return false;
+  }
   const password = req.headers['x-reauth-password'] as string | undefined;
   if (!password) {
     res.status(403).json({ error: { message: `Password verification required to ${action}`, type: 'authentication_error' } });
@@ -1096,6 +1131,10 @@ async function registerImportedModels(
         dimensions,
         maxInputTokens: null,
         quotaLabel: 'custom endpoint',
+        // No rate-limit windows here on purpose: a bulk key import has no
+        // per-model limit input, and omitting them leaves whatever an operator
+        // configured through POST /api/embeddings/custom intact instead of
+        // silently resetting it to unlimited.
       });
       registered++;
     } catch (err: any) {

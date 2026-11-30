@@ -60,7 +60,16 @@
     "emailChanged": "A yí ìmẹ́lì padà.",
     "passwordReset": "A tún ọ̀rọ̀ aṣínà ṣe. Jọ̀wọ́ wọlé.",
     "resetCodeDockerHint": "Ṣé o ń lo Docker? Kóòdù náà wà nínú ìwé ìṣẹ̀lẹ̀ kọ́ntéènà: docker logs <container>.",
-    "desktopSessionFailed": "Dáṣíbọ́ọ̀dù kò lè wọlé sí olùpèsè agbègbè. Pa FreeTier Router, kí o sì tún ṣí i."
+    "desktopSessionFailed": "Dáṣíbọ́ọ̀dù kò lè wọlé sí olùpèsè agbègbè. Pa FreeTier Router, kí o sì tún ṣí i.",
+    "signInWithSso": "Sign in with {provider}",
+    "orContinueWithPassword": "or continue with email",
+    "reverifyWithSso": "Re-verify with {provider}",
+    "oidcReauthHint": "Confirm your identity with {provider} to access plaintext keys.",
+    "oidcReauthSuccess": "Identity verified for the next 5 minutes.",
+    "oidcErrorNotAllowed": "Your account is not permitted to sign in to this dashboard.",
+    "oidcErrorUnverifiedEmail": "Your identity provider must verify your email address before signing in.",
+    "oidcErrorNoAccount": "No matching account exists and automatic account creation is disabled.",
+    "oidcErrorFailed": "Single sign-on failed. Please try again."
   },
   "common": {
     "save": "Fipamọ",
@@ -171,7 +180,12 @@
     "updateNow": "Ṣe ìmúdójúìwọ̀n báyìí",
     "updatingContainer": "Ń fa àwòrán tuntun ó sì ń tún bẹ̀rẹ̀. Ojú-ìwé yìí yóò tún gbé nígbà tí FreeTier Router bá padà.",
     "updateNowFailed": "Olùmúdójúìwọ̀n kò gba ìbéèrè náà. Ṣàyẹ̀wò pé àpótí watchtower ń ṣiṣẹ́.",
-    "updateNowTimeout": "FreeTier Router kò tíì tún bẹ̀rẹ̀ lẹ́yìn ìṣẹ́jú 5. Ṣàyẹ̀wò àkọsílẹ̀ àpótí watchtower."
+    "updateNowTimeout": "FreeTier Router kò tíì tún bẹ̀rẹ̀ lẹ́yìn ìṣẹ́jú 5. Ṣàyẹ̀wò àkọsílẹ̀ àpótí watchtower.",
+    "injectSystemDate": "System date in prompt",
+    "injectSystemDateHelp": "Prepend today’s UTC date (YYYY-MM-DD) to the system prompt so models query web search for current information. Skipped if the caller already includes a date. Off or Web search is recommended to preserve prompt caching.",
+    "injectSystemDateOff": "Off",
+    "injectSystemDateWebSearch": "Web search",
+    "injectSystemDateAlways": "Always"
   },
   "models": {
     "title": "Awọn awoṣe",
@@ -301,7 +315,8 @@
     "keySelection": "Yíyan kọ́kọ́rọ́",
     "keySelectionAuto": "Aládàáṣe",
     "keySelectionLeastRemaining": "Èyí tó kù jù",
-    "keySelectionHint": "Bí a ṣe ń yan láàrin àwọn kọ́kọ́rọ́ púpọ̀ ti olùpèsè kan náà. Aládàáṣe ń pa ìyípo tó wà lọ́wọ́ mọ́; Èyí tó kù jù ń tò àwọn kọ́kọ́rọ́ nípa ìwọ̀n tí a rí, ó sì kọ́kọ́ gbìyànjú èyí tó ní ìwọ̀n tó pọ̀ jù tó kù.",
+    "keySelectionRoundRobin": "Ní ìyípo",
+    "keySelectionHint": "Bí a ṣe ń yan láàrin àwọn kọ́kọ́rọ́ púpọ̀ ti olùpèsè kan náà. Aládàáṣe ń pa ìyípo tó wà lọ́wọ́ mọ́; Èyí tó kù jù ń tò àwọn kọ́kọ́rọ́ nípa ìwọ̀n tí a rí, ó sì kọ́kọ́ gbìyànjú èyí tó ní ìwọ̀n tó pọ̀ jù tó kù. Ní ìyípo ń lo àwọn kọ́kọ́rọ́ lẹ́sẹẹsẹ, ìbéèrè kan fún ọ̀kọ̀ọ̀kan.",
     "cooldownCeiling": "Àkókò ìtura aládàáni tó gùn jù",
     "cooldownCeilingHint": "Ó ń dín bí àwọn àròjinlẹ̀ olùdarí fúnra rẹ̀ ṣe lè fi kọ́kọ́rọ́ àti àwòṣe tó ń kùnà sílẹ̀ pẹ́ tó kù. Àtẹ̀gùn sábà máa ń gòkè ní ìṣẹ́jú 2, ìṣẹ́jú 10, wákàtí 1, wákàtí 24, àwọn àṣìṣe kírẹ́dítì tàbí ìpele sì máa ń fi sílẹ̀ fún ọjọ́ kan. A kì í dín àkókò ìgbìyànjú tuntun tí olùpèsè sọ kù láé.",
     "cooldownCeilingDefault": "Àìyípadà (títí dé wákàtí 24)",
@@ -489,6 +504,9 @@
     "customDisplayNameOptional": "iyan",
     "customFamily": "Idile",
     "customFamilyPlaceholder": "aseku to awoṣe id",
+    "customEmbeddingInputType": "Input type",
+    "customEmbeddingInputTypeUnset": "Not specified",
+    "customEmbeddingInputTypeNone": "None (symmetric)",
     "customApiKey": "API bọtini",
     "customCapabilities": "Awọn agbara",
     "addModel": "Fi awoṣe kun",
@@ -561,6 +579,7 @@
     "lastWorkedHint": "Last worked: {when}",
     "lastWorkedNever": "Has not served a request or passed a check yet",
     "noAutoCheckHint": "Olùpèsè yìí kò gba àyẹ̀wò kọ́kọ́rọ́ aládàáṣe láàyè. Kọ́kọ́rọ́ náà yóò dára lẹ́yìn tí ó bá sin ìbéèrè àkọ́kọ́ rẹ̀.",
+    "noAutoCheckQuotaHint": "Olùpèsè yìí kò lè ṣàyẹ̀wò kọ́kọ́rọ́ láìná ìpín lílò, nítorí náà kọ́kọ́rọ́ náà yóò wà láìṣàyẹ̀wò títí yóò fi sìn ìbéèrè àkọ́kọ́ rẹ̀. Kò sí ìṣòro kankan pẹ̀lú kọ́kọ́rọ́ náà.",
     "noModelsYetHint": "Àkójọ rẹ kò tíì ní àwòṣe kankan láti ọ̀dọ̀ olùpèsè yìí, nítorí náà kò sí nǹkan tí yóò sìn.",
     "proxyEnvHintBefore": "Tun Configurable nipasẹ awọn",
     "proxyEnvHintAfter": "oniyipada ayika (mu ṣaaju). Fi òfo silẹ lati mu ṣiṣẹ. Awọn apẹẹrẹ:",
@@ -999,7 +1018,8 @@
     "tokMax": "Iye ti o ga julọ ti {tokens}",
     "emptyTitle": "Ko si awọn awoṣe ifibọ sibẹsibẹ",
     "emptyDesc": "Awọn idile ifibọ han nibi ni kete ti o ba ṣafikun bọtini olupese ti o ṣe atilẹyin awọn ifibọ.",
-    "dragToReorder": "Fa lati tunto olupese"
+    "dragToReorder": "Fa lati tunto olupese",
+    "inputTypeTitle": "Asymmetric embedding model: this side of the vector space is sent as input_type."
   },
   "fusion": {
     "title": "Iparapọ",
@@ -1234,7 +1254,8 @@
       "hermes": "Aṣojú Nous Research tí ó ń mú ara rẹ̀ dára síi, pẹ̀lú ìrántí tí ó wà pẹ́ àti àwọn ọgbọ́n, nínú terminal tàbí lórí àwọn ìṣàfilọ́lẹ̀ ìfọ̀rọ̀wérọ̀.",
       "pi": "Aṣojú terminal kékeré tí o ń ṣe àtúnṣe rẹ̀ pẹ̀lú àwọn àfikún, ọgbọ́n àti àwọn àpẹẹrẹ ìtọ́sọ́nà tìrẹ.",
       "reasonix": "Aṣojú kíkọ kóòdù lórí terminal tí a kọ́ fún DeepSeek, tí a gbé ka prefix caching kí àwọn ìgbà pípẹ́ lè máa jẹ́ olówó pọ́ọ́kú.",
-      "zcode": "Z.ai's coding agent for its GLM models, speaking any OpenAI-compatible endpoint through a provider registry."
+      "zcode": "Z.ai's coding agent for its GLM models, speaking any OpenAI-compatible endpoint through a provider registry.",
+      "zero": "Aṣojú kíkọ kóòdù lórí terminal abẹ́lé pẹ̀lú ìgbà pípẹ́, àṣẹ, àti olùpèsè èyíkéyìí tó bá OpenAI mu."
     }
   },
   "update": {

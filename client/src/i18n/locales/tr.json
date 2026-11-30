@@ -60,7 +60,16 @@
     "emailChanged": "E-posta değiştirildi.",
     "passwordReset": "Şifre sıfırlandı. Lütfen giriş yapın.",
     "resetCodeDockerHint": "Docker içinde mi çalışıyor? Kod konteyner günlüğündedir: docker logs <container>.",
-    "desktopSessionFailed": "Kontrol paneli yerel sunucuya giriş yapamadı. FreeTier Router uygulamasını kapatıp yeniden açın."
+    "desktopSessionFailed": "Kontrol paneli yerel sunucuya giriş yapamadı. FreeTier Router uygulamasını kapatıp yeniden açın.",
+    "signInWithSso": "{provider} ile oturum aç",
+    "orContinueWithPassword": "veya e-posta ile devam et",
+    "reverifyWithSso": "{provider} ile yeniden doğrula",
+    "oidcReauthHint": "Düz metin anahtarlara erişmek için kimliğini {provider} ile doğrula.",
+    "oidcReauthSuccess": "Kimlik önümüzdeki 5 dakika için doğrulandı.",
+    "oidcErrorNotAllowed": "Hesabının bu panoda oturum açma izni yok.",
+    "oidcErrorUnverifiedEmail": "Oturum açmadan önce kimlik sağlayıcın e-posta adresini doğrulamalıdır.",
+    "oidcErrorNoAccount": "Eşleşen bir hesap yok ve otomatik hesap oluşturma kapalı.",
+    "oidcErrorFailed": "Tek oturum açma başarısız oldu. Lütfen tekrar dene."
   },
   "common": {
     "save": "Kaydet",
@@ -171,7 +180,12 @@
     "updateNow": "Şimdi güncelle",
     "updatingContainer": "Yeni imaj çekiliyor ve yeniden başlatılıyor. FreeTier Router geri geldiğinde bu sayfa yenilenecek.",
     "updateNowFailed": "Güncelleyici isteği kabul etmedi. watchtower konteynerinin çalıştığından emin olun.",
-    "updateNowTimeout": "FreeTier Router 5 dakika sonra hâlâ yeniden başlamadı. watchtower konteynerinin günlüklerine bakın."
+    "updateNowTimeout": "FreeTier Router 5 dakika sonra hâlâ yeniden başlamadı. watchtower konteynerinin günlüklerine bakın.",
+    "injectSystemDate": "System date in prompt",
+    "injectSystemDateHelp": "Prepend today’s UTC date (YYYY-MM-DD) to the system prompt so models query web search for current information. Skipped if the caller already includes a date. Off or Web search is recommended to preserve prompt caching.",
+    "injectSystemDateOff": "Off",
+    "injectSystemDateWebSearch": "Web search",
+    "injectSystemDateAlways": "Always"
   },
   "models": {
     "title": "Modeller",
@@ -301,7 +315,8 @@
     "keySelection": "Anahtar seçimi",
     "keySelectionAuto": "Otomatik",
     "keySelectionLeastRemaining": "En az kalan",
-    "keySelectionHint": "Aynı sağlayıcıdaki birden çok anahtar arasında nasıl seçim yapılacağı. Otomatik mevcut sırayı korur; En az kalan, anahtarları gözlenen kotaya göre sıralar ve en çok kotası kalanı önce dener.",
+    "keySelectionRoundRobin": "Sırayla",
+    "keySelectionHint": "Aynı sağlayıcıdaki birden çok anahtar arasında nasıl seçim yapılacağı. Otomatik mevcut sırayı korur; En az kalan, anahtarları gözlenen kotaya göre sıralar ve en çok kotası kalanı önce dener. Sırayla, anahtarları her birine bir istek düşecek şekilde sırayla kullanır.",
     "cooldownCeiling": "En uzun otomatik bekleme süresi",
     "cooldownCeilingHint": "Yönlendiricinin kendi tahminleri nedeniyle başarısız bir anahtar-model çiftini en fazla ne kadar süre devre dışı bırakabileceğini sınırlar. Süre normalde 2 dk, 10 dk, 1 sa ve 24 sa olarak artar; kredi veya kademe hatalarında bir gün devre dışı kalır. Sağlayıcının belirttiği yeniden deneme süreleri asla kısaltılmaz.",
     "cooldownCeilingDefault": "Varsayılan (en fazla 24 sa)",
@@ -489,6 +504,9 @@
     "customDisplayNameOptional": "isteğe bağlı",
     "customFamily": "Aile",
     "customFamilyPlaceholder": "varsayılan olarak model kimliği kullanılır",
+    "customEmbeddingInputType": "Giriş türü",
+    "customEmbeddingInputTypeUnset": "Belirtilmemiş",
+    "customEmbeddingInputTypeNone": "Yok (simetrik)",
     "customApiKey": "API anahtarı",
     "customCapabilities": "Yetenekler",
     "addModel": "Model ekle",
@@ -561,6 +579,7 @@
     "lastWorkedHint": "Son çalışma: {when}",
     "lastWorkedNever": "Henüz bir istek karşılamadı ve kontrolden geçmedi",
     "noAutoCheckHint": "Bu sağlayıcı otomatik anahtar kontrollerine izin vermiyor. Anahtar ilk isteğini karşıladıktan sonra sağlıklı olur.",
+    "noAutoCheckQuotaHint": "Bu sağlayıcı kota harcamadan bir anahtarı kontrol edemez; bu yüzden anahtar ilk isteğini karşılayana kadar kontrol edilmemiş olarak kalır. Anahtarda bir sorun yok.",
     "noModelsYetHint": "Kataloğunuzda henüz bu sağlayıcıdan model yok, bu yüzden karşılayacağı bir istek yok.",
     "proxyEnvHintBefore": "Ayrıca ",
     "proxyEnvHintAfter": " ortam değişkeniyle yapılandırılabilir (önceliklidir). Devre dışı bırakmak için boş bırakın. Örnekler:",
@@ -999,7 +1018,8 @@
     "tokMax": "maks. {tokens} token",
     "emptyTitle": "Henüz gömme modeli yok",
     "emptyDesc": "Gömmeleri destekleyen bir sağlayıcı anahtarı eklediğinizde gömme aileleri burada görünür.",
-    "dragToReorder": "Sağlayıcıyı yeniden sıralamak için sürükleyin"
+    "dragToReorder": "Sağlayıcıyı yeniden sıralamak için sürükleyin",
+    "inputTypeTitle": "Asimetrik gömme modeli: vektör uzayının bu tarafı input_type olarak gönderilir."
   },
   "fusion": {
     "title": "Füzyon",
@@ -1234,7 +1254,8 @@
       "hermes": "Nous Research'ün kendini geliştiren ajanı; kalıcı bellek ve becerilerle, terminalde ya da sohbet uygulamalarında.",
       "pi": "Kendi uzantılarınız, becerileriniz ve istem şablonlarınızla şekillendirdiğiniz minimal bir terminal ajanı.",
       "reasonix": "DeepSeek için geliştirilmiş bir terminal kodlama ajanı; uzun oturumlar ucuz kalsın diye önek önbelleği etrafında kurulmuştur.",
-      "zcode": "Z.ai'nin GLM modelleri için kodlama ajanı; sağlayıcı kaydıyla herhangi bir OpenAI uyumlu uç noktaya bağlanır."
+      "zcode": "Z.ai'nin GLM modelleri için kodlama ajanı; sağlayıcı kaydıyla herhangi bir OpenAI uyumlu uç noktaya bağlanır.",
+      "zero": "Kalıcı oturumlar, izinler ve OpenAI uyumlu herhangi bir sağlayıcıyla çalışan yerel bir terminal kodlama ajanı."
     }
   },
   "update": {

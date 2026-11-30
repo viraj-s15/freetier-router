@@ -60,7 +60,16 @@
     "emailChanged": "ઈમેલ સફળતાપૂર્વક બદલાયો.",
     "passwordReset": "પાસવર્ડ રીસેટ થયો. કૃપા કરી સાઇન ઇન કરો.",
     "resetCodeDockerHint": "Docker માં ચલાવો છો? કોડ કન્ટેનર લોગમાં છે: docker logs <container>.",
-    "desktopSessionFailed": "ડેશબોર્ડ લોકલ સર્વરમાં સાઇન ઇન કરી શક્યું નથી. FreeTier Router બંધ કરીને ફરીથી ખોલો."
+    "desktopSessionFailed": "ડેશબોર્ડ લોકલ સર્વરમાં સાઇન ઇન કરી શક્યું નથી. FreeTier Router બંધ કરીને ફરીથી ખોલો.",
+    "signInWithSso": "Sign in with {provider}",
+    "orContinueWithPassword": "or continue with email",
+    "reverifyWithSso": "Re-verify with {provider}",
+    "oidcReauthHint": "Confirm your identity with {provider} to access plaintext keys.",
+    "oidcReauthSuccess": "Identity verified for the next 5 minutes.",
+    "oidcErrorNotAllowed": "Your account is not permitted to sign in to this dashboard.",
+    "oidcErrorUnverifiedEmail": "Your identity provider must verify your email address before signing in.",
+    "oidcErrorNoAccount": "No matching account exists and automatic account creation is disabled.",
+    "oidcErrorFailed": "Single sign-on failed. Please try again."
   },
   "common": {
     "save": "સાચવો",
@@ -171,7 +180,12 @@
     "updateNow": "હમણાં અપડેટ કરો",
     "updatingContainer": "નવી ઇમેજ ખેંચી રહ્યા છીએ અને ફરી શરૂ કરી રહ્યા છીએ. FreeTier Router પાછું આવે ત્યારે આ પેજ ફરી લોડ થશે.",
     "updateNowFailed": "અપડેટરે વિનંતી સ્વીકારી નહીં. watchtower કન્ટેનર ચાલુ છે કે નહીં તે તપાસો.",
-    "updateNowTimeout": "5 મિનિટ પછી પણ FreeTier Router ફરી શરૂ થયું નથી. watchtower કન્ટેનરના લૉગ તપાસો."
+    "updateNowTimeout": "5 મિનિટ પછી પણ FreeTier Router ફરી શરૂ થયું નથી. watchtower કન્ટેનરના લૉગ તપાસો.",
+    "injectSystemDate": "System date in prompt",
+    "injectSystemDateHelp": "Prepend today’s UTC date (YYYY-MM-DD) to the system prompt so models query web search for current information. Skipped if the caller already includes a date. Off or Web search is recommended to preserve prompt caching.",
+    "injectSystemDateOff": "Off",
+    "injectSystemDateWebSearch": "Web search",
+    "injectSystemDateAlways": "Always"
   },
   "models": {
     "title": "મોડલ્સ",
@@ -301,7 +315,8 @@
     "keySelection": "કી પસંદગી",
     "keySelectionAuto": "આપોઆપ",
     "keySelectionLeastRemaining": "સૌથી ઓછું બાકી",
-    "keySelectionHint": "એક જ પ્રદાતાની અનેક કીમાંથી કેવી રીતે પસંદ કરવું. આપોઆપ હાલનું રોટેશન જાળવે છે; સૌથી ઓછું બાકી અવલોકન કરેલા ક્વોટા પ્રમાણે કીને ક્રમમાં ગોઠવે છે અને સૌથી વધુ બાકી હોય તે કી પહેલાં અજમાવે છે.",
+    "keySelectionRoundRobin": "વારાફરતી",
+    "keySelectionHint": "એક જ પ્રદાતાની અનેક કીમાંથી કેવી રીતે પસંદ કરવું. આપોઆપ હાલનું રોટેશન જાળવે છે; સૌથી ઓછું બાકી અવલોકન કરેલા ક્વોટા પ્રમાણે કીને ક્રમમાં ગોઠવે છે અને સૌથી વધુ બાકી હોય તે કી પહેલાં અજમાવે છે. વારાફરતી કીનો એક પછી એક ઉપયોગ કરે છે, દરેકને એક વિનંતી.",
     "cooldownCeiling": "સૌથી લાંબો સ્વચાલિત કૂલડાઉન",
     "cooldownCeilingHint": "રાઉટરના પોતાના અંદાજો નિષ્ફળ થતી કી અને મોડેલ જોડીને કેટલો સમય બાજુ પર રાખી શકે તે મર્યાદિત કરે છે. સીડી સામાન્ય રીતે 2 મિનિટ, 10 મિનિટ, 1 કલાક, 24 કલાક વધે છે, અને ક્રેડિટ કે સ્તરની ભૂલો એક દિવસ માટે બાજુ પર રાખે છે. પ્રદાતાએ જણાવેલા ફરી પ્રયાસના સમય ક્યારેય ટૂંકા કરાતા નથી.",
     "cooldownCeilingDefault": "ડિફૉલ્ટ (24 કલાક સુધી)",
@@ -489,6 +504,9 @@
     "customDisplayNameOptional": "વૈકલ્પિક",
     "customFamily": "કુટુંબ",
     "customFamilyPlaceholder": "મોડલ id માટે ડિફોલ્ટ",
+    "customEmbeddingInputType": "Input type",
+    "customEmbeddingInputTypeUnset": "Not specified",
+    "customEmbeddingInputTypeNone": "None (symmetric)",
     "customApiKey": "API કી",
     "customCapabilities": "ક્ષમતાઓ",
     "addModel": "મોડેલ ઉમેરો",
@@ -561,6 +579,7 @@
     "lastWorkedHint": "Last worked: {when}",
     "lastWorkedNever": "Has not served a request or passed a check yet",
     "noAutoCheckHint": "આ પ્રદાતા સ્વચાલિત કી ચકાસણીની મંજૂરી આપતો નથી. પ્રથમ વિનંતી પૂરી કર્યા પછી કી સ્વસ્થ બને છે.",
+    "noAutoCheckQuotaHint": "આ પ્રદાતા ક્વોટા ખર્ચ્યા વિના કી તપાસી શકતો નથી, તેથી કી તેની પ્રથમ વિનંતી પૂરી ન કરે ત્યાં સુધી અચકાસાયેલી રહે છે. કીમાં કોઈ સમસ્યા નથી.",
     "noModelsYetHint": "તમારા કેટલોગમાં હજી આ પ્રદાતાના કોઈ મોડેલ નથી, તેથી પૂરું પાડવા માટે કંઈ નથી.",
     "proxyEnvHintBefore": "દ્વારા પણ રૂપરેખાંકિત કરી શકાય છે",
     "proxyEnvHintAfter": "પર્યાવરણ ચલ (અગ્રતા લે છે). અક્ષમ કરવા માટે ખાલી છોડો. ઉદાહરણો:",
@@ -999,7 +1018,8 @@
     "tokMax": "{tokens} ટોક મહત્તમ",
     "emptyTitle": "હજી સુધી કોઈ એમ્બેડિંગ મોડલ નથી",
     "emptyDesc": "એકવાર તમે એમ્બેડિંગને સપોર્ટ કરતી પ્રદાતા કી ઉમેર્યા પછી એમ્બેડિંગ પરિવારો અહીં દેખાય છે.",
-    "dragToReorder": "પ્રદાતાને ફરીથી ગોઠવવા માટે ખેંચો"
+    "dragToReorder": "પ્રદાતાને ફરીથી ગોઠવવા માટે ખેંચો",
+    "inputTypeTitle": "Asymmetric embedding model: this side of the vector space is sent as input_type."
   },
   "fusion": {
     "title": "ફ્યુઝન",
@@ -1234,7 +1254,8 @@
       "hermes": "Nous Research નો સ્વ-સુધારણા કરતો એજન્ટ, કાયમી મેમરી અને કૌશલ્યો સાથે, ટર્મિનલમાં કે ચેટ એપ્સ પર.",
       "pi": "એક ન્યૂનતમ ટર્મિનલ એજન્ટ, જેને તમે તમારા પોતાના એક્સ્ટેન્શન, કૌશલ્યો અને પ્રોમ્પ્ટ ટેમ્પ્લેટથી ઘડો છો.",
       "reasonix": "DeepSeek માટે બનેલો ટર્મિનલ કોડિંગ એજન્ટ, પ્રિફિક્સ કેશિંગની આસપાસ રચાયેલો જેથી લાંબા સેશન સસ્તા રહે.",
-      "zcode": "Z.ai's coding agent for its GLM models, speaking any OpenAI-compatible endpoint through a provider registry."
+      "zcode": "Z.ai's coding agent for its GLM models, speaking any OpenAI-compatible endpoint through a provider registry.",
+      "zero": "સ્થાયી સત્રો, પરવાનગીઓ અને કોઈપણ OpenAI-સુસંગત પ્રદાતા સાથેનો સ્થાનિક ટર્મિનલ કોડિંગ એજન્ટ."
     }
   },
   "update": {

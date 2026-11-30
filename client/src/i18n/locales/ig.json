@@ -60,7 +60,16 @@
     "emailChanged": "Agbanwela ozi-e.",
     "passwordReset": "Atọghatala okwuntughe. Biko banye.",
     "resetCodeDockerHint": "Ị na-agba na Docker? Koodu ahụ dị na ndekọ kọntetina: docker logs <container>.",
-    "desktopSessionFailed": "Dashboard enweghị ike ịbanye na sava mpaghara. Mechie FreeTier Router ma mepee ya ọzọ."
+    "desktopSessionFailed": "Dashboard enweghị ike ịbanye na sava mpaghara. Mechie FreeTier Router ma mepee ya ọzọ.",
+    "signInWithSso": "Sign in with {provider}",
+    "orContinueWithPassword": "or continue with email",
+    "reverifyWithSso": "Re-verify with {provider}",
+    "oidcReauthHint": "Confirm your identity with {provider} to access plaintext keys.",
+    "oidcReauthSuccess": "Identity verified for the next 5 minutes.",
+    "oidcErrorNotAllowed": "Your account is not permitted to sign in to this dashboard.",
+    "oidcErrorUnverifiedEmail": "Your identity provider must verify your email address before signing in.",
+    "oidcErrorNoAccount": "No matching account exists and automatic account creation is disabled.",
+    "oidcErrorFailed": "Single sign-on failed. Please try again."
   },
   "common": {
     "save": "Chekwa",
@@ -171,7 +180,12 @@
     "updateNow": "Melite ugbu a",
     "updatingContainer": "Na-adọta onyonyo ọhụrụ ma na-amalitegharị. Ibe a ga-ebugharị mgbe FreeTier Router lọghachiri.",
     "updateNowFailed": "Onye mmelite anabataghị arịrịọ ahụ. Lelee ma akpa watchtower na-arụ ọrụ.",
-    "updateNowTimeout": "FreeTier Router amalitegharịbeghị mgbe nkeji 5 gachara. Lelee ndekọ akpa watchtower."
+    "updateNowTimeout": "FreeTier Router amalitegharịbeghị mgbe nkeji 5 gachara. Lelee ndekọ akpa watchtower.",
+    "injectSystemDate": "System date in prompt",
+    "injectSystemDateHelp": "Prepend today’s UTC date (YYYY-MM-DD) to the system prompt so models query web search for current information. Skipped if the caller already includes a date. Off or Web search is recommended to preserve prompt caching.",
+    "injectSystemDateOff": "Off",
+    "injectSystemDateWebSearch": "Web search",
+    "injectSystemDateAlways": "Always"
   },
   "models": {
     "title": "Ụdị",
@@ -301,7 +315,8 @@
     "keySelection": "Nhọrọ igodo",
     "keySelectionAuto": "Akpaghị aka",
     "keySelectionLeastRemaining": "Nke fọdụrụ kacha nta",
-    "keySelectionHint": "Otú e si ahọrọ n'etiti ọtụtụ igodo nke otu onye na-eweta. Akpaghị aka na-edobe ntụgharị dị ugbu a; Nke fọdụrụ kacha nta na-ahazi igodo site na oke a hụrụ ma nwaa nke fọdụrụ nke kacha ukwuu mbụ.",
+    "keySelectionRoundRobin": "N'usoro",
+    "keySelectionHint": "Otú e si ahọrọ n'etiti ọtụtụ igodo nke otu onye na-eweta. Akpaghị aka na-edobe ntụgharị dị ugbu a; Nke fọdụrụ kacha nta na-ahazi igodo site na oke a hụrụ ma nwaa nke fọdụrụ nke kacha ukwuu mbụ. N'usoro na-eji igodo otu otu, otu arịrịọ maka nke ọ bụla.",
     "cooldownCeiling": "Oge ijụ oyi akpaka kacha ogologo",
     "cooldownCeilingHint": "Ọ na-egbochi ogologo oge nchepụta nke onye na-eduzi n'onwe ya nwere ike iwepụ igodo na ụdị na-ada. Ubube na-arịgokarị nkeji 2, nkeji 10, awa 1, awa 24, ma njehie kredit ma ọ bụ ọkwa na-ewepụ otu ụbọchị. A naghị ebelata oge ịnwale ọzọ nke onye na-eweta ọrụ kwuru.",
     "cooldownCeilingDefault": "Ndabere (ruo awa 24)",
@@ -489,6 +504,9 @@
     "customDisplayNameOptional": "nhọrọ",
     "customFamily": "Ezinụlọ",
     "customFamilyPlaceholder": "ndabara na ụdị id",
+    "customEmbeddingInputType": "Input type",
+    "customEmbeddingInputTypeUnset": "Not specified",
+    "customEmbeddingInputTypeNone": "None (symmetric)",
     "customApiKey": "igodo API",
     "customCapabilities": "Ike",
     "addModel": "Tinye ihe nlereanya",
@@ -561,6 +579,7 @@
     "lastWorkedHint": "Last worked: {when}",
     "lastWorkedNever": "Has not served a request or passed a check yet",
     "noAutoCheckHint": "Onye na-enye ọrụ a anaghị ekwe ka a lelee igodo na-akpaghị aka. Igodo ahụ ga-adị mma mgbe o jesịrị arịrịọ mbụ ya ozi.",
+    "noAutoCheckQuotaHint": "Onye na-enye ọrụ a enweghị ike ịlele igodo na-ejighị oke ojiji, ya mere igodo ahụ ka na-elebaghị anya ruo mgbe ọ jere ozi arịrịọ mbụ ya. Ọ dịghị ihe dị njọ na igodo ahụ.",
     "noModelsYetHint": "Katalọgụ gị enweghị ụdị ọ bụla sitere n'aka onye na-enye ọrụ a ugbu a, ya mere ọ nweghị ihe ọ ga-eje ozi.",
     "proxyEnvHintBefore": "Ọzọkwa configurable site na",
     "proxyEnvHintAfter": "mgbanwe gburugburu ebe obibi (na-ebute ụzọ). Hapụ oghere iji gbanyụọ. Ọmụmaatụ:",
@@ -999,7 +1018,8 @@
     "tokMax": "{tokens} tok max",
     "emptyTitle": "Ọnweghị ụdị mgbakwunye",
     "emptyDesc": "Ezinaụlọ agbakwunyere na-apụta ebe a ozugbo ị gbakwunye igodo ndị na-eweta ihe na-akwado ntinye.",
-    "dragToReorder": "Dọrọ ka ịhazigharị onye na-eweta ya"
+    "dragToReorder": "Dọrọ ka ịhazigharị onye na-eweta ya",
+    "inputTypeTitle": "Asymmetric embedding model: this side of the vector space is sent as input_type."
   },
   "fusion": {
     "title": "Ngwakọta",
@@ -1234,7 +1254,8 @@
       "hermes": "Onye ọrụ Nous Research na-emeziwanye onwe ya, nwere ebe nchekwa na-adịgide na nkà, na terminal ma ọ bụ na ngwa mkparịta ụka.",
       "pi": "Obere onye ọrụ terminal ị na-akpụ site na ndọtị, nkà na ndebiri ajụjụ nke gị.",
       "reasonix": "Onye nnọchite ide koodu na terminal emere maka DeepSeek, wuru gburugburu prefix caching ka ogologo nnọkọ wee dị ọnụ ala.",
-      "zcode": "Z.ai's coding agent for its GLM models, speaking any OpenAI-compatible endpoint through a provider registry."
+      "zcode": "Z.ai's coding agent for its GLM models, speaking any OpenAI-compatible endpoint through a provider registry.",
+      "zero": "Onye ọrụ koodu terminal mpaghara nwere nnọkọ na-adịgide adịgide, ikike, na onye na-enye ọrụ ọ bụla kwekọrọ na OpenAI."
     }
   },
   "update": {

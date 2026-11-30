@@ -60,7 +60,16 @@
     "emailChanged": "Email changed successfully.",
     "passwordReset": "Password reset successfully. Please sign in.",
     "resetCodeDockerHint": "Running in Docker? The code is in the container log: docker logs <container>.",
-    "desktopSessionFailed": "The dashboard could not sign in to the local server. Quit FreeTier Router and open it again."
+    "desktopSessionFailed": "The dashboard could not sign in to the local server. Quit FreeTier Router and open it again.",
+    "signInWithSso": "Sign in with {provider}",
+    "orContinueWithPassword": "or continue with email",
+    "reverifyWithSso": "Re-verify with {provider}",
+    "oidcReauthHint": "Confirm your identity with {provider} to access plaintext keys.",
+    "oidcReauthSuccess": "Identity verified for the next 5 minutes.",
+    "oidcErrorNotAllowed": "Your account is not permitted to sign in to this dashboard.",
+    "oidcErrorUnverifiedEmail": "Your identity provider must verify your email address before signing in.",
+    "oidcErrorNoAccount": "No matching account exists and automatic account creation is disabled.",
+    "oidcErrorFailed": "Single sign-on failed. Please try again."
   },
   "common": {
     "save": "Save",
@@ -171,7 +180,12 @@
     "updateNow": "Update now",
     "updatingContainer": "Pulling the new image and restarting. This page reloads when FreeTier Router is back.",
     "updateNowFailed": "The updater did not accept the request. Check that the watchtower container is running.",
-    "updateNowTimeout": "FreeTier Router has not restarted after 5 minutes. Check the watchtower container's logs."
+    "updateNowTimeout": "FreeTier Router has not restarted after 5 minutes. Check the watchtower container's logs.",
+    "injectSystemDate": "System date in prompt",
+    "injectSystemDateHelp": "Prepend today’s UTC date (YYYY-MM-DD) to the system prompt so models query web search for current information. Skipped if the caller already includes a date. Off or Web search is recommended to preserve prompt caching.",
+    "injectSystemDateOff": "Off",
+    "injectSystemDateWebSearch": "Web search",
+    "injectSystemDateAlways": "Always"
   },
   "models": {
     "title": "Models",
@@ -301,7 +315,8 @@
     "keySelection": "Key selection",
     "keySelectionAuto": "Auto",
     "keySelectionLeastRemaining": "Least remaining",
-    "keySelectionHint": "How to choose between several keys on the same provider. Auto keeps the current rotation; Least remaining ranks keys by observed quota and tries the one with the most left first.",
+    "keySelectionRoundRobin": "Round robin",
+    "keySelectionHint": "How to choose between several keys on the same provider. Auto keeps the current rotation; Least remaining ranks keys by observed quota and tries the one with the most left first. Round robin takes the keys in turn, one request each.",
     "cooldownCeiling": "Longest automatic cooldown",
     "cooldownCeilingHint": "Caps how long the router's own guesses may bench a failing key and model pair. The ladder normally climbs 2 min, 10 min, 1 h, 24 h, and out-of-credit or tier errors bench for a day. Retry times stated by the provider are never shortened.",
     "cooldownCeilingDefault": "Default (up to 24 h)",
@@ -524,6 +539,9 @@
     "customDisplayNameOptional": "optional",
     "customFamily": "Family",
     "customFamilyPlaceholder": "defaults to model id",
+    "customEmbeddingInputType": "Input type",
+    "customEmbeddingInputTypeUnset": "Not specified",
+    "customEmbeddingInputTypeNone": "None (symmetric)",
     "customApiKey": "API key",
     "customCapabilities": "Capabilities",
     "addModel": "Add model",
@@ -606,6 +624,7 @@
     "lastWorkedHint": "Last worked: {when}",
     "lastWorkedNever": "Has not served a request or passed a check yet",
     "noAutoCheckHint": "This provider doesn't allow automated key checks. The key turns healthy after it serves its first request.",
+    "noAutoCheckQuotaHint": "This provider can't check a key without spending quota, so the key stays unchecked until it serves its first request. Nothing is wrong with the key.",
     "noModelsYetHint": "Your catalog has no models from this provider yet, so there's nothing for it to serve.",
     "proxyEnvHintBefore": "Also configurable via the ",
     "proxyEnvHintAfter": " environment variable (takes precedence). Leave blank to disable. Examples:",
@@ -844,7 +863,8 @@
       "hermes": "Nous Research's self-improving agent with persistent memory and skills, in the terminal or on chat apps.",
       "pi": "A minimal terminal harness you shape with your own extensions, skills and prompt templates.",
       "reasonix": "A DeepSeek-native terminal coding agent, built around prefix caching so long sessions stay cheap.",
-      "zcode": "Z.ai's coding agent for its GLM models, speaking any OpenAI-compatible endpoint through a provider registry."
+      "zcode": "Z.ai's coding agent for its GLM models, speaking any OpenAI-compatible endpoint through a provider registry.",
+      "zero": "A local terminal coding agent with durable sessions, permissions, and any OpenAI-compatible provider."
     }
   },
   "analytics": {
@@ -1056,7 +1076,8 @@
     "tokMax": "{tokens} tok max",
     "emptyTitle": "No embedding models yet",
     "emptyDesc": "Embedding families appear here once you add a provider key that supports embeddings.",
-    "dragToReorder": "Drag to reorder provider"
+    "dragToReorder": "Drag to reorder provider",
+    "inputTypeTitle": "Asymmetric embedding model: this side of the vector space is sent as input_type."
   },
   "fusion": {
     "title": "Fusion",

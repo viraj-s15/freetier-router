@@ -60,7 +60,16 @@
     "emailChanged": "ഇമെയിൽ വിജയകരമായി മാറ്റി.",
     "passwordReset": "പാസ്‌വേഡ് റീസെറ്റ് ചെയ്തു. സൈൻ ഇൻ ചെയ്യുക.",
     "resetCodeDockerHint": "Docker-ൽ പ്രവർത്തിപ്പിക്കുകയാണോ? കോഡ് കണ്ടെയ്നർ ലോഗിലുണ്ട്: docker logs <container>.",
-    "desktopSessionFailed": "ഡാഷ്‌ബോർഡിന് ലോക്കൽ സെർവറിൽ സൈൻ ഇൻ ചെയ്യാനായില്ല. FreeTier Router അടച്ച് വീണ്ടും തുറക്കുക."
+    "desktopSessionFailed": "ഡാഷ്‌ബോർഡിന് ലോക്കൽ സെർവറിൽ സൈൻ ഇൻ ചെയ്യാനായില്ല. FreeTier Router അടച്ച് വീണ്ടും തുറക്കുക.",
+    "signInWithSso": "Sign in with {provider}",
+    "orContinueWithPassword": "or continue with email",
+    "reverifyWithSso": "Re-verify with {provider}",
+    "oidcReauthHint": "Confirm your identity with {provider} to access plaintext keys.",
+    "oidcReauthSuccess": "Identity verified for the next 5 minutes.",
+    "oidcErrorNotAllowed": "Your account is not permitted to sign in to this dashboard.",
+    "oidcErrorUnverifiedEmail": "Your identity provider must verify your email address before signing in.",
+    "oidcErrorNoAccount": "No matching account exists and automatic account creation is disabled.",
+    "oidcErrorFailed": "Single sign-on failed. Please try again."
   },
   "common": {
     "save": "സംരക്ഷിക്കുക",
@@ -171,7 +180,12 @@
     "updateNow": "ഇപ്പോൾ അപ്‌ഡേറ്റ് ചെയ്യുക",
     "updatingContainer": "പുതിയ ഇമേജ് എടുത്ത് റീസ്റ്റാർട്ട് ചെയ്യുന്നു. FreeTier Router തിരിച്ചെത്തുമ്പോൾ ഈ പേജ് റീലോഡ് ചെയ്യും.",
     "updateNowFailed": "അപ്‌ഡേറ്റർ അഭ്യർത്ഥന സ്വീകരിച്ചില്ല. watchtower കണ്ടെയ്‌നർ പ്രവർത്തിക്കുന്നുണ്ടോ എന്ന് പരിശോധിക്കുക.",
-    "updateNowTimeout": "5 മിനിറ്റിനുശേഷവും FreeTier Router റീസ്റ്റാർട്ട് ആയില്ല. watchtower കണ്ടെയ്‌നറിന്റെ ലോഗുകൾ പരിശോധിക്കുക."
+    "updateNowTimeout": "5 മിനിറ്റിനുശേഷവും FreeTier Router റീസ്റ്റാർട്ട് ആയില്ല. watchtower കണ്ടെയ്‌നറിന്റെ ലോഗുകൾ പരിശോധിക്കുക.",
+    "injectSystemDate": "System date in prompt",
+    "injectSystemDateHelp": "Prepend today’s UTC date (YYYY-MM-DD) to the system prompt so models query web search for current information. Skipped if the caller already includes a date. Off or Web search is recommended to preserve prompt caching.",
+    "injectSystemDateOff": "Off",
+    "injectSystemDateWebSearch": "Web search",
+    "injectSystemDateAlways": "Always"
   },
   "models": {
     "title": "മോഡലുകൾ",
@@ -301,7 +315,8 @@
     "keySelection": "കീ തിരഞ്ഞെടുപ്പ്",
     "keySelectionAuto": "സ്വയം",
     "keySelectionLeastRemaining": "ഏറ്റവും കുറവ് ബാക്കി",
-    "keySelectionHint": "ഒരേ ദാതാവിന്റെ പല കീകൾക്കിടയിൽ എങ്ങനെ തിരഞ്ഞെടുക്കണം. സ്വയം നിലവിലെ ക്രമം നിലനിർത്തുന്നു; ഏറ്റവും കുറവ് ബാക്കി നിരീക്ഷിച്ച ക്വോട്ട അനുസരിച്ച് കീകൾ അടുക്കി, ഏറ്റവും കൂടുതൽ ബാക്കിയുള്ള കീ ആദ്യം പരീക്ഷിക്കുന്നു.",
+    "keySelectionRoundRobin": "ഊഴമനുസരിച്ച്",
+    "keySelectionHint": "ഒരേ ദാതാവിന്റെ പല കീകൾക്കിടയിൽ എങ്ങനെ തിരഞ്ഞെടുക്കണം. സ്വയം നിലവിലെ ക്രമം നിലനിർത്തുന്നു; ഏറ്റവും കുറവ് ബാക്കി നിരീക്ഷിച്ച ക്വോട്ട അനുസരിച്ച് കീകൾ അടുക്കി, ഏറ്റവും കൂടുതൽ ബാക്കിയുള്ള കീ ആദ്യം പരീക്ഷിക്കുന്നു. ഊഴമനുസരിച്ച് കീകൾ ഓരോന്നായി ഉപയോഗിക്കുന്നു, ഓരോന്നിനും ഒരു അഭ്യർത്ഥന.",
     "cooldownCeiling": "പരമാവധി സ്വയമേവയുള്ള കൂൾഡൗൺ",
     "cooldownCeilingHint": "റൂട്ടറിന്റെ സ്വന്തം ഊഹങ്ങൾ പരാജയപ്പെടുന്ന കീയും മോഡലും ജോഡിയെ എത്ര നേരം മാറ്റിനിർത്താമെന്ന് പരിമിതപ്പെടുത്തുന്നു. ഗോവണി സാധാരണയായി 2 മിനിറ്റ്, 10 മിനിറ്റ്, 1 മണിക്കൂർ, 24 മണിക്കൂർ എന്നിങ്ങനെ ഉയരുന്നു; ക്രെഡിറ്റ് അല്ലെങ്കിൽ ടയർ പിശകുകൾ ഒരു ദിവസത്തേക്ക് മാറ്റിനിർത്തുന്നു. ദാതാവ് പറയുന്ന വീണ്ടും ശ്രമിക്കൽ സമയങ്ങൾ ഒരിക്കലും കുറയ്ക്കില്ല.",
     "cooldownCeilingDefault": "സ്ഥിരസ്ഥിതി (24 മണിക്കൂർ വരെ)",
@@ -489,6 +504,9 @@
     "customDisplayNameOptional": "ഓപ്ഷണൽ",
     "customFamily": "കുടുംബം",
     "customFamilyPlaceholder": "മോഡൽ ഐഡിയിലേക്ക് സ്ഥിരസ്ഥിതികൾ",
+    "customEmbeddingInputType": "Input type",
+    "customEmbeddingInputTypeUnset": "Not specified",
+    "customEmbeddingInputTypeNone": "None (symmetric)",
     "customApiKey": "API കീ",
     "customCapabilities": "കഴിവുകൾ",
     "addModel": "മോഡൽ ചേർക്കുക",
@@ -561,6 +579,7 @@
     "lastWorkedHint": "Last worked: {when}",
     "lastWorkedNever": "Has not served a request or passed a check yet",
     "noAutoCheckHint": "ഈ ദാതാവ് ഓട്ടോമേറ്റഡ് കീ പരിശോധന അനുവദിക്കുന്നില്ല. ആദ്യ അഭ്യർത്ഥന നിറവേറ്റിയ ശേഷം കീ ആരോഗ്യകരമാകും.",
+    "noAutoCheckQuotaHint": "ക്വോട്ട ചെലവാക്കാതെ ഈ ദാതാവിന് കീ പരിശോധിക്കാൻ കഴിയില്ല, അതിനാൽ ആദ്യ അഭ്യർത്ഥന നൽകുന്നതുവരെ കീ പരിശോധിക്കാത്ത നിലയിൽ തുടരും. കീയിൽ ഒരു പ്രശ്നവുമില്ല.",
     "noModelsYetHint": "നിങ്ങളുടെ കാറ്റലോഗിൽ ഇതുവരെ ഈ ദാതാവിന്റെ മോഡലുകളൊന്നുമില്ല, അതിനാൽ നിറവേറ്റാൻ ഒന്നുമില്ല.",
     "proxyEnvHintBefore": "വഴിയും ക്രമീകരിക്കാവുന്നതാണ്",
     "proxyEnvHintAfter": "പരിസ്ഥിതി വേരിയബിൾ (മുൻഗണന എടുക്കുന്നു). പ്രവർത്തനരഹിതമാക്കാൻ ശൂന്യമായി വിടുക. ഉദാഹരണങ്ങൾ:",
@@ -999,7 +1018,8 @@
     "tokMax": "{tokens} ടോക്ക് പരമാവധി",
     "emptyTitle": "ഇതുവരെ എംബഡിംഗ് മോഡലുകളൊന്നുമില്ല",
     "emptyDesc": "എംബെഡ്ഡിംഗുകളെ പിന്തുണയ്ക്കുന്ന ഒരു ദാതാവിൻ്റെ കീ ചേർത്തുകഴിഞ്ഞാൽ എംബഡിംഗ് ഫാമിലികൾ ഇവിടെ ദൃശ്യമാകും.",
-    "dragToReorder": "ദാതാവിനെ പുനഃക്രമീകരിക്കാൻ വലിച്ചിടുക"
+    "dragToReorder": "ദാതാവിനെ പുനഃക്രമീകരിക്കാൻ വലിച്ചിടുക",
+    "inputTypeTitle": "Asymmetric embedding model: this side of the vector space is sent as input_type."
   },
   "fusion": {
     "title": "ഫ്യൂഷൻ",
@@ -1234,7 +1254,8 @@
       "hermes": "Nous Research-ന്റെ സ്വയം മെച്ചപ്പെടുത്തുന്ന ഏജന്റ്, സ്ഥിരമായ മെമ്മറിയും സ്കില്ലുകളും സഹിതം, ടെർമിനലിലോ ചാറ്റ് ആപ്പുകളിലോ.",
       "pi": "നിങ്ങളുടെ സ്വന്തം എക്സ്റ്റൻഷനുകളും സ്കില്ലുകളും പ്രോംപ്റ്റ് ടെംപ്ലേറ്റുകളും കൊണ്ട് രൂപപ്പെടുത്തുന്ന ലളിതമായ ടെർമിനൽ ഏജന്റ്.",
       "reasonix": "DeepSeek-നായി നിർമ്മിച്ച ടെർമിനൽ കോഡിംഗ് ഏജന്റ്; ദൈർഘ്യമേറിയ സെഷനുകളും ചെലവുകുറഞ്ഞതാക്കാൻ പ്രിഫിക്സ് കാഷിംഗിനെ ചുറ്റിപ്പറ്റി നിർമ്മിച്ചത്.",
-      "zcode": "Z.ai's coding agent for its GLM models, speaking any OpenAI-compatible endpoint through a provider registry."
+      "zcode": "Z.ai's coding agent for its GLM models, speaking any OpenAI-compatible endpoint through a provider registry.",
+      "zero": "സ്ഥിരമായ സെഷനുകളും അനുമതികളും ഏതൊരു OpenAI-അനുയോജ്യ ദാതാവിനെയും പിന്തുണയ്ക്കുന്ന ലോക്കൽ ടെർമിനൽ കോഡിംഗ് ഏജന്റ്."
     }
   },
   "update": {
