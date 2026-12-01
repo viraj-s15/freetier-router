@@ -1,6 +1,6 @@
 {
   "name": "freetier-router",
-  "version": "0.8.4",
+  "version": "0.8.5",
   "description": "Set up coding agents to use a FreeTier Router gateway",
   "license": "MIT",
   "repository": {
