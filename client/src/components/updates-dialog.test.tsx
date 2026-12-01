@@ -75,7 +75,7 @@ describe('desktop update checks', () => {
     await render({ phase: 'error', during: 'check', message: 'The update check ended without an answer' })
     expect(document.body.textContent).toContain('Could not check for updates.')
     expect(document.body.textContent).not.toContain('Checking…')
-    const link = document.querySelector('a[href="https://github.com/tashfeenahmed/freellmapi/releases/latest"]')
+    const link = document.querySelector('a[href="https://github.com/viraj-s15/freetier-router/releases/latest"]')
     expect(link?.textContent).toContain('Download update')
     expect([...document.querySelectorAll('button')].some(button => button.textContent === 'Try again')).toBe(true)
   })
