@@ -104,7 +104,7 @@ describe('desktop update checks', () => {
     await render(unsupported)
     expect(document.body.textContent).not.toContain('This custom build cannot be compared with official main.')
     expect(document.body.textContent).toContain('Could not check for updates.')
-    expect(document.querySelector('a[href="https://github.com/tashfeenahmed/freellmapi/releases/latest"]')).not.toBeNull()
+    expect(document.querySelector('a[href="https://github.com/viraj-s15/freetier-router/releases/latest"]')).not.toBeNull()
     expect([...document.querySelectorAll('button')].some(button => button.textContent === 'Try again')).toBe(true)
   })
 
