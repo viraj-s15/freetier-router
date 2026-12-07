@@ -38,7 +38,7 @@
     "serverUnreachableAfter": ").",
     "setupCode": "Nustatymo kodas",
     "setupCodePlaceholder": "kodas iš serverio žurnalų",
-    "setupCodeHint": "Nustatymui iš kito įrenginio reikia vienkartinio kodo, atspausdinto serverio žurnaluose paleidimo metu.",
+    "setupCodeHint": "Įveskite vienkartinį kodą iš serverio žurnalų.",
     "changePassword": "Keisti slaptažodį",
     "changeEmail": "Keisti el. paštą",
     "forgotPassword": "Pamiršote slaptažodį?",
@@ -210,7 +210,7 @@
     "monthlyTokenBudget": "Mėnesinis žetonų biudžetas",
     "remaining": "Išlikimas",
     "used": "Naudota",
-    "usedScopeHint": "Chat requests only, since the start of this calendar month, summed over every model in the active chain — custom endpoints included. Traffic you send to a provider outside FreeTier Router is not counted.",
+    "usedScopeHint": "Pokalbių užklausos nuo šio kalendorinio mėnesio pradžios, tik modeliams su paskelbta mėnesio kvota. Visi modeliai kartu sunaudojo {total}. Srautas, kurį siunčiate tiekėjui ne per FreeTier Router, neskaičiuojamas.",
     "legendRemainingTitle": "Remaining / monthly budget for {name} ({platform})",
     "noPublishedQuota": "+{count} with no published quota",
     "noPublishedQuotaTitle": "These models have no documented monthly token budget, so there is no remaining figure to show.",
@@ -565,6 +565,7 @@
     "pasteKeyPlaceholder": "Įklijavimo raktas čia",
     "pasteSeveral": "Įklijuoti kelis",
     "keyOptionalHint": "Neprivaloma: palikite tuščią anoniminei nemokamai pakopai (ribojama pagal IP) arba įklijuokite savo raktą, kad naudotumėte savo paskyrą.",
+    "spacesTokenHint": "Nebūtina: pasirinkto leidėjo „Space“ gaus jūsų prieigos raktą. Naudokite atskirą nemokamos asmeninės paskyros raktą tik modelių išvedimui arba palikite tuščią, jei norite naudotis anonimiškai.",
     "enable": "Įjungti",
     "noProviderKeys": "Kol kas nėra tiekėjų raktų. Pridėkite vieną aukščiau, kad pradėtumėte maršrutizavimą.",
     "filterPlaceholder": "Filtrų tiekėjai arba raktai",
@@ -1344,7 +1345,10 @@
     "versionReady": "Versija {version} paruošta įdiegti",
     "releaseNotes": "Leidimo pastabos",
     "tryAgain": "Bandyti dar kartą",
-    "offline": "Patikrinkite interneto ryšį ir bandykite dar kartą."
+    "offline": "Patikrinkite interneto ryšį ir bandykite dar kartą.",
+    "storeTitle": "Naujinimai gaunami iš Microsoft Store",
+    "storeDetail": "Nenaudokite diegimo .exe failo. Jis įdiegia antrą programą su atskirais duomenimis.",
+    "openStore": "Atidaryti Store"
   },
   "search": {
     "tab": "Search",
@@ -1410,5 +1414,20 @@
     "tryConfidence": "Tikrumas {value} %",
     "tryServedBy": "{model} · {latency} ms",
     "exampleTitle": "Užklausos pavyzdys"
+  },
+  "pausedKeys": {
+    "oneWithTime": "1 raktas pristabdytas dėl nemokamų limitų. Jis grįš {time}.",
+    "manyWithTime": "{count} raktai pristabdyti dėl nemokamų limitų. Jie grįš {time}.",
+    "manyFirstWithTime": "{count} raktai pristabdyti dėl nemokamų limitų. Pirmasis grįš {time}.",
+    "oneNoTime": "1 raktas pristabdytas dėl nemokamų limitų. Jis grįš pats.",
+    "manyNoTime": "{count} raktai pristabdyti dėl nemokamų limitų. Jie grįš patys.",
+    "allNoCountWithTime": "Jūsų raktai pristabdyti dėl nemokamų limitų. Pirmasis grįš {time}.",
+    "allNoCount": "Jūsų raktai pristabdyti dėl nemokamų limitų. Jie grįš patys.",
+    "addMoreProviders": "Pridėti daugiau tiekėjų",
+    "moreProvidersHint": "Daugiau tiekėjų reiškia mažiau pauzių.",
+    "tryAdding": "Geros nemokamos parinktys:",
+    "keyPausedUntil": "Pristabdyta iki {time}",
+    "keyPaused": "Pristabdyta dėl limitų",
+    "groupPaused": "{count} pristabdyta"
   }
 }

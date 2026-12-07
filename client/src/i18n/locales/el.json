@@ -38,7 +38,7 @@
     "serverUnreachableAfter": ").",
     "setupCode": "Κωδικός εγκατάστασης",
     "setupCodePlaceholder": "κώδικας από τα αρχεία καταγραφής του διακομιστή",
-    "setupCodeHint": "Η εγκατάσταση από άλλη συσκευή χρειάζεται τον κωδικό μίας χρήσης που εκτυπώνεται στα αρχεία καταγραφής διακομιστή κατά την εκκίνηση.",
+    "setupCodeHint": "Εισαγάγετε τον κωδικό μίας χρήσης από τα αρχεία καταγραφής του διακομιστή.",
     "changePassword": "Αλλαγή κωδικού",
     "changeEmail": "Αλλαγή e-mail",
     "forgotPassword": "Ξεχάσατε τον κωδικό;",
@@ -210,7 +210,7 @@
     "monthlyTokenBudget": "Μηνιαίος προϋπολογισμός token",
     "remaining": "υπόλοιπο",
     "used": "μεταχειρισμένο",
-    "usedScopeHint": "Chat requests only, since the start of this calendar month, summed over every model in the active chain — custom endpoints included. Traffic you send to a provider outside FreeTier Router is not counted.",
+    "usedScopeHint": "Αιτήματα συνομιλίας από την αρχή αυτού του ημερολογιακού μήνα, μόνο σε μοντέλα με δημοσιευμένο μηνιαίο όριο. Όλα τα μοντέλα μαζί χρησιμοποίησαν {total}. Η κίνηση που στέλνετε σε πάροχο εκτός FreeTier Router δεν μετράται.",
     "legendRemainingTitle": "Remaining / monthly budget for {name} ({platform})",
     "noPublishedQuota": "+{count} with no published quota",
     "noPublishedQuotaTitle": "These models have no documented monthly token budget, so there is no remaining figure to show.",
@@ -565,6 +565,7 @@
     "pasteKeyPlaceholder": "Επικόλληση κλειδιού εδώ",
     "pasteSeveral": "Επικόλληση πολλών",
     "keyOptionalHint": "Προαιρετικό: αφήστε το κενό για το ανώνυμο δωρεάν επίπεδο (όριο ανά IP) ή επικολλήστε το δικό σας κλειδί για να χρησιμοποιήσετε τον λογαριασμό σας.",
+    "spacesTokenHint": "Προαιρετικά: το Space του επιλεγμένου εκδότη λαμβάνει το διακριτικό σας. Χρησιμοποιήστε ξεχωριστό διακριτικό μόνο για εξαγωγή συμπερασμάτων από δωρεάν προσωπικό λογαριασμό ή αφήστε το κενό για ανώνυμη χρήση.",
     "enable": "Ενεργοποίηση",
     "noProviderKeys": "Δεν υπάρχουν ακόμη κλειδιά παρόχου. Προσθέστε ένα παραπάνω για να ξεκινήσετε τη δρομολόγηση.",
     "filterPlaceholder": "Πάροχοι ή κλειδιά φίλτρων",
@@ -1344,7 +1345,10 @@
     "versionReady": "Η έκδοση {version} είναι έτοιμη για εγκατάσταση",
     "releaseNotes": "Σημειώσεις έκδοσης",
     "tryAgain": "Δοκιμάστε ξανά",
-    "offline": "Ελέγξτε τη σύνδεσή σας στο διαδίκτυο και δοκιμάστε ξανά."
+    "offline": "Ελέγξτε τη σύνδεσή σας στο διαδίκτυο και δοκιμάστε ξανά.",
+    "storeTitle": "Οι ενημερώσεις έρχονται από το Microsoft Store",
+    "storeDetail": "Μη χρησιμοποιείτε το πρόγραμμα εγκατάστασης .exe. Εγκαθιστά δεύτερη εφαρμογή με ξεχωριστά δεδομένα.",
+    "openStore": "Άνοιγμα Store"
   },
   "search": {
     "tab": "Search",
@@ -1410,5 +1414,20 @@
     "tryConfidence": "Βεβαιότητα {value}%",
     "tryServedBy": "{model} · {latency} ms",
     "exampleTitle": "Παράδειγμα αιτήματος"
+  },
+  "pausedKeys": {
+    "oneWithTime": "1 κλειδί είναι σε παύση λόγω δωρεάν ορίων. Επιστρέφει στις {time}.",
+    "manyWithTime": "{count} κλειδιά είναι σε παύση λόγω δωρεάν ορίων. Επιστρέφουν στις {time}.",
+    "manyFirstWithTime": "{count} κλειδιά είναι σε παύση λόγω δωρεάν ορίων. Το πρώτο επιστρέφει στις {time}.",
+    "oneNoTime": "1 κλειδί είναι σε παύση λόγω δωρεάν ορίων. Θα επιστρέψει αυτόματα.",
+    "manyNoTime": "{count} κλειδιά είναι σε παύση λόγω δωρεάν ορίων. Θα επιστρέψουν αυτόματα.",
+    "allNoCountWithTime": "Τα κλειδιά σας είναι σε παύση λόγω δωρεάν ορίων. Το πρώτο επιστρέφει στις {time}.",
+    "allNoCount": "Τα κλειδιά σας είναι σε παύση λόγω δωρεάν ορίων. Θα επιστρέψουν αυτόματα.",
+    "addMoreProviders": "Προσθήκη περισσότερων παρόχων",
+    "moreProvidersHint": "Περισσότεροι πάροχοι σημαίνουν λιγότερες παύσεις.",
+    "tryAdding": "Καλές δωρεάν επιλογές:",
+    "keyPausedUntil": "Σε παύση έως {time}",
+    "keyPaused": "Σε παύση (δωρεάν όρια)",
+    "groupPaused": "{count} σε παύση"
   }
 }

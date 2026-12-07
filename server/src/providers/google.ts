@@ -12,8 +12,7 @@ import { contentToString } from '../lib/content.js';
 import { proxyFetch } from '../lib/proxy.js';
 import { assessProviderUrl } from '../lib/url-guard.js';
 import { recordQuotaObservationsFromResponse, type QuotaObservationContext } from '../services/provider-quota.js';
-import { providerTimeoutMs, streamStallTimeoutMs } from '../lib/provider-timeout.js';
-import { currentUpstreamWatch } from '../lib/upstream-watch.js';
+import { providerTimeoutMs } from '../lib/provider-timeout.js';
 import { sanitizeForGemini } from '../lib/gemini-wire.js';
 import { resolveMaxTokens } from '../lib/sampling-params.js';
 import { fitGeminiThinkingBudget } from '../lib/gemini-thinking.js';
@@ -374,6 +373,7 @@ async function fetchImageChecked(rawUrl: string): Promise<Response | null> {
     // classified as `image` for triage.
     const res = await proxyFetch(url, { signal, redirect: 'manual' }, 'google', 'image', 30_000);
     if (!IMAGE_REDIRECT_STATUSES.has(res.status)) return res;
+    await res.body?.cancel().catch(() => {});
     const location = res.headers.get('location');
     if (!location) return null;
     try {
@@ -403,11 +403,36 @@ async function imageUrlToInlineData(url: string): Promise<{ mimeType: string; da
   if (/^https?:\/\//i.test(url)) {
     try {
       const res = await fetchImageChecked(url);
-      if (!res || !res.ok) return null;
+      if (!res || !res.ok || !res.body) {
+        await res?.body?.cancel().catch(() => {});
+        return null;
+      }
       const declared = Number(res.headers.get('content-length'));
-      if (Number.isFinite(declared) && declared > MAX_IMAGE_BYTES) return null;
-      const buf = Buffer.from(await res.arrayBuffer());
-      if (buf.length === 0 || buf.length > MAX_IMAGE_BYTES) return null;
+      if (Number.isFinite(declared) && declared > MAX_IMAGE_BYTES) {
+        await res.body.cancel().catch(() => {});
+        return null;
+      }
+      // Count while reading: a chunked response has no content-length, and
+      // must not be buffered whole before the cap applies (#2270).
+      const reader = res.body.getReader();
+      const chunks: Buffer[] = [];
+      let size = 0;
+      try {
+        while (true) {
+          const { value, done } = await reader.read();
+          if (done) break;
+          size += value.length;
+          if (size > MAX_IMAGE_BYTES) {
+            await reader.cancel().catch(() => {});
+            return null;
+          }
+          chunks.push(Buffer.from(value));
+        }
+      } finally {
+        reader.releaseLock();
+      }
+      const buf = Buffer.concat(chunks);
+      if (buf.length === 0) return null;
       const mimeType = res.headers.get('content-type')?.split(';')[0]?.trim() || 'image/jpeg';
       return { mimeType, data: buf.toString('base64') };
     } catch {
@@ -753,21 +778,13 @@ export class GoogleProvider extends BaseProvider {
     // have no bound at all on a stalled read. Same first-byte grace as
     // readSseStream too (#584): the chat timeout that bounded the headers also
     // budgets the first read, floored at the stall budget.
-    const inactivityTimeoutMs = streamStallTimeoutMs(this.platform);
-    const firstByteMs = this.firstByteBudgetMs(options?.timeoutMs ?? this.timeoutMs, inactivityTimeoutMs);
-    let awaitingFirstByte = true;
     // Fallback silent-window cap (#1960), same contract as readSseStream.
-    const watch = currentUpstreamWatch();
-    watch?.opened(options?.timeoutMs ?? this.timeoutMs);
+    const read = this.watchedStreamRead(reader, options?.timeoutMs ?? this.timeoutMs);
 
     try {
       while (true) {
-        const { done, value } = awaitingFirstByte
-          ? await this.readWithStallTimeout(() => reader.read(), firstByteMs, this.firstByteTimeoutMessage(firstByteMs))
-          : await this.readWithStallTimeout(() => reader.read(), inactivityTimeoutMs);
-        awaitingFirstByte = false;
+        const { done, value } = await read();
         if (done) break;
-        if (value && value.byteLength > 0) watch?.activity();
 
         buffer += decoder.decode(value, { stream: true });
         const lines = buffer.split('\n');

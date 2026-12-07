@@ -38,7 +38,7 @@
     "serverUnreachableAfter": ").",
     "setupCode": "Kod konfiguracyjny",
     "setupCodePlaceholder": "kod z logów serwera",
-    "setupCodeHint": "Konfiguracja z innego urządzenia wymaga jednorazowego kodu wydrukowanego w logach serwera przy uruchomieniu.",
+    "setupCodeHint": "Wpisz jednorazowy kod z logów serwera.",
     "changePassword": "Zmień hasło",
     "changeEmail": "Zmień e-mail",
     "forgotPassword": "Nie pamiętasz hasła?",
@@ -210,7 +210,7 @@
     "monthlyTokenBudget": "Miesięczny budżet tokenów",
     "remaining": "pozostałe",
     "used": "używany",
-    "usedScopeHint": "Tylko żądania czatu od początku bieżącego miesiąca kalendarzowego, zsumowane dla wszystkich modeli w aktywnym łańcuchu — łącznie z własnymi endpointami. Ruch wysyłany do dostawcy z pominięciem FreeTier Router nie jest liczony.",
+    "usedScopeHint": "Żądania czatu od początku tego miesiąca kalendarzowego, tylko dla modeli z opublikowanym miesięcznym limitem. Wszystkie modele razem zużyły {total}. Ruch wysyłany do dostawcy poza FreeTier Router nie jest liczony.",
     "legendRemainingTitle": "Pozostało / budżet miesięczny dla {name} ({platform})",
     "noPublishedQuota": "+{count} bez opublikowanego limitu",
     "noPublishedQuotaTitle": "Te modele nie mają udokumentowanego miesięcznego budżetu tokenów, więc nie ma czego pokazać jako pozostałe.",
@@ -565,6 +565,7 @@
     "pasteKeyPlaceholder": "wklej tutaj klucz",
     "pasteSeveral": "Wklej kilka",
     "keyOptionalHint": "Opcjonalnie: zostaw puste, aby korzystać z anonimowego darmowego poziomu (limit na IP), lub wklej własny klucz, aby używać swojego konta.",
+    "spacesTokenHint": "Opcjonalnie: token otrzyma Space wybranego wydawcy. Użyj osobnego tokenu tylko do inferencji z bezpłatnego konta osobistego lub pozostaw puste pole, aby korzystać anonimowo.",
     "enable": "Włącz",
     "noProviderKeys": "Nie ma jeszcze kluczy dostawcy. Dodaj jeden powyżej, aby rozpocząć wyznaczanie trasy.",
     "filterPlaceholder": "Filtruj dostawców lub klucze",
@@ -1344,7 +1345,10 @@
     "versionReady": "Wersja {version} jest gotowa do instalacji",
     "releaseNotes": "Informacje o wydaniu",
     "tryAgain": "Spróbuj ponownie",
-    "offline": "Sprawdź połączenie z internetem i spróbuj ponownie."
+    "offline": "Sprawdź połączenie z internetem i spróbuj ponownie.",
+    "storeTitle": "Aktualizacje przychodzą ze sklepu Microsoft Store",
+    "storeDetail": "Nie używaj instalatora .exe. Instaluje on drugą aplikację z osobnymi danymi.",
+    "openStore": "Otwórz Store"
   },
   "search": {
     "tab": "Search",
@@ -1410,5 +1414,20 @@
     "tryConfidence": "Pewność: {value}%",
     "tryServedBy": "{model} · {latency} ms",
     "exampleTitle": "Przykładowe żądanie"
+  },
+  "pausedKeys": {
+    "oneWithTime": "1 klucz jest wstrzymany przez darmowe limity. Wróci o {time}.",
+    "manyWithTime": "{count} kluczy jest wstrzymanych przez darmowe limity. Wrócą o {time}.",
+    "manyFirstWithTime": "{count} kluczy jest wstrzymanych przez darmowe limity. Pierwszy wróci o {time}.",
+    "oneNoTime": "1 klucz jest wstrzymany przez darmowe limity. Wróci samoczynnie.",
+    "manyNoTime": "{count} kluczy jest wstrzymanych przez darmowe limity. Wrócą samoczynnie.",
+    "allNoCountWithTime": "Twoje klucze są wstrzymane przez darmowe limity. Pierwszy wróci o {time}.",
+    "allNoCount": "Twoje klucze są wstrzymane przez darmowe limity. Wrócą samoczynnie.",
+    "addMoreProviders": "Dodaj więcej dostawców",
+    "moreProvidersHint": "Więcej dostawców oznacza mniej przerw.",
+    "tryAdding": "Dobre darmowe opcje:",
+    "keyPausedUntil": "Wstrzymany do {time}",
+    "keyPaused": "Wstrzymany przez limity",
+    "groupPaused": "{count} wstrzymane"
   }
 }

@@ -38,7 +38,7 @@
     "serverUnreachableAfter": ").",
     "setupCode": "सङ्केत सेटअप गर्नुहोस्",
     "setupCodePlaceholder": "सर्भर लगबाट सङ्केत",
-    "setupCodeHint": "अर्को उपकरणबाट सेट अप गर्न स्टार्टअपमा सर्भर लगहरूमा छापिएको एक-समय कोड आवश्यक पर्दछ।",
+    "setupCodeHint": "सर्भर लगबाट एक-पटके सङ्केत प्रविष्ट गर्नुहोस्।",
     "changePassword": "पासवर्ड परिवर्तन गर्नुहोस्",
     "changeEmail": "इमेल परिवर्तन गर्नुहोस्",
     "forgotPassword": "पासवर्ड बिर्सनुभयो?",
@@ -210,7 +210,7 @@
     "monthlyTokenBudget": "मासिक टोकन बजेट",
     "remaining": "बाँकी[सम्पादन गर्ने]",
     "used": "प्रयोग गरियो",
-    "usedScopeHint": "Chat requests only, since the start of this calendar month, summed over every model in the active chain — custom endpoints included. Traffic you send to a provider outside FreeTier Router is not counted.",
+    "usedScopeHint": "यो क्यालेन्डर महिनाको सुरुदेखिका च्याट अनुरोधहरू, प्रकाशित मासिक कोटा भएका मोडेलहरूमा मात्र। सबै मोडेलहरूले मिलेर {total} प्रयोग गरे। FreeTier Router बाहिर प्रदायकलाई पठाइएको ट्राफिक गनिँदैन।",
     "legendRemainingTitle": "Remaining / monthly budget for {name} ({platform})",
     "noPublishedQuota": "+{count} with no published quota",
     "noPublishedQuotaTitle": "These models have no documented monthly token budget, so there is no remaining figure to show.",
@@ -565,6 +565,7 @@
     "pasteKeyPlaceholder": "यहाँ कुञ्जी टाँस्नुहोस्",
     "pasteSeveral": "धेरै टाँस्नुहोस्",
     "keyOptionalHint": "वैकल्पिक: अज्ञात निःशुल्क तहका लागि खाली छोड्नुहोस् (प्रति IP दर-सीमित), वा आफ्नो खाता प्रयोग गर्न आफ्नै कुञ्जी टाँस्नुहोस्।",
+    "spacesTokenHint": "ऐच्छिक: छानिएको प्रकाशकको Space ले तपाईंको टोकन पाउनेछ। नि:शुल्क व्यक्तिगत खाताबाट मोडेल चलाउने अनुमति मात्र भएको छुट्टै टोकन प्रयोग गर्नुहोस् वा बेनाम प्रयोगका लागि खाली छोड्नुहोस्।",
     "enable": "सक्षम पार्नुहोस्",
     "noProviderKeys": "अहिले सम्म प्रदायक कुञ्जी छैन । मार्ग सुरु गर्न माथि एउटा थप्नुहोस्।",
     "filterPlaceholder": "प्रदायक वा कुञ्जीहरू फिल्टर गर्नुहोस्",
@@ -1344,7 +1345,10 @@
     "versionReady": "संस्करण {version} इन्स्टल गर्न तयार छ",
     "releaseNotes": "रिलिज नोटहरू",
     "tryAgain": "फेरि प्रयास गर्नुहोस्",
-    "offline": "आफ्नो इन्टरनेट जडान जाँच गरी फेरि प्रयास गर्नुहोस्।"
+    "offline": "आफ्नो इन्टरनेट जडान जाँच गरी फेरि प्रयास गर्नुहोस्।",
+    "storeTitle": "अपडेटहरू Microsoft Store बाट आउँछन्",
+    "storeDetail": "सेटअप .exe प्रयोग नगर्नुहोस्। यसले छुट्टै डेटासहितको दोस्रो एप इन्स्टल गर्छ।",
+    "openStore": "Store खोल्नुहोस्"
   },
   "search": {
     "tab": "Search",
@@ -1410,5 +1414,20 @@
     "tryConfidence": "{value}% विश्वस्त",
     "tryServedBy": "{model} · {latency} ms",
     "exampleTitle": "उदाहरण अनुरोध"
+  },
+  "pausedKeys": {
+    "oneWithTime": "निःशुल्क सीमाका कारण 1 कुञ्जी रोकिएको छ। यो {time} मा फर्कनेछ।",
+    "manyWithTime": "निःशुल्क सीमाका कारण {count} कुञ्जीहरू रोकिएका छन्। ती {time} मा फर्कनेछन्।",
+    "manyFirstWithTime": "निःशुल्क सीमाका कारण {count} कुञ्जीहरू रोकिएका छन्। पहिलो कुञ्जी {time} मा फर्कनेछ।",
+    "oneNoTime": "निःशुल्क सीमाका कारण 1 कुञ्जी रोकिएको छ। यो आफैं फर्कनेछ।",
+    "manyNoTime": "निःशुल्क सीमाका कारण {count} कुञ्जीहरू रोकिएका छन्। ती आफैं फर्कनेछन्।",
+    "allNoCountWithTime": "निःशुल्क सीमाका कारण तपाईंका कुञ्जीहरू रोकिएका छन्। पहिलो कुञ्जी {time} मा फर्कनेछ।",
+    "allNoCount": "निःशुल्क सीमाका कारण तपाईंका कुञ्जीहरू रोकिएका छन्। ती आफैं फर्कनेछन्।",
+    "addMoreProviders": "थप प्रदायक थप्नुहोस्",
+    "moreProvidersHint": "बढी प्रदायक भन्नाले कम अवरोध।",
+    "tryAdding": "राम्रा निःशुल्क विकल्पहरू:",
+    "keyPausedUntil": "{time} सम्म रोकिएको",
+    "keyPaused": "निःशुल्क सीमाका कारण रोकिएको",
+    "groupPaused": "{count} रोकिएका"
   }
 }

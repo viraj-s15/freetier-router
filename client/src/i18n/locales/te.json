@@ -38,7 +38,7 @@
     "serverUnreachableAfter": ")",
     "setupCode": "సెటప్ కోడ్",
     "setupCodePlaceholder": "సర్వర్ లాగ్‌ల నుండి కోడ్",
-    "setupCodeHint": "మరొక పరికరం నుండి సెటప్ చేయడానికి స్టార్టప్‌లో సర్వర్ లాగ్‌లలో ప్రింట్ చేయబడిన వన్-టైమ్ కోడ్ అవసరం.",
+    "setupCodeHint": "సర్వర్ లాగ్‌ల నుండి వన్-టైమ్ కోడ్‌ను నమోదు చేయండి.",
     "changePassword": "పాస్‌వర్డ్ మార్చండి",
     "changeEmail": "ఇమెయిల్ మార్చండి",
     "forgotPassword": "పాస్‌వర్డ్ మర్చిపోయారా?",
@@ -210,7 +210,7 @@
     "monthlyTokenBudget": "నెలవారీ టోకెన్ బడ్జెట్",
     "remaining": "మిగిలి ఉంది",
     "used": "ఉపయోగించారు",
-    "usedScopeHint": "Chat requests only, since the start of this calendar month, summed over every model in the active chain — custom endpoints included. Traffic you send to a provider outside FreeTier Router is not counted.",
+    "usedScopeHint": "ఈ క్యాలెండర్ నెల ప్రారంభం నుండి చాట్ అభ్యర్థనలు, ప్రచురించిన నెలవారీ కోటా ఉన్న మోడల్‌లపై మాత్రమే. అన్ని మోడల్‌లు కలిసి {total} ఉపయోగించాయి. FreeTier Router వెలుపల ప్రొవైడర్‌కు పంపే ట్రాఫిక్ లెక్కించబడదు.",
     "legendRemainingTitle": "Remaining / monthly budget for {name} ({platform})",
     "noPublishedQuota": "+{count} with no published quota",
     "noPublishedQuotaTitle": "These models have no documented monthly token budget, so there is no remaining figure to show.",
@@ -565,6 +565,7 @@
     "pasteKeyPlaceholder": "కీని ఇక్కడ అతికించండి",
     "pasteSeveral": "అనేకం అతికించండి",
     "keyOptionalHint": "ఐచ్ఛికం: అనామక ఉచిత శ్రేణి కోసం (ప్రతి IPకి రేట్ పరిమితి) ఖాళీగా ఉంచండి, లేదా మీ ఖాతాను ఉపయోగించడానికి మీ స్వంత కీని అతికించండి.",
+    "spacesTokenHint": "ఐచ్ఛికం: ఎంచుకున్న ప్రచురణకర్త Space మీ టోకెన్‌ను అందుకుంటుంది. ఉచిత వ్యక్తిగత ఖాతా నుంచి మోడల్‌ను అమలు చేయడానికి మాత్రమే అనుమతి ఉన్న ప్రత్యేక టోకెన్ వాడండి లేదా అజ్ఞాత వినియోగానికి ఖాళీగా ఉంచండి.",
     "enable": "ప్రారంభించు",
     "noProviderKeys": "ఇంకా ప్రొవైడర్ కీలు లేవు. రూటింగ్ ప్రారంభించడానికి పైన ఒకదాన్ని జోడించండి.",
     "filterPlaceholder": "ఫిల్టర్ ప్రొవైడర్లు లేదా కీలు",
@@ -1344,7 +1345,10 @@
     "versionReady": "వెర్షన్ {version} ఇన్‌స్టాల్‌కు సిద్ధంగా ఉంది",
     "releaseNotes": "విడుదల గమనికలు",
     "tryAgain": "మళ్లీ ప్రయత్నించండి",
-    "offline": "మీ ఇంటర్నెట్ కనెక్షన్‌ను తనిఖీ చేసి మళ్లీ ప్రయత్నించండి."
+    "offline": "మీ ఇంటర్నెట్ కనెక్షన్‌ను తనిఖీ చేసి మళ్లీ ప్రయత్నించండి.",
+    "storeTitle": "అప్‌డేట్‌లు Microsoft Store నుండి వస్తాయి",
+    "storeDetail": "సెటప్ .exe ఉపయోగించవద్దు. అది వేరే డేటాతో రెండో యాప్‌ను ఇన్‌స్టాల్ చేస్తుంది.",
+    "openStore": "Store తెరవండి"
   },
   "search": {
     "tab": "Search",
@@ -1410,5 +1414,20 @@
     "tryConfidence": "{value}% నమ్మకం",
     "tryServedBy": "{model} · {latency} ms",
     "exampleTitle": "ఉదాహరణ అభ్యర్థన"
+  },
+  "pausedKeys": {
+    "oneWithTime": "ఉచిత పరిమితుల వల్ల 1 కీ తాత్కాలికంగా ఆగింది. ఇది {time}కి తిరిగి వస్తుంది.",
+    "manyWithTime": "ఉచిత పరిమితుల వల్ల {count} కీలు తాత్కాలికంగా ఆగాయి. ఇవి {time}కి తిరిగి వస్తాయి.",
+    "manyFirstWithTime": "ఉచిత పరిమితుల వల్ల {count} కీలు తాత్కాలికంగా ఆగాయి. మొదటి కీ {time}కి తిరిగి వస్తుంది.",
+    "oneNoTime": "ఉచిత పరిమితుల వల్ల 1 కీ తాత్కాలికంగా ఆగింది. ఇది తానంతట అదే తిరిగి వస్తుంది.",
+    "manyNoTime": "ఉచిత పరిమితుల వల్ల {count} కీలు తాత్కాలికంగా ఆగాయి. ఇవి తానంతట అవే తిరిగి వస్తాయి.",
+    "allNoCountWithTime": "ఉచిత పరిమితుల వల్ల మీ కీలు తాత్కాలికంగా ఆగాయి. మొదటి కీ {time}కి తిరిగి వస్తుంది.",
+    "allNoCount": "ఉచిత పరిమితుల వల్ల మీ కీలు తాత్కాలికంగా ఆగాయి. ఇవి తానంతట అవే తిరిగి వస్తాయి.",
+    "addMoreProviders": "మరిన్ని ప్రొవైడర్లను జోడించండి",
+    "moreProvidersHint": "ఎక్కువ ప్రొవైడర్లు అంటే తక్కువ ఆటంకం.",
+    "tryAdding": "మంచి ఉచిత ఎంపికలు:",
+    "keyPausedUntil": "{time} వరకు ఆగింది",
+    "keyPaused": "ఉచిత పరిమితి వల్ల ఆగింది",
+    "groupPaused": "{count} ఆగాయి"
   }
 }

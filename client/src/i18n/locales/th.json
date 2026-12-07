@@ -38,7 +38,7 @@
     "serverUnreachableAfter": ").",
     "setupCode": "รหัสการตั้งค่า",
     "setupCodePlaceholder": "รหัสจากบันทึกเซิร์ฟเวอร์",
-    "setupCodeHint": "การตั้งค่าจากอุปกรณ์อื่นจำเป็นต้องมีรหัสแบบใช้ครั้งเดียวที่พิมพ์อยู่ในบันทึกของเซิร์ฟเวอร์เมื่อเริ่มต้นระบบ",
+    "setupCodeHint": "ป้อนรหัสแบบใช้ครั้งเดียวจากบันทึกเซิร์ฟเวอร์",
     "changePassword": "เปลี่ยนรหัสผ่าน",
     "changeEmail": "เปลี่ยนอีเมล",
     "forgotPassword": "ลืมรหัสผ่าน?",
@@ -210,7 +210,7 @@
     "monthlyTokenBudget": "งบประมาณโทเค็นรายเดือน",
     "remaining": "ที่เหลืออยู่",
     "used": "ใช้แล้ว",
-    "usedScopeHint": "Chat requests only, since the start of this calendar month, summed over every model in the active chain — custom endpoints included. Traffic you send to a provider outside FreeTier Router is not counted.",
+    "usedScopeHint": "คำขอแชตตั้งแต่ต้นเดือนปฏิทินนี้ เฉพาะโมเดลที่มีโควตารายเดือนที่เผยแพร่ ทุกโมเดลรวมกันใช้ไป {total} ทราฟฟิกที่คุณส่งไปยังผู้ให้บริการนอก FreeTier Router จะไม่ถูกนับ",
     "legendRemainingTitle": "Remaining / monthly budget for {name} ({platform})",
     "noPublishedQuota": "+{count} with no published quota",
     "noPublishedQuotaTitle": "These models have no documented monthly token budget, so there is no remaining figure to show.",
@@ -565,6 +565,7 @@
     "pasteKeyPlaceholder": "วางคีย์ที่นี่",
     "pasteSeveral": "วางหลายรายการ",
     "keyOptionalHint": "ไม่บังคับ: เว้นว่างไว้เพื่อใช้ระดับฟรีแบบไม่ระบุตัวตน (จำกัดอัตราต่อ IP) หรือวางคีย์ของคุณเองเพื่อใช้บัญชีของคุณ",
+    "spacesTokenHint": "ไม่บังคับ: Space ของผู้เผยแพร่ที่เลือกจะได้รับโทเค็นของคุณ ใช้โทเค็นเฉพาะสำหรับการอนุมานจากบัญชีส่วนตัวฟรี หรือเว้นว่างเพื่อใช้งานแบบไม่ระบุตัวตน",
     "enable": "เปิดใช้งาน",
     "noProviderKeys": "ยังไม่มีคีย์ผู้ให้บริการ เพิ่มหนึ่งรายการด้านบนเพื่อเริ่มการกำหนดเส้นทาง",
     "filterPlaceholder": "กรองผู้ให้บริการหรือคีย์",
@@ -1344,7 +1345,10 @@
     "versionReady": "เวอร์ชัน {version} พร้อมติดตั้งแล้ว",
     "releaseNotes": "บันทึกประจำรุ่น",
     "tryAgain": "ลองอีกครั้ง",
-    "offline": "ตรวจสอบการเชื่อมต่ออินเทอร์เน็ตแล้วลองอีกครั้ง"
+    "offline": "ตรวจสอบการเชื่อมต่ออินเทอร์เน็ตแล้วลองอีกครั้ง",
+    "storeTitle": "อัปเดตมาจาก Microsoft Store",
+    "storeDetail": "อย่าใช้ไฟล์ติดตั้ง .exe เพราะจะติดตั้งแอปตัวที่สองที่มีข้อมูลแยกกัน",
+    "openStore": "เปิด Store"
   },
   "search": {
     "tab": "Search",
@@ -1410,5 +1414,20 @@
     "tryConfidence": "มั่นใจ {value}%",
     "tryServedBy": "{model} · {latency} ms",
     "exampleTitle": "ตัวอย่างคำขอ"
+  },
+  "pausedKeys": {
+    "oneWithTime": "คีย์ 1 รายการหยุดชั่วคราวตามขีดจำกัดฟรี จะกลับมาใช้งานได้เวลา {time}",
+    "manyWithTime": "คีย์ {count} รายการหยุดชั่วคราวตามขีดจำกัดฟรี จะกลับมาใช้งานได้เวลา {time}",
+    "manyFirstWithTime": "คีย์ {count} รายการหยุดชั่วคราวตามขีดจำกัดฟรี คีย์แรกจะกลับมาใช้งานได้เวลา {time}",
+    "oneNoTime": "คีย์ 1 รายการหยุดชั่วคราวตามขีดจำกัดฟรี จะกลับมาใช้งานได้เอง",
+    "manyNoTime": "คีย์ {count} รายการหยุดชั่วคราวตามขีดจำกัดฟรี จะกลับมาใช้งานได้เอง",
+    "allNoCountWithTime": "คีย์ของคุณหยุดชั่วคราวตามขีดจำกัดฟรี คีย์แรกจะกลับมาใช้งานได้เวลา {time}",
+    "allNoCount": "คีย์ของคุณหยุดชั่วคราวตามขีดจำกัดฟรี จะกลับมาใช้งานได้เอง",
+    "addMoreProviders": "เพิ่มผู้ให้บริการ",
+    "moreProvidersHint": "มีผู้ให้บริการมากขึ้นจะหยุดชั่วคราวน้อยลง",
+    "tryAdding": "ตัวเลือกฟรีที่น่าใช้:",
+    "keyPausedUntil": "หยุดชั่วคราวถึง {time}",
+    "keyPaused": "หยุดชั่วคราวตามขีดจำกัดฟรี",
+    "groupPaused": "หยุดชั่วคราว {count}"
   }
 }

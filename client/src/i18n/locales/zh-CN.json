@@ -38,7 +38,7 @@
     "serverUnreachableAfter": "）。",
     "setupCode": "启动代码",
     "setupCodePlaceholder": "来自服务器日志的代码",
-    "setupCodeHint": "从另一台设备完成设置，需要服务器启动时日志中显示的一次性代码。",
+    "setupCodeHint": "请输入服务器日志中的一次性启动代码。",
     "changePassword": "修改密码",
     "changeEmail": "修改邮箱",
     "forgotPassword": "忘记密码？",
@@ -210,7 +210,7 @@
     "monthlyTokenBudget": "每月词元额度",
     "remaining": "剩余",
     "used": "已用",
-    "usedScopeHint": "仅统计本自然月内的聊天请求，覆盖当前链路中的所有模型（包括自定义端点）。绕过 FreeTier Router 直接发往服务商的流量不计入。",
+    "usedScopeHint": "自本日历月开始以来的聊天请求，仅统计公布了月度配额的模型。所有模型合计使用了 {total}。您在 FreeTier Router 之外发送给提供商的流量不计入。",
     "legendRemainingTitle": "{name}（{platform}）的剩余量 / 每月额度",
     "noPublishedQuota": "另有 {count} 个未公布额度",
     "noPublishedQuotaTitle": "这些模型没有公布每月词元额度，因此无法显示剩余量。",
@@ -579,6 +579,7 @@
     "pasteKeyPlaceholder": "在此粘贴密钥",
     "pasteSeveral": "粘贴多个",
     "keyOptionalHint": "可选：留空则使用匿名免费层级（按 IP 限速），或粘贴您自己的密钥以使用您的账户。",
+    "spacesTokenHint": "可选：所选发布者的 Space 会收到你的令牌。请使用免费个人账户中仅允许推理的专用令牌，或留空以匿名访问。",
     "enable": "启用",
     "noProviderKeys": "尚无提供方密钥。在上方添加一个即可开始路由。",
     "filterPlaceholder": "筛选提供方或密钥",
@@ -1344,7 +1345,10 @@
     "versionReady": "版本 {version} 已可安装",
     "releaseNotes": "发行说明",
     "tryAgain": "重试",
-    "offline": "请检查网络连接后重试。"
+    "offline": "请检查网络连接后重试。",
+    "storeTitle": "更新通过 Microsoft Store 提供",
+    "storeDetail": "请勿使用安装程序 .exe。它会安装第二个应用，数据彼此独立。",
+    "openStore": "打开应用商店"
   },
   "search": {
     "tab": "搜索",
@@ -1410,5 +1414,20 @@
     "tryConfidence": "置信度 {value}%",
     "tryServedBy": "{model} · {latency} ms",
     "exampleTitle": "请求示例"
+  },
+  "pausedKeys": {
+    "oneWithTime": "1 个密钥因免费额度已暂停，将于 {time} 自动恢复。",
+    "manyWithTime": "{count} 个密钥因免费额度已暂停，将于 {time} 自动恢复。",
+    "manyFirstWithTime": "{count} 个密钥因免费额度已暂停，最早一个将于 {time} 自动恢复。",
+    "oneNoTime": "1 个密钥因免费额度已暂停，稍后会自动恢复。",
+    "manyNoTime": "{count} 个密钥因免费额度已暂停，稍后会自动恢复。",
+    "allNoCountWithTime": "您的密钥因免费额度已暂停，最早一个将于 {time} 自动恢复。",
+    "allNoCount": "您的密钥因免费额度已暂停，稍后会自动恢复。",
+    "addMoreProviders": "添加更多提供方",
+    "moreProvidersHint": "添加更多提供方可减少暂停。",
+    "tryAdding": "推荐的免费提供方：",
+    "keyPausedUntil": "暂停至 {time}",
+    "keyPaused": "因免费额度暂停",
+    "groupPaused": "{count} 个已暂停"
   }
 }

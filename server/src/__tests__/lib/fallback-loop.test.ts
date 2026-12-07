@@ -418,7 +418,7 @@ describe('exhaustedRetryError attempt trail + auth exhaustion', () => {
     expect(body.message).not.toContain('rate-limited');
   });
 
-  it('mixed attempts keep the rate-limit body and carry the trail + attempt count', () => {
+  it('mixed rate-limit and quota attempts keep the rate-limit 429 body with clear advice', () => {
     const attempts: AttemptRecord[] = [
       { platform: 'groq', modelId: 'llama-3.3-70b', keyOrdinal: 1, errorClass: 'rate_limited' },
       { platform: 'cloudflare', modelId: 'qwen', keyOrdinal: 2, errorClass: 'daily_quota_exhausted' },
@@ -426,9 +426,9 @@ describe('exhaustedRetryError attempt trail + auth exhaustion', () => {
     const body = exhaustedRetryError(new Error('429 Too Many Requests'), 20, { attempts });
     expect(body.kind).toBe('rate_limit');
     expect(body.status).toBe(429);
-    expect(body.message).toContain('after 2 attempts');
-    expect(body.message).toContain('groq/llama-3.3-70b key1: rate_limited');
-    expect(body.message).toContain('cloudflare/qwen key2: daily_quota_exhausted');
+    expect(body.code).toBe('rate_limit_exceeded');
+    expect(body.message).toContain('provider free limits');
+    expect(body.message).toContain('Add keys from more providers in Keys.');
   });
 
   it('a timed-out loop says so in the body', () => {
@@ -507,6 +507,55 @@ describe('runFallbackLoop: auth rotation (401 is key-fatal, not request-fatal)',
     const row = getDb().prepare('SELECT expires_at_ms FROM rate_limit_cooldowns WHERE platform = ? AND key_id = ?').get('fake', badRoute.keyId) as { expires_at_ms: number };
     expect(row.expires_at_ms - Date.now()).toBeGreaterThan(AUTH_FAILURE_COOLDOWN_MS - 10_000);
     // A key problem is not a model problem: no model penalty.
+    expect(getAllPenalties().some(p => p.modelDbId === badRoute.modelDbId)).toBe(false);
+  });
+});
+
+describe('a 403 that says the API key is invalid is key-auth, not model-forbidden', () => {
+  // Real relay body (LLMTR, see providers/llmtr.test.ts): a bad key answers 403.
+  const keyInvalid403 = () => Object.assign(new Error('LLMTR API error 403: Invalid API key'), { status: 403 });
+
+  it('classifies key-invalid 403 wordings as key-auth', () => {
+    expect(isKeyAuthError(keyInvalid403())).toBe(true);
+    expect(isKeyAuthError(Object.assign(new Error('API error 403: {"error":{"code":"invalid_api_key"}}'), { status: 403 }))).toBe(true);
+    expect(isKeyAuthError(Object.assign(new Error('API error 403: Incorrect API key provided'), { status: 403 }))).toBe(true);
+    expect(isKeyAuthError(Object.assign(new Error('API error 403: API key not valid. Please pass a valid API key.'), { status: 403 }))).toBe(true);
+    expect(classifyAttemptError(keyInvalid403())).toBe('auth');
+  });
+
+  it('keeps tier, plan, wallet and generic 403s off the key-auth path', () => {
+    for (const msg of [
+      'API error 403: Forbidden',
+      'API error 403: model is not available on the free tier',
+      'API error 403: Your API key does not have access to this model',
+      'API error 403: unauthorized model',
+      'API error 403: The Free plan is temporarily disabled due to abuse.',
+      'API error 403: insufficient user quota',
+      'API error 403: authentication failed for this region',
+    ]) {
+      expect(isKeyAuthError(Object.assign(new Error(msg), { status: 403 })), msg).toBe(false);
+    }
+    expect(classifyAttemptError(Object.assign(new Error('API error 403: model is not available on the free tier'), { status: 403 }))).toBe('forbidden');
+  });
+
+  it('rotates to a sibling key on the SAME model instead of skipping the model', async () => {
+    const badRoute = fakeRoute();
+    const goodRoute = fakeRoute({ modelDbId: badRoute.modelDbId, modelId: badRoute.modelId });
+    const routes = [badRoute, goodRoute];
+    const dispatch = vi.fn()
+      .mockRejectedValueOnce(keyInvalid403())
+      .mockResolvedValueOnce('done');
+    const state = newFallbackState();
+
+    await runFallbackLoop(hooksSkeleton({ state, route: (attempt) => routes[attempt], dispatch }));
+
+    expect(dispatch).toHaveBeenCalledTimes(2);
+    expect(state.skipModels.has(badRoute.modelDbId)).toBe(false);
+    expect(state.skipKeys.has(`fake:${badRoute.modelId}:${badRoute.keyId}`)).toBe(true);
+    expect(mockCheckKeyHealth).toHaveBeenCalledWith(badRoute.keyId);
+    // The 5-minute auth bench, not the day-long tier bench.
+    const row = getDb().prepare('SELECT expires_at_ms FROM rate_limit_cooldowns WHERE platform = ? AND key_id = ?').get('fake', badRoute.keyId) as { expires_at_ms: number };
+    expect(row.expires_at_ms - Date.now()).toBeLessThanOrEqual(AUTH_FAILURE_COOLDOWN_MS);
     expect(getAllPenalties().some(p => p.modelDbId === badRoute.modelDbId)).toBe(false);
   });
 });

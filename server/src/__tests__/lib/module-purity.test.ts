@@ -41,11 +41,15 @@ const PURE_MODULES = [
   'header-value.ts',
   // Socket peer and the nearest proxy's hop decide locality; nothing is injected (#1884).
   'loopback.ts',
+  // Vendor-documented capability table (#2260); catalog sync and model-state import it.
+  'model-capabilities.ts',
   'provider-identity.ts',
   'provider-size-parser.ts',
   'retry-hint.ts',
   // Search platform list; the provider list, keys route and search service import it.
   'search-platforms.ts',
+  // Shared by chat discovery, provider guards and the specialist adapters.
+  'specialist-ids.ts',
   // SSE keep-alive helper (#1642); env is injected, the response is a callback.
   'stream-keepalive.ts',
   'structured-output.ts',

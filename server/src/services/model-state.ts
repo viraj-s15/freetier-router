@@ -1,5 +1,6 @@
 import type { Db } from '../db/types.js';
 import type { applyCatalog } from './catalog-sync.js';
+import { resolveCatalogCapabilities } from '../lib/model-capabilities.js';
 
 export type CatalogModelKind = 'chat' | 'media';
 
@@ -104,10 +105,15 @@ function cachedCatalogDefaults(db: Db, platform: string, modelId: string): Store
       tpmLimit: model.limits.tpm, tpdLimit: model.limits.tpd,
       monthlyTokenBudget: model.monthlyTokenBudget ?? '',
       contextWindow: model.contextWindow,
-      supportsVision: model.supportsVision, supportsTools: model.supportsTools,
+      ...capabilityDefaults(model),
       enabled: model.enabled,
     };
   } catch { return {}; }
+}
+
+function capabilityDefaults(model: Parameters<typeof resolveCatalogCapabilities>[0]): Pick<StoredOverrides, 'supportsVision' | 'supportsTools'> {
+  const resolved = resolveCatalogCapabilities(model);
+  return { supportsVision: resolved.supportsVision === 1, supportsTools: resolved.supportsTools === 1 };
 }
 
 /** Called after catalog metadata is written, before local overrides are applied. */
@@ -305,9 +311,14 @@ export function retireCatalogModelUpstream(
   })();
 }
 
+// Only rows that are on get switched off, and those are marked as switched off
+// by the retirement (#2240). A row already off was off by the user's choice (or
+// is still marked from this retirement), so it is left exactly as it is.
 function switchOffRetiredModel(db: Db, modelDbId: number): void {
-  db.prepare('UPDATE fallback_config SET enabled = 0 WHERE model_db_id = ?').run(modelDbId);
-  db.prepare('UPDATE profile_models SET enabled = 0 WHERE model_db_id = ?').run(modelDbId);
+  for (const table of ['fallback_config', 'profile_models']) {
+    db.prepare(`UPDATE ${table} SET enabled = 0, disabled_by_retirement = 1 WHERE model_db_id = ? AND enabled = 1`)
+      .run(modelDbId);
+  }
 }
 
 /**
@@ -325,12 +336,16 @@ export function reinstateUpstreamRetiredCatalogModel(
   // Only the catalog's own row: a user-owned row with the same id is the
   // user's state, and the catalog never re-enables it. `models.enabled` is
   // never touched here, so a model the user switched off by hand stays off.
+  // The same holds per chain (#2240): only the rows the retirement switched
+  // off come back on, not a chain where the user had switched the model off.
   const row = db
     .prepare("SELECT id FROM models WHERE platform = ? AND model_id = ? AND source != 'user'")
     .get(platform, modelId) as { id: number } | undefined;
   if (row) {
-    db.prepare('UPDATE fallback_config SET enabled = 1 WHERE model_db_id = ?').run(row.id);
-    db.prepare('UPDATE profile_models SET enabled = 1 WHERE model_db_id = ?').run(row.id);
+    for (const table of ['fallback_config', 'profile_models']) {
+      db.prepare(`UPDATE ${table} SET enabled = 1, disabled_by_retirement = 0 WHERE model_db_id = ? AND disabled_by_retirement = 1`)
+        .run(row.id);
+    }
   }
   return true;
 }

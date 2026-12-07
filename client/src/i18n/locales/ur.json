@@ -38,7 +38,7 @@
     "serverUnreachableAfter": ")۔",
     "setupCode": "سیٹ اپ کوڈ",
     "setupCodePlaceholder": "سرور لاگ سے کوڈ",
-    "setupCodeHint": "کسی دوسرے آلے سے سیٹ اپ کرنے کے لیے سرور لاگز میں سٹارٹ اپ کے وقت پرنٹ کردہ ایک بار کوڈ کی ضرورت ہوتی ہے۔",
+    "setupCodeHint": "سرور لاگ سے ایک بار کا کوڈ درج کریں۔",
     "changePassword": "پاس ورڈ تبدیل کریں",
     "changeEmail": "ای میل تبدیل کریں",
     "forgotPassword": "پاس ورڈ بھول گئے؟",
@@ -210,7 +210,7 @@
     "monthlyTokenBudget": "ماہانہ ٹوکن بجٹ",
     "remaining": "باقی",
     "used": "استعمال کیا جاتا ہے",
-    "usedScopeHint": "Chat requests only, since the start of this calendar month, summed over every model in the active chain — custom endpoints included. Traffic you send to a provider outside FreeTier Router is not counted.",
+    "usedScopeHint": "اس کیلنڈر مہینے کے آغاز سے چیٹ درخواستیں، صرف ان ماڈلز پر جن کا شائع شدہ ماہانہ کوٹا ہے۔ تمام ماڈلز نے مل کر {total} استعمال کیے۔ FreeTier Router سے باہر کسی فراہم کنندہ کو بھیجی گئی ٹریفک شمار نہیں ہوتی۔",
     "legendRemainingTitle": "Remaining / monthly budget for {name} ({platform})",
     "noPublishedQuota": "+{count} with no published quota",
     "noPublishedQuotaTitle": "These models have no documented monthly token budget, so there is no remaining figure to show.",
@@ -565,6 +565,7 @@
     "pasteKeyPlaceholder": "یہاں کلید چسپاں کریں۔",
     "pasteSeveral": "کئی چسپاں کریں",
     "keyOptionalHint": "اختیاری: گمنام مفت درجے (فی IP شرح محدود) کے لیے خالی چھوڑیں، یا اپنا اکاؤنٹ استعمال کرنے کے لیے اپنی کلید پیسٹ کریں۔",
+    "spacesTokenHint": "اختیاری: منتخب ناشر کے Space کو آپ کا ٹوکن ملے گا۔ مفت ذاتی اکاؤنٹ کا الگ ٹوکن صرف ماڈل چلانے کی اجازت کے ساتھ استعمال کریں، یا گمنام استعمال کے لیے خالی چھوڑ دیں۔",
     "enable": "فعال کریں۔",
     "noProviderKeys": "ابھی تک کوئی فراہم کنندہ کیز نہیں ہیں۔ روٹنگ شروع کرنے کے لیے اوپر ایک شامل کریں۔",
     "filterPlaceholder": "فلٹر فراہم کنندگان یا چابیاں",
@@ -1344,7 +1345,10 @@
     "versionReady": "ورژن {version} انسٹال کے لیے تیار ہے",
     "releaseNotes": "ریلیز نوٹس",
     "tryAgain": "دوبارہ کوشش کریں",
-    "offline": "اپنا انٹرنیٹ کنکشن چیک کریں اور دوبارہ کوشش کریں۔"
+    "offline": "اپنا انٹرنیٹ کنکشن چیک کریں اور دوبارہ کوشش کریں۔",
+    "storeTitle": "اپ ڈیٹس Microsoft Store سے آتی ہیں",
+    "storeDetail": "سیٹ اپ ‎.exe استعمال نہ کریں۔ یہ الگ ڈیٹا کے ساتھ دوسری ایپ انسٹال کرتا ہے۔",
+    "openStore": "Store کھولیں"
   },
   "search": {
     "tab": "Search",
@@ -1410,5 +1414,20 @@
     "tryConfidence": "{value}% اعتماد",
     "tryServedBy": "{model} · {latency} ms",
     "exampleTitle": "مثالی درخواست"
+  },
+  "pausedKeys": {
+    "oneWithTime": "مفت حدود کی وجہ سے 1 کلید رکی ہوئی ہے۔ یہ {time} پر واپس آئے گی۔",
+    "manyWithTime": "مفت حدود کی وجہ سے {count} کلیدیں رکی ہوئی ہیں۔ یہ {time} پر واپس آئیں گی۔",
+    "manyFirstWithTime": "مفت حدود کی وجہ سے {count} کلیدیں رکی ہوئی ہیں۔ پہلی کلید {time} پر واپس آئے گی۔",
+    "oneNoTime": "مفت حدود کی وجہ سے 1 کلید رکی ہوئی ہے۔ یہ خود بخود واپس آئے گی۔",
+    "manyNoTime": "مفت حدود کی وجہ سے {count} کلیدیں رکی ہوئی ہیں۔ یہ خود بخود واپس آئیں گی۔",
+    "allNoCountWithTime": "مفت حدود کی وجہ سے آپ کی کلیدیں رکی ہوئی ہیں۔ پہلی کلید {time} پر واپس آئے گی۔",
+    "allNoCount": "مفت حدود کی وجہ سے آپ کی کلیدیں رکی ہوئی ہیں۔ یہ خود بخود واپس آئیں گی۔",
+    "addMoreProviders": "مزید فراہم کنندگان شامل کریں",
+    "moreProvidersHint": "زیادہ فراہم کنندگان سے وقفے کم ہوتے ہیں۔",
+    "tryAdding": "اچھے مفت اختیارات:",
+    "keyPausedUntil": "{time} تک رکا ہوا",
+    "keyPaused": "مفت حدود کی وجہ سے رکا ہوا",
+    "groupPaused": "{count} رکی ہوئی"
   }
 }

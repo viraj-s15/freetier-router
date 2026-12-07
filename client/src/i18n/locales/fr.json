@@ -38,7 +38,7 @@
     "serverUnreachableAfter": ").",
     "setupCode": "Code de configuration",
     "setupCodePlaceholder": "code des journaux du serveur",
-    "setupCodeHint": "La configuration à partir d'un autre appareil nécessite le code à usage unique imprimé dans les journaux du serveur au démarrage.",
+    "setupCodeHint": "Saisissez le code à usage unique des journaux du serveur.",
     "changePassword": "Changer le mot de passe",
     "changeEmail": "Changer l'adresse e-mail",
     "forgotPassword": "Mot de passe oublié ?",
@@ -210,7 +210,7 @@
     "monthlyTokenBudget": "Budget mensuel de tokens",
     "remaining": "restant",
     "used": "utilisés",
-    "usedScopeHint": "Uniquement les requêtes de chat, depuis le début de ce mois civil, cumulées sur tous les modèles de la chaîne active, endpoints personnalisés compris. Le trafic envoyé à un fournisseur en dehors de FreeTier Router n'est pas compté.",
+    "usedScopeHint": "Requêtes de chat depuis le début de ce mois civil, uniquement sur les modèles avec un quota mensuel publié. Tous les modèles ensemble ont utilisé {total}. Le trafic que vous envoyez à un fournisseur en dehors de FreeTier Router n'est pas compté.",
     "legendRemainingTitle": "Restant / budget mensuel de {name} ({platform})",
     "noPublishedQuota": "+{count} sans quota publié",
     "noPublishedQuotaTitle": "Ces modèles n'ont pas de budget mensuel de jetons documenté ; il n'y a donc pas de restant à afficher.",
@@ -565,6 +565,7 @@
     "pasteKeyPlaceholder": "collez la clé ici",
     "pasteSeveral": "Coller plusieurs",
     "keyOptionalHint": "Facultatif : laissez vide pour utiliser l'offre gratuite anonyme (limitée par IP), ou collez votre propre clé pour utiliser votre compte.",
+    "spacesTokenHint": "Facultatif : le Space de l’éditeur sélectionné reçoit votre jeton. Utilisez un jeton réservé à l’inférence sur un compte personnel gratuit, ou laissez ce champ vide pour un accès anonyme.",
     "enable": "Activer",
     "noProviderKeys": "Aucune clé de fournisseur pour l'instant. Ajoutez-en une ci-dessus pour commencer le routage.",
     "filterPlaceholder": "Filtrer les fournisseurs ou les clés",
@@ -1344,7 +1345,10 @@
     "versionReady": "La version {version} est prête à être installée",
     "releaseNotes": "Notes de version",
     "tryAgain": "Réessayer",
-    "offline": "Vérifiez votre connexion internet et réessayez."
+    "offline": "Vérifiez votre connexion internet et réessayez.",
+    "storeTitle": "Les mises à jour viennent du Microsoft Store",
+    "storeDetail": "N'utilisez pas le programme d'installation .exe. Il installe une deuxième app avec des données séparées.",
+    "openStore": "Ouvrir le Store"
   },
   "search": {
     "tab": "Search",
@@ -1410,5 +1414,20 @@
     "tryConfidence": "Confiance : {value} %",
     "tryServedBy": "{model} · {latency} ms",
     "exampleTitle": "Exemple de requête"
+  },
+  "pausedKeys": {
+    "oneWithTime": "1 clé est en pause à cause des limites gratuites. Elle revient à {time}.",
+    "manyWithTime": "{count} clés sont en pause à cause des limites gratuites. Elles reviennent à {time}.",
+    "manyFirstWithTime": "{count} clés sont en pause à cause des limites gratuites. La première revient à {time}.",
+    "oneNoTime": "1 clé est en pause à cause des limites gratuites. Elle reviendra automatiquement.",
+    "manyNoTime": "{count} clés sont en pause à cause des limites gratuites. Elles reviendront automatiquement.",
+    "allNoCountWithTime": "Vos clés sont en pause à cause des limites gratuites. La première revient à {time}.",
+    "allNoCount": "Vos clés sont en pause à cause des limites gratuites. Elles reviendront automatiquement.",
+    "addMoreProviders": "Ajouter plus de fournisseurs",
+    "moreProvidersHint": "Plus de fournisseurs signifient moins de pauses.",
+    "tryAdding": "Bonnes options gratuites :",
+    "keyPausedUntil": "En pause jusqu'à {time}",
+    "keyPaused": "En pause (limites gratuites)",
+    "groupPaused": "{count} en pause"
   }
 }

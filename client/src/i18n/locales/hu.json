@@ -38,7 +38,7 @@
     "serverUnreachableAfter": ").",
     "setupCode": "Beállítási kód",
     "setupCodePlaceholder": "Kód a szervernaplókból",
-    "setupCodeHint": "Egy másik eszközről való beállításhoz az egyszeri kód a szervernaplókban megjelent a kezdetekor szükséges.",
+    "setupCodeHint": "Adja meg az egyszeri kódot a szervernaplókból.",
     "changePassword": "Jelszó módosítása",
     "changeEmail": "E-mail módosítása",
     "forgotPassword": "Elfelejtette a jelszavát?",
@@ -210,7 +210,7 @@
     "monthlyTokenBudget": "Havi token költségvetés",
     "remaining": "Maradék",
     "used": "Használt",
-    "usedScopeHint": "Chat requests only, since the start of this calendar month, summed over every model in the active chain — custom endpoints included. Traffic you send to a provider outside FreeTier Router is not counted.",
+    "usedScopeHint": "Csevegési kérések e naptári hónap eleje óta, csak a közzétett havi kvótával rendelkező modelleken. Az összes modell együtt {total} tokent használt. A FreeTier Router-n kívül a szolgáltatónak küldött forgalom nem számít bele.",
     "legendRemainingTitle": "Remaining / monthly budget for {name} ({platform})",
     "noPublishedQuota": "+{count} with no published quota",
     "noPublishedQuotaTitle": "These models have no documented monthly token budget, so there is no remaining figure to show.",
@@ -565,6 +565,7 @@
     "pasteKeyPlaceholder": "Itt illesztő kulcs",
     "pasteSeveral": "Több beillesztése",
     "keyOptionalHint": "Opcionális: hagyja üresen az anonim ingyenes szinthez (IP-nként korlátozott), vagy illessze be saját kulcsát a fiókja használatához.",
+    "spacesTokenHint": "Nem kötelező: a kiválasztott közzétevő Space-e megkapja a tokent. Ingyenes személyes fiókhoz tartozó, kizárólag következtetésre jogosító külön tokent használj, vagy hagyd üresen a névtelen használathoz.",
     "enable": "Engedélyezd",
     "noProviderKeys": "Még nincs szolgáltató kulcs. Teszünk hozzá egyet fentebb, hogy elkezdd az útvonaltervezést.",
     "filterPlaceholder": "Szűrőszolgáltatók vagy kulcsok",
@@ -1344,7 +1345,10 @@
     "versionReady": "A(z) {version} verzió telepítésre kész",
     "releaseNotes": "Kiadási jegyzetek",
     "tryAgain": "Próbálja újra",
-    "offline": "Ellenőrizze az internetkapcsolatot, és próbálja újra."
+    "offline": "Ellenőrizze az internetkapcsolatot, és próbálja újra.",
+    "storeTitle": "A frissítések a Microsoft Store-ból érkeznek",
+    "storeDetail": "Ne használja a telepítő .exe fájlt. Egy második alkalmazást telepít külön adatokkal.",
+    "openStore": "Store megnyitása"
   },
   "search": {
     "tab": "Search",
@@ -1410,5 +1414,20 @@
     "tryConfidence": "{value}%-os biztonság",
     "tryServedBy": "{model} · {latency} ms",
     "exampleTitle": "Példakérés"
+  },
+  "pausedKeys": {
+    "oneWithTime": "1 kulcs szünetel az ingyenes limitek miatt. {time}-kor visszatér.",
+    "manyWithTime": "{count} kulcs szünetel az ingyenes limitek miatt. {time}-kor visszatérnek.",
+    "manyFirstWithTime": "{count} kulcs szünetel az ingyenes limitek miatt. Az első {time}-kor visszatér.",
+    "oneNoTime": "1 kulcs szünetel az ingyenes limitek miatt. Magától visszatér.",
+    "manyNoTime": "{count} kulcs szünetel az ingyenes limitek miatt. Maguktól visszatérnek.",
+    "allNoCountWithTime": "A kulcsai szünetelnek az ingyenes limitek miatt. Az első {time}-kor visszatér.",
+    "allNoCount": "A kulcsai szünetelnek az ingyenes limitek miatt. Maguktól visszatérnek.",
+    "addMoreProviders": "További szolgáltatók hozzáadása",
+    "moreProvidersHint": "Több szolgáltató kevesebb szünetet jelent.",
+    "tryAdding": "Jó ingyenes lehetőségek:",
+    "keyPausedUntil": "Szünetel eddig: {time}",
+    "keyPaused": "Szünetel (ingyenes limit)",
+    "groupPaused": "{count} szünetel"
   }
 }

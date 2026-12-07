@@ -38,7 +38,7 @@
     "serverUnreachableAfter": ")",
     "setupCode": "সেটআপ কোড",
     "setupCodePlaceholder": "সার্ভার লগ থেকে কোড",
-    "setupCodeHint": "অন্য ডিভাইস থেকে সেট আপ করার জন্য স্টার্টআপের সময় সার্ভার লগগুলিতে প্রিন্ট করা এককালীন কোড প্রয়োজন৷",
+    "setupCodeHint": "সার্ভার লগ থেকে এককালীন কোড দিন।",
     "changePassword": "পাসওয়ার্ড পরিবর্তন",
     "changeEmail": "ইমেল পরিবর্তন",
     "forgotPassword": "পাসওয়ার্ড ভুলে গেছেন?",
@@ -210,7 +210,7 @@
     "monthlyTokenBudget": "মাসিক টোকেন বাজেট",
     "remaining": "অবশিষ্ট",
     "used": "ব্যবহৃত",
-    "usedScopeHint": "Chat requests only, since the start of this calendar month, summed over every model in the active chain — custom endpoints included. Traffic you send to a provider outside FreeTier Router is not counted.",
+    "usedScopeHint": "এই ক্যালেন্ডার মাসের শুরু থেকে চ্যাট অনুরোধ, শুধুমাত্র প্রকাশিত মাসিক কোটা থাকা মডেলগুলিতে। সব মডেল মিলিয়ে {total} ব্যবহার করেছে। FreeTier Router-এর বাইরে কোনো প্রদানকারীকে পাঠানো ট্রাফিক গণনা করা হয় না।",
     "legendRemainingTitle": "Remaining / monthly budget for {name} ({platform})",
     "noPublishedQuota": "+{count} with no published quota",
     "noPublishedQuotaTitle": "These models have no documented monthly token budget, so there is no remaining figure to show.",
@@ -565,6 +565,7 @@
     "pasteKeyPlaceholder": "এখানে কী পেস্ট করুন",
     "pasteSeveral": "একাধিক পেস্ট করুন",
     "keyOptionalHint": "ঐচ্ছিক: বেনামী ফ্রি টিয়ারের জন্য খালি রাখুন (প্রতি IP-তে হার-সীমিত), অথবা আপনার অ্যাকাউন্ট ব্যবহার করতে নিজের কী পেস্ট করুন।",
+    "spacesTokenHint": "ঐচ্ছিক: নির্বাচিত প্রকাশকের Space আপনার টোকেনটি পাবে। বিনামূল্যের ব্যক্তিগত অ্যাকাউন্ট থেকে শুধু মডেল চালানোর অনুমতিসহ আলাদা টোকেন ব্যবহার করুন, অথবা পরিচয় গোপন রেখে ব্যবহারের জন্য খালি রাখুন।",
     "enable": "সক্ষম করুন",
     "noProviderKeys": "এখনও কোন প্রদানকারী কী. রাউটিং শুরু করতে উপরে একটি যোগ করুন।",
     "filterPlaceholder": "ফিল্টার প্রদানকারী বা কী",
@@ -1344,7 +1345,10 @@
     "versionReady": "সংস্করণ {version} ইনস্টলের জন্য প্রস্তুত",
     "releaseNotes": "রিলিজ নোট",
     "tryAgain": "আবার চেষ্টা করুন",
-    "offline": "আপনার ইন্টারনেট সংযোগ দেখে আবার চেষ্টা করুন।"
+    "offline": "আপনার ইন্টারনেট সংযোগ দেখে আবার চেষ্টা করুন।",
+    "storeTitle": "আপডেট Microsoft Store থেকে আসে",
+    "storeDetail": "সেটআপ .exe ব্যবহার করবেন না। এটি আলাদা ডেটাসহ দ্বিতীয় একটি অ্যাপ ইনস্টল করে।",
+    "openStore": "Store খুলুন"
   },
   "search": {
     "tab": "Search",
@@ -1410,5 +1414,20 @@
     "tryConfidence": "{value}% নিশ্চিত",
     "tryServedBy": "{model} · {latency} ms",
     "exampleTitle": "উদাহরণ অনুরোধ"
+  },
+  "pausedKeys": {
+    "oneWithTime": "ফ্রি সীমার কারণে 1টি কী বিরতিতে আছে। এটি {time}-এ ফিরে আসবে।",
+    "manyWithTime": "ফ্রি সীমার কারণে {count}টি কী বিরতিতে আছে। সেগুলো {time}-এ ফিরে আসবে।",
+    "manyFirstWithTime": "ফ্রি সীমার কারণে {count}টি কী বিরতিতে আছে। প্রথমটি {time}-এ ফিরে আসবে।",
+    "oneNoTime": "ফ্রি সীমার কারণে 1টি কী বিরতিতে আছে। এটি নিজেই ফিরে আসবে।",
+    "manyNoTime": "ফ্রি সীমার কারণে {count}টি কী বিরতিতে আছে। সেগুলো নিজেই ফিরে আসবে।",
+    "allNoCountWithTime": "ফ্রি সীমার কারণে আপনার কীগুলো বিরতিতে আছে। প্রথমটি {time}-এ ফিরে আসবে।",
+    "allNoCount": "ফ্রি সীমার কারণে আপনার কীগুলো বিরতিতে আছে। সেগুলো নিজেই ফিরে আসবে।",
+    "addMoreProviders": "আরও প্রোভাইডার যোগ করুন",
+    "moreProvidersHint": "বেশি প্রোভাইডার মানে কম বিরতি।",
+    "tryAdding": "ভালো ফ্রি বিকল্প:",
+    "keyPausedUntil": "{time} পর্যন্ত বিরতিতে",
+    "keyPaused": "ফ্রি সীমার কারণে বিরতিতে",
+    "groupPaused": "{count}টি বিরতিতে"
   }
 }

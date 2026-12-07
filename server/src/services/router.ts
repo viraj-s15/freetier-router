@@ -14,6 +14,7 @@ import {
   acquireLease,
   releaseLease,
   getSoonestCooldownExpiry,
+  getPausedKeysSummary,
   modelWindowUsedFraction,
 } from './ratelimit.js';
 import {
@@ -27,7 +28,7 @@ import {
   observedSpeedRank, TIMEOUT_LATENCY_CAP_MS,
   type HeadroomThresholds,
 } from './scoring.js';
-import { TIMEOUT_ERROR_MARKERS, isProviderMomentFailure } from '../lib/error-classify.js';
+import { TIMEOUT_ERROR_MARKERS, isProviderMomentFailure, isKeyScopedFailure } from '../lib/error-classify.js';
 import { checkMonthlyBudget, reserveMonthlyBudget } from './key-budget.js';
 import { cloudflareNeuronsAvailable } from './cloudflare-neurons.js';
 import { applyModelWeightOverride, getModelWeightOverrides } from './model-weight-overrides.js';
@@ -74,6 +75,61 @@ export function formatResetEta(soonestResetMs: number | null | undefined, now = 
   const mins = Math.round(secs / 60);
   if (mins < 90) return `~${mins}m`;
   return `~${Math.round(mins / 60)}h`;
+}
+
+/**
+ * Plain-English relative return time for client-facing messages
+ * (e.g. "in about 6 minutes"). Returns null when unknown or already lapsed.
+ */
+export function formatRelativeReturnTime(resumeAtMs: number | null | undefined, now = Date.now()): string | null {
+  if (resumeAtMs == null) return null;
+  const deltaMs = resumeAtMs - now;
+  if (deltaMs <= 0) return null;
+  const secs = Math.round(deltaMs / 1000);
+  if (secs < 45) return 'in under a minute';
+  const mins = Math.round(secs / 60);
+  if (mins <= 1) return 'in about 1 minute';
+  if (mins < 90) return `in about ${mins} minutes`;
+  const hours = Math.round(mins / 60);
+  if (hours <= 1) return 'in about 1 hour';
+  return `in about ${hours} hours`;
+}
+
+/**
+ * Short, plain-English rate-limit/paused-keys error message for API clients.
+ * Always states how many keys are paused (when known), when the first comes
+ * back in relative time (when known), and what to do.
+ */
+export function formatPausedKeysMessage(
+  pausedKeyCount: number,
+  soonestResumeAtMs: number | null | undefined,
+  opts?: { now?: number; prefix?: string; timedOut?: boolean; budgetMs?: number; allReturnSameMinute?: boolean },
+): string {
+  const eta = formatRelativeReturnTime(soonestResumeAtMs, opts?.now);
+  const prefix = opts?.prefix ? `${opts.prefix} ` : '';
+  const budgetNote = opts?.timedOut && opts.budgetMs
+    ? ` (retry time budget ${Math.round(opts.budgetMs / 1000)}s exceeded)`
+    : '';
+  const action = 'Add keys from more providers in Keys.';
+
+  if (pausedKeyCount === 1) {
+    const first = eta
+      ? `${prefix}1 key is paused by provider free limits and comes back ${eta}${budgetNote}.`
+      : `${prefix}1 key is paused by provider free limits and will come back on its own${budgetNote}.`;
+    return `${first} ${action}`;
+  }
+  if (pausedKeyCount > 1) {
+    const first = eta
+      ? (opts?.allReturnSameMinute
+        ? `${prefix}${pausedKeyCount} keys are paused by provider free limits and come back ${eta}${budgetNote}.`
+        : `${prefix}${pausedKeyCount} keys are paused by provider free limits, and the first comes back ${eta}${budgetNote}.`)
+      : `${prefix}${pausedKeyCount} keys are paused by provider free limits and will come back on their own${budgetNote}.`;
+    return `${first} ${action}`;
+  }
+  const first = eta
+    ? `${prefix}All available keys hit provider free limits, and the first comes back ${eta}${budgetNote}.`
+    : `${prefix}All available keys hit provider free limits right now${budgetNote}.`;
+  return `${first} ${action}`;
 }
 
 const EXHAUSTION_ADVICE = 'Add more API keys or wait for rate limits to reset.';
@@ -288,7 +344,7 @@ const DECAY_AMOUNT = 1;            // remove this much penalty per decay interva
  * Record an upstream failure for a model — increases its penalty so it sinks in
  * priority. Default weight is the LIGHT one for ordinary upstream failures
  * (5xx/timeout/empty stream, +1); callers that know they saw a hard limit
- * signal (429/402) pass the heavier weight — a quota limit is the stronger,
+ * signal (a 429) pass the heavier weight — a quota limit is the stronger,
  * longer-lived health cue.
  */
 export function recordModelFailure(modelDbId: number, weight = PENALTY_PER_FAIL) {
@@ -523,10 +579,19 @@ export function setProviderMomentAttribution(enabled: boolean): void {
   refreshStatsCache(getDb(), true);
 }
 
-// The failure_attribution value for one attempt error, or null when the
-// feature is off or the error is not a provider-moment failure. Route call
-// sites pass this straight through to logRequest.
+// The failure_attribution value for one attempt error. Route call sites pass
+// this straight through to logRequest.
+//   'key_scoped'      — the key or its account failed (an empty wallet, a
+//                       suspended plan, an invalid key; isKeyScopedFailure).
+//                       Always tagged, whatever the switch below says: the
+//                       fallback loop already keeps these out of the model's
+//                       failure window unconditionally (#2271), and the stats
+//                       cache keeps them out of the MODEL's reliability while
+//                       still counting them against the key.
+//   'provider_moment' — only with the #1347 switch on.
+//   null              — everything else.
 export function failureAttributionFor(err: any): string | null {
+  if (isKeyScopedFailure(err)) return 'key_scoped';
   if (!isProviderMomentAttributionEnabled()) return null;
   return isProviderMomentFailure(err) ? 'provider_moment' : null;
 }
@@ -921,11 +986,19 @@ export function refreshStatsCache(db: Db, force = false): void {
   const pmExcluded = isProviderMomentAttributionEnabled()
     ? " AND (failure_attribution IS NULL OR failure_attribution <> 'provider_moment')"
     : '';
+  // #2271 follow-up: 'key_scoped' failures (an empty wallet, a suspended plan,
+  // an invalid key) are evidence about the KEY: counted apart so the per-key
+  // aggregate keeps them and the per-model one drops them. Rows logged before
+  // the tag existed are NULL and keep counting against the model until they
+  // age out of the 7-day window. No backfill: it would fix at most a week of
+  // rows, and the stored text is a sanitized message without the structured
+  // status the classifier trusts first.
   const buckets = db.prepare(`
     SELECT platform, model_id, key_id,
       CAST((julianday('now') - julianday(created_at)) AS INTEGER) AS age_days,
       COUNT(*) AS total,
       SUM(CASE WHEN status = 'success' THEN 1 ELSE 0 END) AS successes,
+      SUM(CASE WHEN status <> 'success' AND failure_attribution = 'key_scoped' THEN 1 ELSE 0 END) AS key_scoped,
       SUM(CASE WHEN status = 'success' THEN output_tokens ELSE 0 END) AS succ_out,
       SUM(CASE WHEN status = 'success' THEN latency_ms ELSE 0 END) AS succ_lat,
       SUM(CASE WHEN status = 'success' AND ttfb_ms IS NOT NULL THEN ttfb_ms ELSE 0 END) AS succ_ttfb_sum,
@@ -937,7 +1010,7 @@ export function refreshStatsCache(db: Db, force = false): void {
     GROUP BY platform, model_id, key_id, age_days
   `).all(since) as Array<{
     platform: string; model_id: string; key_id: number | null; age_days: number; total: number; successes: number;
-    succ_out: number; succ_lat: number; succ_ttfb_sum: number; succ_ttfb_cnt: number;
+    key_scoped: number; succ_out: number; succ_lat: number; succ_ttfb_sum: number; succ_ttfb_cnt: number;
     timeouts: number; timeout_lat: number;
   }>;
 
@@ -952,9 +1025,11 @@ export function refreshStatsCache(db: Db, force = false): void {
   // its handful of successes were quick.
   interface Acc { wSucc: number; wFail: number; wOut: number; wLat: number; wTtfbSum: number; wTtfbCnt: number; wTimeouts: number }
   const emptyAcc = (): Acc => ({ wSucc: 0, wFail: 0, wOut: 0, wLat: 0, wTtfbSum: 0, wTtfbCnt: 0, wTimeouts: 0 });
-  const addBucket = (a: Acc, w: number, b: (typeof buckets)[number]): void => {
+  // keyLevel: the per-key aggregate also counts key-scoped failures; the
+  // per-model one does not (they say nothing about the model).
+  const addBucket = (a: Acc, w: number, b: (typeof buckets)[number], keyLevel: boolean): void => {
     a.wSucc += w * b.successes;
-    a.wFail += w * (b.total - b.successes);
+    a.wFail += w * (b.total - b.successes - (keyLevel ? 0 : b.key_scoped));
     a.wOut += w * b.succ_out;
     a.wLat += w * (b.succ_lat + b.timeout_lat);
     a.wTtfbSum += w * (b.succ_ttfb_sum + b.timeout_lat);
@@ -977,12 +1052,12 @@ export function refreshStatsCache(db: Db, force = false): void {
     const w = decayWeight(b.age_days);
     let a = acc.get(key);
     if (!a) acc.set(key, a = emptyAcc());
-    addBucket(a, w, b);
+    addBucket(a, w, b, false);
     if (b.key_id != null) {
       const kk = `${key}:${b.key_id}`;
       let ka = keyAcc.get(kk);
       if (!ka) keyAcc.set(kk, ka = emptyAcc());
-      addBucket(ka, w, b);
+      addBucket(ka, w, b, true);
     }
   }
 
@@ -2017,6 +2092,85 @@ export function pinnedModelFitsRequestSize(modelDbId: number, estimatedTokens: n
   return !entry || rowFitsRequestSize(entry, estimatedTokens);
 }
 
+export interface PinnedModelUnavailableInfo {
+  reason: 'disabled' | 'no_key' | 'paused' | 'rate_limited' | 'too_large' | 'unavailable';
+  error: string;
+  pausedKeyCount?: number;
+  retryAtMs?: number;
+  allReturnSameMinute?: boolean;
+}
+
+/**
+ * Explain why routePinnedModel returned null for a single model (used by the
+ * dashboard's model Test button so paused keys do not look like missing keys).
+ */
+export function diagnosePinnedModelUnavailable(
+  modelDbId: number,
+  estimatedTokens = 1000,
+  now = Date.now(),
+): PinnedModelUnavailableInfo {
+  const db = getDb();
+  const entry = getModelChainRow(db, modelDbId);
+  if (!entry) {
+    return {
+      reason: 'disabled',
+      error: 'This model is turned off. Enable it in Models to test it.',
+    };
+  }
+  if (!rowFitsRequestSize(entry, estimatedTokens)) {
+    return {
+      reason: 'too_large',
+      error: 'This request is too large for this model.',
+    };
+  }
+  if (!hasProvider(entry.platform as Platform)) {
+    return {
+      reason: 'unavailable',
+      error: 'No provider is available for this model.',
+    };
+  }
+
+  const allKeys = db.prepare(
+    "SELECT id, model_scope_json FROM api_keys WHERE platform = ? AND enabled = 1 AND status IN ('healthy', 'unknown')",
+  ).all(entry.platform) as { id: number; model_scope_json: string | null }[];
+  const endpointKeyIds = entry.platform === 'custom' && entry.key_id != null
+    ? customEndpointKeyIds(db, entry.key_id)
+    : null;
+  const eligibleKeyIds = allKeys
+    .filter(k => (!endpointKeyIds || endpointKeyIds.has(k.id)) && scopeAllows(parseModelScope(k.model_scope_json), entry.model_id))
+    .map(k => k.id);
+
+  if (eligibleKeyIds.length === 0) {
+    return {
+      reason: 'no_key',
+      error: 'No enabled API key is set up for this model. Add keys from more providers in Keys.',
+    };
+  }
+
+  const paused = getPausedKeysSummary(now, {
+    platform: entry.platform,
+    modelId: entry.model_id,
+    keyIds: eligibleKeyIds,
+  });
+  if (paused.pausedKeyCount > 0) {
+    return {
+      reason: 'paused',
+      pausedKeyCount: paused.pausedKeyCount,
+      ...(paused.soonestResumeAtMs != null ? { retryAtMs: paused.soonestResumeAtMs } : {}),
+      allReturnSameMinute: paused.allReturnSameMinute,
+      error: formatPausedKeysMessage(paused.pausedKeyCount, paused.soonestResumeAtMs, {
+        now,
+        allReturnSameMinute: paused.allReturnSameMinute,
+      }),
+    };
+  }
+
+  return {
+    reason: 'rate_limited',
+    error: formatPausedKeysMessage(0, null, { now }),
+  };
+}
+
 /**
  * Resolve a logical model group's member db ids to an ordered ChainRow[] for
  * strict group-pin routing (the "unify" feature). Each catalog-enabled member
@@ -2285,7 +2439,7 @@ export function resolveFusionCandidate(
  *   global one. Set by the `auto:<axis>` aliases (ResolvedChain.strategyOverride,
  *   #1628); leave unset everywhere else.
  */
-export function routeRequest(estimatedTokens = 1000, skipKeys?: Set<string>, preferredModelDbId?: number, requireVision = false, requireTools = false, skipModels?: Set<number>, prefetchedChain?: ChainRow[], requireStructured = false, skipPlatforms?: Set<string>, exactOutputReserve = 0, task?: 'code' | 'chat', strategyOverride?: PresetStrategy): RouteResult {
+export function routeRequest(estimatedTokens = 1000, skipKeys?: Set<string>, preferredModelDbId?: number, requireVision = false, requireTools = false, skipModels?: Set<number>, prefetchedChain?: ChainRow[], requireStructured = false, skipPlatforms?: Set<string>, exactOutputReserve = 0, task?: 'code' | 'chat', strategyOverride?: PresetStrategy, explicitModel?: string | null): RouteResult {
   const db = getDb();
 
   const rawChain = prefetchedChain ?? getActiveChain(db);
@@ -2438,6 +2592,8 @@ export function routeRequest(estimatedTokens = 1000, skipKeys?: Set<string>, pre
   const marginDeferred: ChainRow[] = [];
   const toolDeferred: ChainRow[] = [];
   for (const e of routableChain) {
+    // Personal interaction only: a sticky choice or preset is not an explicit request.
+    if (e.platform === 'meganova' && explicitModel !== e.model_id) continue;
     if (requireTools && e.model_db_id !== preferredModelDbId && isToolBenched(e.platform, e.model_id, e.endpoint_scope)) {
       toolDeferred.push(e);
       continue;

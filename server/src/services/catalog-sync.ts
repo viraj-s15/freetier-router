@@ -1,4 +1,5 @@
 import { specialistTask, type SpecialistRow } from './specialist-text.js';
+import { isToolcallDecision } from '../lib/specialist-ids.js';
 import crypto from 'crypto';
 import type { Db } from '../db/types.js';
 import { getDb, getSetting, setSetting } from '../db/index.js';
@@ -23,6 +24,7 @@ import {
 import { ensureAllModelsInProfiles } from './profile-models.js';
 import { applyKeylessDefaults } from './keyless-defaults.js';
 import { afterCatalogApply } from './discovered-model-checks.js';
+import { resolveCatalogCapabilities } from '../lib/model-capabilities.js';
 
 // Generative-media modalities are routed into the separate media_models table
 // (see services/media.ts), never into the chat `models` table.
@@ -160,8 +162,11 @@ interface CatalogModel {
   monthlyTokenBudget: string | null;
   contextWindow: number | null;
   enabled: boolean;
-  supportsVision: boolean;
-  supportsTools: boolean;
+  /** Per platform+model. Absent/null = not checked for this row (#2260): the
+   *  app then fills it from lib/model-capabilities.ts, true only where the
+   *  vendor documents it. An explicit false always stays false. */
+  supportsVision?: boolean | null;
+  supportsTools?: boolean | null;
   /** 'text' (default/absent) routes to the chat `models` table; 'image'/'audio'
    *  route to the separate `media_models` table. */
   modality?: string;
@@ -695,7 +700,7 @@ function applyCatalogInner(db: Db, catalog: Catalog): NonNullable<SyncResult['co
         continue;
       }
 
-      if (specialistTask(m.modelId, m.platform) || m.platform === 'custom' || !hasProvider(m.platform as Platform)) {
+      if (specialistTask(m.modelId, m.platform) || isToolcallDecision(m.platform,m.modelId) || m.platform === 'custom' || !hasProvider(m.platform as Platform)) {
         // An older binary may receive models for providers it cannot route yet;
         // skip them — they will appear after the user updates the app.
         counts.skippedUnknownPlatform++;
@@ -741,8 +746,7 @@ function applyCatalogInner(db: Db, catalog: Catalog): NonNullable<SyncResult['co
         tpd: m.limits.tpd,
         monthlyTokenBudget: m.monthlyTokenBudget,
         contextWindow: m.contextWindow,
-        supportsVision: m.supportsVision ? 1 : 0,
-        supportsTools: m.supportsTools ? 1 : 0,
+        ...resolveCatalogCapabilities(m),
       };
       if (row) {
         // Catalog disable wins (dead upstream); local disable also wins.
@@ -840,7 +844,7 @@ function applyCatalogInner(db: Db, catalog: Catalog): NonNullable<SyncResult['co
     for (const m of catalog.specialistTextModels ?? []) {
       if (specialistTask(m.modelId, m.platform) !== m.task) { counts.skippedUnknownPlatform++; continue; }
       if (isCatalogModelTombstoned(db, 'media', m.platform, m.modelId)) continue;
-      specialistIds.add(m.modelId);
+      specialistIds.add(m.platform+':'+m.modelId);
       const row = selectMedia.get(m.platform, m.modelId) as {id:number;enabled:number;source:string}|undefined;
       if (row && row.source === 'user') continue;
       const fields = {displayName:m.displayName, modality:m.task, priority:0, quotaLabel:m.quotaLabel ?? '', metaJson:null};
@@ -848,8 +852,8 @@ function applyCatalogInner(db: Db, catalog: Catalog): NonNullable<SyncResult['co
       else { insertMedia.run({...fields, platform:m.platform, modelId:m.modelId, enabled:m.enabled ? 1 : 0}); counts.inserted++; }
     }
     // A downgrade to a free snapshot lacking the registry must revoke these rows.
-    for (const row of db.prepare("SELECT id,model_id FROM media_models WHERE platform IN ('ovh','cloudflare','xkiro') AND modality IN ('translation','summarization') AND source = 'catalog'").all() as {id:number;model_id:string}[]) {
-      if (!specialistIds.has(row.model_id)) { db.prepare('DELETE FROM media_models WHERE id=?').run(row.id); counts.removed++; }
+    for (const row of db.prepare("SELECT id,platform,model_id FROM media_models WHERE modality IN ('translation','summarization') AND source = 'catalog'").all() as {id:number;platform:string;model_id:string}[]) {
+      if (!specialistIds.has(row.platform+':'+row.model_id)) { db.prepare('DELETE FROM media_models WHERE id=?').run(row.id); counts.removed++; }
     }
 
     // Decision models: their own optional full snapshot, like search engines.

@@ -38,7 +38,7 @@
     "serverUnreachableAfter": ").",
     "setupCode": "സജ്ജീകരണ കോഡ്",
     "setupCodePlaceholder": "സെർവർ ലോഗുകളിൽ നിന്നുള്ള കോഡ്",
-    "setupCodeHint": "മറ്റൊരു ഉപകരണത്തിൽ നിന്ന് സജ്ജീകരിക്കുന്നതിന് സ്റ്റാർട്ടപ്പിലെ സെർവർ ലോഗുകളിൽ അച്ചടിച്ച ഒറ്റത്തവണ കോഡ് ആവശ്യമാണ്.",
+    "setupCodeHint": "സെർവർ ലോഗുകളിൽ നിന്നുള്ള ഒറ്റത്തവണ കോഡ് നൽകുക.",
     "changePassword": "പാസ്‌വേഡ് മാറ്റുക",
     "changeEmail": "ഇമെയിൽ മാറ്റുക",
     "forgotPassword": "പാസ്‌വേഡ് മറന്നോ?",
@@ -210,7 +210,7 @@
     "monthlyTokenBudget": "പ്രതിമാസ ടോക്കൺ ബജറ്റ്",
     "remaining": "അവശേഷിക്കുന്നു",
     "used": "ഉപയോഗിച്ചു",
-    "usedScopeHint": "Chat requests only, since the start of this calendar month, summed over every model in the active chain — custom endpoints included. Traffic you send to a provider outside FreeTier Router is not counted.",
+    "usedScopeHint": "ഈ കലണ്ടർ മാസത്തിന്റെ തുടക്കം മുതലുള്ള ചാറ്റ് അഭ്യർത്ഥനകൾ, പ്രസിദ്ധീകരിച്ച പ്രതിമാസ ക്വോട്ടയുള്ള മോഡലുകളിൽ മാത്രം. എല്ലാ മോഡലുകളും ചേർന്ന് {total} ഉപയോഗിച്ചു. FreeTier Router-ക്ക് പുറത്ത് ഒരു ദാതാവിന് അയയ്ക്കുന്ന ട്രാഫിക് കണക്കാക്കില്ല.",
     "legendRemainingTitle": "Remaining / monthly budget for {name} ({platform})",
     "noPublishedQuota": "+{count} with no published quota",
     "noPublishedQuotaTitle": "These models have no documented monthly token budget, so there is no remaining figure to show.",
@@ -565,6 +565,7 @@
     "pasteKeyPlaceholder": "കീ ഇവിടെ ഒട്ടിക്കുക",
     "pasteSeveral": "ഒന്നിലധികം ഒട്ടിക്കുക",
     "keyOptionalHint": "ഓപ്ഷണൽ: അജ്ഞാത സൗജന്യ ടയറിനായി (ഓരോ IP-ക്കും നിരക്ക് പരിധി) ശൂന്യമായി വിടുക, അല്ലെങ്കിൽ നിങ്ങളുടെ അക്കൗണ്ട് ഉപയോഗിക്കാൻ സ്വന്തം കീ ഒട്ടിക്കുക.",
+    "spacesTokenHint": "ഐച്ഛികം: തിരഞ്ഞെടുത്ത പ്രസാധകന്റെ Space നിങ്ങളുടെ ടോക്കൺ സ്വീകരിക്കും. സൗജന്യ വ്യക്തിഗത അക്കൗണ്ടിൽ നിന്ന് മോഡൽ പ്രവർത്തിപ്പിക്കാൻ മാത്രം അനുമതിയുള്ള പ്രത്യേക ടോക്കൺ ഉപയോഗിക്കുക, അല്ലെങ്കിൽ അജ്ഞാത ഉപയോഗത്തിന് ശൂന്യമായി വിടുക.",
     "enable": "പ്രവർത്തനക്ഷമമാക്കുക",
     "noProviderKeys": "ഇതുവരെ ദാതാവിൻ്റെ കീകളൊന്നുമില്ല. റൂട്ടിംഗ് ആരംഭിക്കാൻ മുകളിൽ ഒന്ന് ചേർക്കുക.",
     "filterPlaceholder": "ദാതാക്കളോ കീകളോ ഫിൽട്ടർ ചെയ്യുക",
@@ -1344,7 +1345,10 @@
     "versionReady": "പതിപ്പ് {version} ഇൻസ്റ്റാൾ ചെയ്യാൻ തയ്യാറാണ്",
     "releaseNotes": "റിലീസ് കുറിപ്പുകൾ",
     "tryAgain": "വീണ്ടും ശ്രമിക്കുക",
-    "offline": "ഇന്റർനെറ്റ് കണക്ഷൻ പരിശോധിച്ച് വീണ്ടും ശ്രമിക്കുക."
+    "offline": "ഇന്റർനെറ്റ് കണക്ഷൻ പരിശോധിച്ച് വീണ്ടും ശ്രമിക്കുക.",
+    "storeTitle": "അപ്ഡേറ്റുകൾ Microsoft Store വഴിയാണ് വരുന്നത്",
+    "storeDetail": "സെറ്റപ്പ് .exe ഉപയോഗിക്കരുത്. അത് വേറെ ഡാറ്റയുള്ള രണ്ടാമതൊരു ആപ്പ് ഇൻസ്റ്റാൾ ചെയ്യും.",
+    "openStore": "Store തുറക്കുക"
   },
   "search": {
     "tab": "Search",
@@ -1410,5 +1414,20 @@
     "tryConfidence": "{value}% ഉറപ്പ്",
     "tryServedBy": "{model} · {latency} ms",
     "exampleTitle": "ഉദാഹരണ അഭ്യർത്ഥന"
+  },
+  "pausedKeys": {
+    "oneWithTime": "സൗജന്യ പരിധികൾ കാരണം 1 കീ താൽക്കാലികമായി നിർത്തി. ഇത് {time}-ന് തിരികെ വരും.",
+    "manyWithTime": "സൗജന്യ പരിധികൾ കാരണം {count} കീകൾ താൽക്കാലികമായി നിർത്തി. ഇവ {time}-ന് തിരികെ വരും.",
+    "manyFirstWithTime": "സൗജന്യ പരിധികൾ കാരണം {count} കീകൾ താൽക്കാലികമായി നിർത്തി. ആദ്യത്തേത് {time}-ന് തിരികെ വരും.",
+    "oneNoTime": "സൗജന്യ പരിധികൾ കാരണം 1 കീ താൽക്കാലികമായി നിർത്തി. ഇത് തനിയെ തിരികെ വരും.",
+    "manyNoTime": "സൗജന്യ പരിധികൾ കാരണം {count} കീകൾ താൽക്കാലികമായി നിർത്തി. ഇവ തനിയെ തിരികെ വരും.",
+    "allNoCountWithTime": "സൗജന്യ പരിധികൾ കാരണം നിങ്ങളുടെ കീകൾ നിർത്തിയിരിക്കുന്നു. ആദ്യത്തേത് {time}-ന് തിരികെ വരും.",
+    "allNoCount": "സൗജന്യ പരിധികൾ കാരണം നിങ്ങളുടെ കീകൾ നിർത്തിയിരിക്കുന്നു. ഇവ തനിയെ തിരികെ വരും.",
+    "addMoreProviders": "കൂടുതൽ ദാതാക്കളെ ചേർക്കുക",
+    "moreProvidersHint": "കൂടുതൽ ദാതാക്കൾ എന്നാൽ കുറവ് തടസ്സങ്ങൾ.",
+    "tryAdding": "മികച്ച സൗജന്യ ഓപ്ഷനുകൾ:",
+    "keyPausedUntil": "{time} വരെ നിർത്തി",
+    "keyPaused": "സൗജന്യ പരിധി കാരണം നിർത്തി",
+    "groupPaused": "{count} നിർത്തി"
   }
 }

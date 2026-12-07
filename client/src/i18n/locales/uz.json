@@ -38,7 +38,7 @@
     "serverUnreachableAfter": ").",
     "setupCode": "Sozlash kodi",
     "setupCodePlaceholder": "server jurnallaridan olingan kod",
-    "setupCodeHint": "Boshqa qurilmadan sozlash uchun ishga tushirilganda server jurnallarida chop etilgan bir martalik kod kerak bo'ladi.",
+    "setupCodeHint": "Server jurnallaridagi bir martalik kodni kiriting.",
     "changePassword": "Parolni o'zgartirish",
     "changeEmail": "E-pochtani o'zgartirish",
     "forgotPassword": "Parolni unutdingizmi?",
@@ -210,7 +210,7 @@
     "monthlyTokenBudget": "Oylik token byudjeti",
     "remaining": "qolgan",
     "used": "ishlatilgan",
-    "usedScopeHint": "Chat requests only, since the start of this calendar month, summed over every model in the active chain — custom endpoints included. Traffic you send to a provider outside FreeTier Router is not counted.",
+    "usedScopeHint": "Ushbu kalendar oyi boshidan beri chat so'rovlari, faqat e'lon qilingan oylik kvotasi bor modellarda. Barcha modellar birgalikda {total} ishlatdi. FreeTier Router'dan tashqarida provayderga yuborgan trafikingiz hisoblanmaydi.",
     "legendRemainingTitle": "Remaining / monthly budget for {name} ({platform})",
     "noPublishedQuota": "+{count} with no published quota",
     "noPublishedQuotaTitle": "These models have no documented monthly token budget, so there is no remaining figure to show.",
@@ -565,6 +565,7 @@
     "pasteKeyPlaceholder": "kalitni shu yerga qo'ying",
     "pasteSeveral": "Bir nechtasini joylang",
     "keyOptionalHint": "Ixtiyoriy: anonim bepul daraja uchun bo'sh qoldiring (har bir IP uchun cheklangan) yoki hisobingizdan foydalanish uchun o'z kalitingizni joylang.",
+    "spacesTokenHint": "Ixtiyoriy: tanlangan nashriyotchining Space xizmati tokeningizni oladi. Bepul shaxsiy hisobdan faqat model so‘rovlari uchun alohida token ishlating yoki anonim foydalanish uchun bo‘sh qoldiring.",
     "enable": "Yoqish",
     "noProviderKeys": "Hozircha provayder kalitlari yo'q. Marshrutlashni boshlash uchun yuqoridagi birini qo'shing.",
     "filterPlaceholder": "Provayderlar yoki kalitlarni filtrlang",
@@ -1344,7 +1345,10 @@
     "versionReady": "{version} versiyasi o‘rnatishga tayyor",
     "releaseNotes": "Reliz eslatmalari",
     "tryAgain": "Qayta urinish",
-    "offline": "Internet aloqangizni tekshirib, qayta urinib ko‘ring."
+    "offline": "Internet aloqangizni tekshirib, qayta urinib ko‘ring.",
+    "storeTitle": "Yangilanishlar Microsoft Store orqali keladi",
+    "storeDetail": "O‘rnatish .exe faylidan foydalanmang. U alohida ma’lumotli ikkinchi ilovani o‘rnatadi.",
+    "openStore": "Store’ni ochish"
   },
   "search": {
     "tab": "Search",
@@ -1410,5 +1414,20 @@
     "tryConfidence": "{value}% ishonch",
     "tryServedBy": "{model} · {latency} ms",
     "exampleTitle": "Namuna soʻrov"
+  },
+  "pausedKeys": {
+    "oneWithTime": "1 ta kalit bepul limit sababli to'xtatildi. U {time} da qaytadi.",
+    "manyWithTime": "{count} ta kalit bepul limit sababli to'xtatildi. Ular {time} da qaytadi.",
+    "manyFirstWithTime": "{count} ta kalit bepul limit sababli to'xtatildi. Birinchisi {time} da qaytadi.",
+    "oneNoTime": "1 ta kalit bepul limit sababli to'xtatildi. U o'zi qaytadi.",
+    "manyNoTime": "{count} ta kalit bepul limit sababli to'xtatildi. Ular o'zi qaytadi.",
+    "allNoCountWithTime": "Kalitlaringiz bepul limit sababli to'xtatildi. Birinchisi {time} da qaytadi.",
+    "allNoCount": "Kalitlaringiz bepul limit sababli to'xtatildi. Ular o'zi qaytadi.",
+    "addMoreProviders": "Ko'proq provayder qo'shish",
+    "moreProvidersHint": "Ko'proq provayder, kamroq pauza demakdir.",
+    "tryAdding": "Yaxshi bepul variantlar:",
+    "keyPausedUntil": "{time} gacha pauzada",
+    "keyPaused": "Bepul limit sababli pauzada",
+    "groupPaused": "{count} ta pauzada"
   }
 }

@@ -38,7 +38,7 @@
     "serverUnreachableAfter": ").",
     "setupCode": "Lambar saiti",
     "setupCodePlaceholder": "code daga uwar garken rajistan ayyukan",
-    "setupCodeHint": "Saita daga wata na'ura yana buƙatar lambar lokaci ɗaya da aka buga a cikin rajistan ayyukan sabar a farawa.",
+    "setupCodeHint": "Shigar da lambar lokaci ɗaya daga rajistan ayyukan sabar.",
     "changePassword": "Canza kalmar sirri",
     "changeEmail": "Canza imel",
     "forgotPassword": "Ka manta kalmar sirri?",
@@ -210,7 +210,7 @@
     "monthlyTokenBudget": "Kasafin kudin alamar wata-wata",
     "remaining": "saura",
     "used": "amfani",
-    "usedScopeHint": "Chat requests only, since the start of this calendar month, summed over every model in the active chain — custom endpoints included. Traffic you send to a provider outside FreeTier Router is not counted.",
+    "usedScopeHint": "Buƙatun hira tun farkon wannan watan kalanda, a kan samfura masu kason wata-wata da aka wallafa kawai. Duk samfura tare sun yi amfani da {total}. Ba a ƙidaya zirga-zirgar da kuke aikawa ga mai bayarwa a wajen FreeTier Router.",
     "legendRemainingTitle": "Remaining / monthly budget for {name} ({platform})",
     "noPublishedQuota": "+{count} with no published quota",
     "noPublishedQuotaTitle": "These models have no documented monthly token budget, so there is no remaining figure to show.",
@@ -565,6 +565,7 @@
     "pasteKeyPlaceholder": "manna makullin nan",
     "pasteSeveral": "Liƙa da yawa",
     "keyOptionalHint": "Na zaɓi: bar shi babu komai don amfani da matakin kyauta na ɓoye (iyakar ƙima ga kowane IP), ko liƙa maɓallinka don amfani da asusunka.",
+    "spacesTokenHint": "Na zaɓi: Space na mawallafin da ka zaɓa zai karɓi token ɗinka. Yi amfani da token na musamman don gudanar da samfurin kawai daga asusunka na kyauta, ko ka bar gurbin babu komai don amfani ba tare da suna ba.",
     "enable": "Kunna",
     "noProviderKeys": "Babu maɓallan mai bayarwa tukuna. Ƙara ɗaya a sama don fara kewayawa.",
     "filterPlaceholder": "Tace masu samarwa ko maɓalli",
@@ -1344,7 +1345,10 @@
     "versionReady": "Sigar {version} a shirye take don shigarwa",
     "releaseNotes": "Bayanan fitarwa",
     "tryAgain": "Sake gwadawa",
-    "offline": "Duba haɗin intanet ɗinka sannan ka sake gwadawa."
+    "offline": "Duba haɗin intanet ɗinka sannan ka sake gwadawa.",
+    "storeTitle": "Sabuntawa na zuwa daga Microsoft Store",
+    "storeDetail": "Kada ku yi amfani da setup .exe. Yana shigar da manhaja ta biyu mai bayanai daban.",
+    "openStore": "Buɗe Store"
   },
   "search": {
     "tab": "Search",
@@ -1410,5 +1414,20 @@
     "tryConfidence": "Tabbaci {value}%",
     "tryServedBy": "{model} · {latency} ms",
     "exampleTitle": "Misalin buƙata"
+  },
+  "pausedKeys": {
+    "oneWithTime": "An dakatar da maɓalli 1 saboda iyakar kyauta. Zai dawo da {time}.",
+    "manyWithTime": "An dakatar da maɓallai {count} saboda iyakar kyauta. Za su dawo da {time}.",
+    "manyFirstWithTime": "An dakatar da maɓallai {count} saboda iyakar kyauta. Na farko zai dawo da {time}.",
+    "oneNoTime": "An dakatar da maɓalli 1 saboda iyakar kyauta. Zai dawo da kansa.",
+    "manyNoTime": "An dakatar da maɓallai {count} saboda iyakar kyauta. Za su dawo da kansu.",
+    "allNoCountWithTime": "An dakatar da maɓallanka saboda iyakar kyauta. Na farko zai dawo da {time}.",
+    "allNoCount": "An dakatar da maɓallanka saboda iyakar kyauta. Za su dawo da kansu.",
+    "addMoreProviders": "Ƙara masu samarwa",
+    "moreProvidersHint": "Ƙarin masu samarwa yana rage dakatarwa.",
+    "tryAdding": "Zaɓuɓɓukan kyauta masu kyau:",
+    "keyPausedUntil": "Dakatarwa har {time}",
+    "keyPaused": "An dakatar da iyakar kyauta",
+    "groupPaused": "{count} an dakatar"
   }
 }

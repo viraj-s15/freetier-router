@@ -38,7 +38,7 @@
     "serverUnreachableAfter": "）。",
     "setupCode": "設定代碼",
     "setupCodePlaceholder": "伺服器日誌中的代碼",
-    "setupCodeHint": "從其他裝置進行設定時，需要伺服器啟動時印出的一次性代碼。",
+    "setupCodeHint": "請輸入伺服器日誌中的一次性代碼。",
     "changePassword": "變更密碼",
     "changeEmail": "變更電子郵件",
     "forgotPassword": "忘記密碼？",
@@ -210,7 +210,7 @@
     "monthlyTokenBudget": "每月 Token 額度",
     "remaining": "剩餘",
     "used": "已用",
-    "usedScopeHint": "僅統計本月內的聊天請求，涵蓋目前鏈路中的所有模型（包含自訂端點）。繞過 FreeTier Router 直接送往服務商的流量不計入。",
+    "usedScopeHint": "自本月（日曆月）開始以來的聊天請求，僅統計有公布每月配額的模型。所有模型合計使用了 {total}。您在 FreeTier Router 以外傳送給供應商的流量不計入。",
     "legendRemainingTitle": "{name}（{platform}）的剩餘量 / 每月額度",
     "noPublishedQuota": "另有 {count} 個未公布額度",
     "noPublishedQuotaTitle": "這些模型未公布每月權杖額度，因此無法顯示剩餘量。",
@@ -569,6 +569,7 @@
     "pasteKeyPlaceholder": "在此貼上金鑰",
     "pasteSeveral": "貼上多個",
     "keyOptionalHint": "選填：留空則使用匿名免費方案（依 IP 限速），或貼上您自己的金鑰以使用您的帳戶。",
+    "spacesTokenHint": "選填：所選發布者的 Space 會收到你的權杖。請使用免費個人帳戶中僅允許推論的專用權杖，或留空以匿名存取。",
     "enable": "啟用",
     "noProviderKeys": "尚無提供者金鑰。在上方新增一個即可開始路由。",
     "filterPlaceholder": "篩選提供者或金鑰",
@@ -1344,7 +1345,10 @@
     "versionReady": "版本 {version} 已可安裝",
     "releaseNotes": "版本資訊",
     "tryAgain": "重試",
-    "offline": "請檢查網路連線後再試一次。"
+    "offline": "請檢查網路連線後再試一次。",
+    "storeTitle": "更新由 Microsoft Store 提供",
+    "storeDetail": "請勿使用安裝程式 .exe。它會安裝第二個應用程式，資料彼此獨立。",
+    "openStore": "開啟市集"
   },
   "search": {
     "tab": "Search",
@@ -1410,5 +1414,20 @@
     "tryConfidence": "信心 {value}%",
     "tryServedBy": "{model} · {latency} ms",
     "exampleTitle": "請求範例"
+  },
+  "pausedKeys": {
+    "oneWithTime": "1 把金鑰因免費額度已暫停，將於 {time} 自動恢復。",
+    "manyWithTime": "{count} 把金鑰因免費額度已暫停，將於 {time} 自動恢復。",
+    "manyFirstWithTime": "{count} 把金鑰因免費額度已暫停，最早一把將於 {time} 自動恢復。",
+    "oneNoTime": "1 把金鑰因免費額度已暫停，稍後會自動恢復。",
+    "manyNoTime": "{count} 把金鑰因免費額度已暫停，稍後會自動恢復。",
+    "allNoCountWithTime": "您的金鑰因免費額度已暫停，最早一把將於 {time} 自動恢復。",
+    "allNoCount": "您的金鑰因免費額度已暫停，稍後會自動恢復。",
+    "addMoreProviders": "新增更多提供者",
+    "moreProvidersHint": "新增更多提供者可減少暫停。",
+    "tryAdding": "推薦的免費選項：",
+    "keyPausedUntil": "暫停至 {time}",
+    "keyPaused": "因免費額度暫停",
+    "groupPaused": "{count} 個已暫停"
   }
 }

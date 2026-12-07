@@ -9,6 +9,7 @@ import { fileURLToPath } from 'node:url';
 import { applyGeneratedFiles, printDryRunDiff } from './config-files.js';
 import { detectChatGptClient } from './detect.js';
 import { getTool, tools } from './tools.js';
+import { credentialSyncNote, nodeSqliteOpener, opencodeDbPath, syncOpencodeCredential } from './opencode-credential.js';
 import { parseContextWindow, resolveLaunchModel, type ResolvedModel } from './models.js';
 import { DOCTOR_TOOLS, diagnose, exitCodeFor, formatReport, type ToolReport } from './doctor.js';
 import { keysHelp, runKeys, type KeyCommandOptions } from './keys.js';
@@ -360,6 +361,7 @@ async function setup(command: string, options: CliOptions): Promise<void> {
     requestedModelId,
     contextWindow: options.contextWindow,
     detectedClient: detectChatGptClient(),
+    codexHome: process.env.CODEX_HOME || undefined,
   };
   const generation = tool.generate(context);
 
@@ -378,6 +380,10 @@ async function setup(command: string, options: CliOptions): Promise<void> {
     } else {
       process.stdout.write(`Unchanged ${result.path}\n`);
     }
+  }
+  if (tool.id === 'opencode' && !options.dryRun) {
+    const note = credentialSyncNote(syncOpencodeCredential(opencodeDbPath(context.homeDir), apiKey, await nodeSqliteOpener()));
+    if (note) process.stdout.write(`${note}\n`);
   }
   for (const note of generation.notes) process.stdout.write(`\n${note}\n`);
 }
@@ -470,6 +476,8 @@ export function claudeLaunchEnv(
   return env;
 }
 
+const CLAUDE_ROUTING_NOTE = 'Claude names in the model picker are routing labels. The gateway may select a different model. Check the request log or the response model to see which one answered.\n';
+
 async function launchClaude(options: CliOptions): Promise<number> {
   const apiKey = options.apiKey ?? await promptForKey();
   const rosters = await catalogs(options.url, apiKey);
@@ -481,6 +489,7 @@ async function launchClaude(options: CliOptions): Promise<number> {
   const env = claudeLaunchEnv(
     options, apiKey, rosters.available, process.env, os.homedir(), rosters.full,
   );
+  process.stderr.write(CLAUDE_ROUTING_NOTE);
   return runChild('claude', options.args, env);
 }
 
@@ -567,6 +576,7 @@ export async function main(argv = process.argv.slice(2)): Promise<number> {
   }
   if (command.startsWith('setup-')) {
     await setup(command, options);
+    if (command === 'setup-claude') process.stderr.write(CLAUDE_ROUTING_NOTE);
     return 0;
   }
   if (command === 'doctor') return runDoctor(options);

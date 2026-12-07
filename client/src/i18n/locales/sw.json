@@ -38,7 +38,7 @@
     "serverUnreachableAfter": ")",
     "setupCode": "Msimbo wa kuanzisha",
     "setupCodePlaceholder": "nambari kutoka kwa kumbukumbu za seva",
-    "setupCodeHint": "Kuweka mipangilio kutoka kwa kifaa kingine kunahitaji msimbo wa mara moja uliochapishwa kwenye kumbukumbu za seva wakati wa kuanza.",
+    "setupCodeHint": "Weka msimbo wa mara moja kutoka kwa kumbukumbu za seva.",
     "changePassword": "Badilisha nenosiri",
     "changeEmail": "Badilisha barua pepe",
     "forgotPassword": "Umesahau nenosiri?",
@@ -210,7 +210,7 @@
     "monthlyTokenBudget": "Bajeti ya tokeni ya kila mwezi",
     "remaining": "iliyobaki",
     "used": "kutumika",
-    "usedScopeHint": "Chat requests only, since the start of this calendar month, summed over every model in the active chain — custom endpoints included. Traffic you send to a provider outside FreeTier Router is not counted.",
+    "usedScopeHint": "Maombi ya gumzo tangu mwanzo wa mwezi huu wa kalenda, kwenye miundo yenye mgao wa kila mwezi uliochapishwa pekee. Miundo yote kwa pamoja ilitumia {total}. Trafiki unayotuma kwa mtoa huduma nje ya FreeTier Router haihesabiwi.",
     "legendRemainingTitle": "Remaining / monthly budget for {name} ({platform})",
     "noPublishedQuota": "+{count} with no published quota",
     "noPublishedQuotaTitle": "These models have no documented monthly token budget, so there is no remaining figure to show.",
@@ -565,6 +565,7 @@
     "pasteKeyPlaceholder": "bandika ufunguo hapa",
     "pasteSeveral": "Bandika kadhaa",
     "keyOptionalHint": "Si lazima: acha wazi kutumia kiwango cha bure bila kujitambulisha (kikomo kwa kila IP), au bandika ufunguo wako kutumia akaunti yako.",
+    "spacesTokenHint": "Si lazima: Space ya mchapishaji uliyemchagua itapokea tokeni yako. Tumia tokeni maalumu ya kuendesha modeli pekee kutoka akaunti binafsi ya bure, au acha wazi kutumia bila kujitambulisha.",
     "enable": "Wezesha",
     "noProviderKeys": "Bado hakuna funguo za mtoa huduma. Ongeza moja hapo juu ili kuanza kuelekeza.",
     "filterPlaceholder": "Chuja watoa huduma au funguo",
@@ -1344,7 +1345,10 @@
     "versionReady": "Toleo {version} liko tayari kusakinishwa",
     "releaseNotes": "Maelezo ya toleo",
     "tryAgain": "Jaribu tena",
-    "offline": "Kagua muunganisho wako wa intaneti kisha ujaribu tena."
+    "offline": "Kagua muunganisho wako wa intaneti kisha ujaribu tena.",
+    "storeTitle": "Masasisho yanatoka Microsoft Store",
+    "storeDetail": "Usitumie setup .exe. Inasakinisha programu ya pili yenye data tofauti.",
+    "openStore": "Fungua Store"
   },
   "search": {
     "tab": "Search",
@@ -1410,5 +1414,20 @@
     "tryConfidence": "Uhakika wa {value}%",
     "tryServedBy": "{model} · {latency} ms",
     "exampleTitle": "Mfano wa ombi"
+  },
+  "pausedKeys": {
+    "oneWithTime": "Ufunguo 1 umesimamishwa kwa sababu ya kikomo cha bure. Utarudi saa {time}.",
+    "manyWithTime": "Funguo {count} zimesimamishwa kwa sababu ya kikomo cha bure. Zitarudi saa {time}.",
+    "manyFirstWithTime": "Funguo {count} zimesimamishwa kwa sababu ya kikomo cha bure. Ya kwanza itarudi saa {time}.",
+    "oneNoTime": "Ufunguo 1 umesimamishwa kwa sababu ya kikomo cha bure. Utarudi wenyewe.",
+    "manyNoTime": "Funguo {count} zimesimamishwa kwa sababu ya kikomo cha bure. Zitarudi zenyewe.",
+    "allNoCountWithTime": "Funguo zako zimesimamishwa kwa sababu ya kikomo cha bure. Ya kwanza itarudi saa {time}.",
+    "allNoCount": "Funguo zako zimesimamishwa kwa sababu ya kikomo cha bure. Zitarudi zenyewe.",
+    "addMoreProviders": "Ongeza watoa huduma zaidi",
+    "moreProvidersHint": "Watoa huduma wengi humaanisha kusimama kidogo.",
+    "tryAdding": "Chaguo nzuri za bure:",
+    "keyPausedUntil": "Imesimama hadi {time}",
+    "keyPaused": "Imesimama kwa kikomo cha bure",
+    "groupPaused": "{count} zimesimama"
   }
 }
