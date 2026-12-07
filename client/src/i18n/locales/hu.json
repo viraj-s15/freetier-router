@@ -210,7 +210,7 @@
     "monthlyTokenBudget": "Havi token költségvetés",
     "remaining": "Maradék",
     "used": "Használt",
-    "usedScopeHint": "Csevegési kérések e naptári hónap eleje óta, csak a közzétett havi kvótával rendelkező modelleken. Az összes modell együtt {total} tokent használt. A FreeTier Router-n kívül a szolgáltatónak küldött forgalom nem számít bele.",
+    "usedScopeHint": "Chat requests only, since the start of this calendar month, summed over every model in the active chain — custom endpoints included. Traffic you send to a provider outside FreeTier Router is not counted.",
     "legendRemainingTitle": "Remaining / monthly budget for {name} ({platform})",
     "noPublishedQuota": "+{count} with no published quota",
     "noPublishedQuotaTitle": "These models have no documented monthly token budget, so there is no remaining figure to show.",

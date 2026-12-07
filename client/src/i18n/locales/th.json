@@ -210,7 +210,7 @@
     "monthlyTokenBudget": "งบประมาณโทเค็นรายเดือน",
     "remaining": "ที่เหลืออยู่",
     "used": "ใช้แล้ว",
-    "usedScopeHint": "คำขอแชตตั้งแต่ต้นเดือนปฏิทินนี้ เฉพาะโมเดลที่มีโควตารายเดือนที่เผยแพร่ ทุกโมเดลรวมกันใช้ไป {total} ทราฟฟิกที่คุณส่งไปยังผู้ให้บริการนอก FreeTier Router จะไม่ถูกนับ",
+    "usedScopeHint": "Chat requests only, since the start of this calendar month, summed over every model in the active chain — custom endpoints included. Traffic you send to a provider outside FreeTier Router is not counted.",
     "legendRemainingTitle": "Remaining / monthly budget for {name} ({platform})",
     "noPublishedQuota": "+{count} with no published quota",
     "noPublishedQuotaTitle": "These models have no documented monthly token budget, so there is no remaining figure to show.",
