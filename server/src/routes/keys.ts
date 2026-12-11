@@ -98,6 +98,7 @@ const PLATFORMS = [
   'freetts',
   'freeinference',
   'meganova',
+  'munito',
   'voidai',
   'roboflow',
   'freemodel',
