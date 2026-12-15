@@ -181,6 +181,7 @@
     "updateNow": "اکنون به‌روزرسانی کن",
     "updatingContainer": "در حال دریافت ایمیج جدید و راه‌اندازی مجدد. وقتی FreeTier Router برگردد این صفحه دوباره بارگذاری می‌شود.",
     "updateNowFailed": "به‌روزرسان درخواست را نپذیرفت. بررسی کنید کانتینر watchtower در حال اجراست.",
+    "updateNowTimeout": "FreeTier Router پس از ۵ دقیقه دوباره راه‌اندازی نشده است. گزارش‌های کانتینر watchtower را بررسی کنید.",
     "injectSystemDate": "System date in prompt",
     "injectSystemDateHelp": "Prepend today’s UTC date (YYYY-MM-DD) to the system prompt so models query web search for current information. Skipped if the caller already includes a date. Off or Web search is recommended to preserve prompt caching.",
     "injectSystemDateOff": "Off",
