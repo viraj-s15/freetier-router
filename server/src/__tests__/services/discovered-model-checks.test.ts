@@ -315,7 +315,8 @@ describe('discovered-model checks', () => {
       return new Map((res.body.data as Array<{ id: string; unavailable_reason: string | null }>).map(m => [m.id, m.unavailable_reason]));
     }
 
-    it('shows probe_failed and auto_disabled, and disabled for other models that are off', async () => {
+    // Upstream's #2405 lists only routable models, so a model the checks turn off is left out.
+    it('leaves out models that are off for probe_failed, auto_disabled or the operator', async () => {
       addKey('groq');
       const failed = registerOne('groq', 'zz-probe-failed-model');
       for (let i = 0; i < 3; i++) markProbeFailed(getDb(), getCheckedModel(getDb(), failed)!, http403());
@@ -325,12 +326,12 @@ describe('discovered-model checks', () => {
       insertModel('groq', 'zz-operator-off-model', { enabled: 0, source: 'user' });
 
       const reasons = await listed();
-      expect(reasons.get('zz-probe-failed-model')).toBe('probe_failed');
-      expect(reasons.get('zz-auto-disabled-model')).toBe('auto_disabled');
-      expect(reasons.get('zz-operator-off-model')).toBe('disabled');
+      expect(reasons.has('zz-probe-failed-model')).toBe(false);
+      expect(reasons.has('zz-auto-disabled-model')).toBe(false);
+      expect(reasons.has('zz-operator-off-model')).toBe(false);
     });
 
-    it('shows disabled for a merged entry where one row is off for another reason', async () => {
+    it('leaves out a merged entry when every row is off', async () => {
       addKey('groq');
       addKey('openrouter');
       const failed = registerOne('groq', 'zz-shared-model');
@@ -338,8 +339,7 @@ describe('discovered-model checks', () => {
       for (let i = 0; i < 3; i++) markProbeFailed(getDb(), getCheckedModel(getDb(), failed)!, http403());
 
       const reasons = await listed();
-      const entry = [...reasons.entries()].find(([id]) => id.includes('zz-shared-model'));
-      expect(entry?.[1]).toBe('disabled');
+      expect([...reasons.keys()].some(id => id.includes('zz-shared-model'))).toBe(false);
     });
 
     it('logs each verdict with the model, the verdict and the redacted last error', () => {

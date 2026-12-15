@@ -29,7 +29,7 @@ The fork keeps its code in its own files, but these upstream files carry small f
 
 - `server/src/lib/fallback-loop.ts`: `noteDiscoveredModelFailure(...)` after `noteModelRetirementSignal(...)`, and `noteDiscoveredModelSuccess(route)` after `clearModelFailure(route)`. They feed the rule that turns off a discovered model after 3 requests with a 403 or 404 in a day.
 - `server/src/services/catalog-sync.ts`: `applyCatalog` passes its result through `afterCatalogApply`, so a discovered model that the catalog adopts while it waits for its probe turns on in the same sync.
-- `server/src/routes/proxy.ts`: `/v1/models` shows `discoveredDisableReason(m.id) ?? 'disabled'`, so a client sees `probe_failed` or `auto_disabled`.
+- `server/src/routes/proxy.ts`: `/v1/models` shows `discoveredDisableReason(m.id) ?? 'disabled'`. Since upstream's #2405 lists only enabled models, this branch no longer runs, and a model that the checks turn off is left out of the list. Keep the line so the reason shows again if upstream lists disabled models again.
 - `server/vitest.config.ts`: `BUILTIN_MODEL_DISCOVERY: 'off'` in the test env. Each key save starts a background discovery pass. In tests, that pass sent `/models` and probe calls into other tests' `fetch` mocks, and the fusion tests failed at random on CI. Keep it off. The discovery tests set or clear the variable themselves, so they still test `auto`.
 - Also, `server/src/services/builtin-model-discovery.ts` and the README are fork files that started as upstream files, so they conflict often. Keep the fork's logic in them.
 
