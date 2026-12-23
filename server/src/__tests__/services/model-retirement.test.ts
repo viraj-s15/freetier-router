@@ -263,7 +263,8 @@ describe('catalog sync vs. upstream retirement (#634)', () => {
 
     // A newer catalog leaves it out: the catalog agrees it is gone.
     applyCatalog(getDb(), { ...catalogWith('eol-test-other', true), version: '2099.01.04' });
-    expect(getCatalogModelTombstone(getDb(), 'chat', PLATFORM, 'eol-test-back')?.source).toBe('upstream_eol');
+    // freetier-router: the prune records catalog_removed, because discovery would add an upstream_eol model back.
+    expect(getCatalogModelTombstone(getDb(), 'chat', PLATFORM, 'eol-test-back')?.source).toBe('catalog_removed');
 
     // A later catalog lists it again: the provider brought it back.
     applyCatalog(getDb(), { ...catalogWith('eol-test-back', true), version: '2099.01.05' });
