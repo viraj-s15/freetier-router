@@ -86,11 +86,11 @@ Applied inside **one transaction** (`applyCatalog`):
 | Rule | Behavior |
 |------|----------|
 | Metadata (name, ranks, limits, context, capabilities) | Tracks catalog **unless** user has explicit local override |
-| `enabled: false` | **Force-disables** (model dead upstream) |
+| `enabled: false` | **Disables** the model when this is new: the previously applied catalog listed it as on, or did not list it. If the previous catalog already listed it as off, the user's own on/off choice stays, also after a restart (#2518) |
 | `enabled: true` | **Never re-enables** a model the user turned off |
 | User-created rows (`source = 'user'`) | **Never updated, never deleted, never adopted** — on `platform:model_id` collision, user row wins, catalog entry skipped |
 | Catalog models user deleted | Stay deleted via **tombstones** (`catalog_model_tombstones` table) |
-| Auto-retired (410/end-of-life) | **Disabled, not deleted** — catalog listing them enabled lifts retirement (#634). Only the chain rows the retirement switched off (`disabled_by_retirement = 1`) come back on; a chain where the user had switched the model off stays off (#2240) |
+| Auto-retired (410/end-of-life) | **Disabled, not deleted** (#634). A newer catalog that still lists the model enabled does **not** lift the retirement, because the catalog can be behind the provider. The retirement lifts only when a catalog applied after it drops the model or lists it disabled, and a later catalog lists it enabled again (`catalog_model_tombstones.catalog_ack`). Only the chain rows the retirement switched off (`disabled_by_retirement = 1`) come back on; a chain where the user had switched the model off stays off (#2240) |
 | Models vanished from catalog | **Deleted** (fallback_config first, FK order) |
 
 ### Provenance Column (`source`)
@@ -219,7 +219,7 @@ startCatalogSync(scheduler: Scheduler)
 | **Version** | `MIN_CATALOG_VERSION` (date) | `catalog.version` (date) |
 | **New models** | Added via migration PR | Appear in next catalog publish |
 | **Limit corrections** | Migration PR | Learned from provider errors + catalog update |
-| **Retirements** | Migration (disabled + tombstone) | Catalog `enabled: false` → force-disable |
+| **Retirements** | Migration (disabled + tombstone) | A new `enabled: false` in the catalog → disable |
 | **Relay models** | Not in catalog | Custom endpoints only (user rows) |
 | **Rollback protection** | N/A | `version < MIN_CATALOG_VERSION` → skipped |
 

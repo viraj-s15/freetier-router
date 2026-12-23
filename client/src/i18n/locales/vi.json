@@ -70,7 +70,8 @@
     "oidcErrorUnverifiedEmail": "Nhà cung cấp danh tính phải xác minh địa chỉ email của bạn trước khi đăng nhập.",
     "oidcErrorNoAccount": "Không có tài khoản khớp và tính năng tự động tạo tài khoản đang tắt.",
     "oidcErrorFailed": "Đăng nhập một lần thất bại. Vui lòng thử lại.",
-    "serverUnreachableNotice": "Không kết nối được máy chủ. Nội dung trên trang này vẫn được giữ."
+    "serverUnreachableNotice": "Không kết nối được máy chủ. Nội dung trên trang này vẫn được giữ.",
+    "reauthProxyTitle": "Nhập mật khẩu để thay đổi proxy"
   },
   "common": {
     "save": "Lưu",
@@ -102,6 +103,7 @@
     "success": "thành công",
     "failures": "Thất bại",
     "dismiss": "Loại bỏ",
+    "undo": "Hoàn tác",
     "status": "Trạng thái"
   },
   "settings": {
@@ -189,6 +191,8 @@
     "injectSystemDateAlways": "Always",
     "readyOnlyModels": "Chỉ liệt kê các mô hình chạy được ngay",
     "readyOnlyModelsHelp": "Các ứng dụng tải danh sách mô hình, như Open WebUI, chỉ thấy những mô hình có thể nhận yêu cầu ngay lúc này. Mô hình sẽ hiện lại ngay khi có thể. Ứng dụng vẫn có thể yêu cầu danh sách đầy đủ.",
+    "keepPartialAnswers": "Giữ câu trả lời dở dang",
+    "keepPartialAnswersHelp": "Nếu nhà cung cấp lỗi giữa chừng khi đang truyền câu trả lời chat, câu trả lời sẽ kết thúc bằng phần văn bản đã nhận thay vì báo lỗi. Chỉ cho /v1/chat/completions.",
     "updateNowSlow": "Mất nhiều thời gian hơn bình thường. Trang sẽ tải lại khi xong."
   },
   "models": {
@@ -309,9 +313,14 @@
     "bulkToggle": "Bật hoặc tắt mọi mô hình đang hiển thị",
     "enableAll": "Bật tất cả",
     "disableAll": "Tắt tất cả",
-    "enableAllHint": "Bật mọi mô hình đang hiển thị rồi lưu",
-    "disableAllHint": "Tắt mọi mô hình đang hiển thị rồi lưu",
+    "enableAllHint": "Bật mọi mô hình đang hiển thị",
+    "disableAllHint": "Tắt mọi mô hình đang hiển thị",
     "enabledOfShown": "{enabled} trong {shown} mô hình đang hiển thị nằm trong chuỗi",
+    "bulkConfirmEnable": "Bật {count} mô hình đang hiển thị?",
+    "bulkConfirmDisable": "Tắt {count} mô hình đang hiển thị?",
+    "bulkConfirmScope": "Chỉ các mô hình trong danh sách thay đổi. Các mô hình khác giữ nguyên.",
+    "bulkEnabledDone": "Đã bật {count} mô hình.",
+    "bulkDisabledDone": "Đã tắt {count} mô hình.",
     "egressHeading": "Tuyến mạng",
     "egressInherit": "Kế thừa",
     "egressDirect": "Kết nối trực tiếp",
@@ -344,6 +353,11 @@
     "cooldownCeiling10m": "10 phút",
     "cooldownCeiling1h": "1 giờ",
     "cooldownCeiling6h": "6 giờ",
+    "maxConcurrencyPerKey": "Số yêu cầu tối đa đang xử lý mỗi khóa",
+    "maxConcurrencyPerKeyHint": "Số yêu cầu một khóa có thể chạy cùng lúc. Khi khóa đang bận, một mô hình rảnh khác sẽ trả lời. Nếu không có mô hình nào rảnh, yêu cầu chờ tối đa 30 giây.",
+    "maxConcurrencyPerKeyDefault": "Mặc định",
+    "maxConcurrencyPerKeyUnlimited": "Không giới hạn",
+    "maxConcurrencyPerKeyAdd": "Giới hạn một nhà cung cấp",
     "moreOptions": "Tùy chọn khác",
     "peakActive": "(giờ cao điểm)",
     "peakActiveHint": "Điều chỉnh giờ cao điểm đang hoạt động, nên đây không phải là trọng số của chính preset: 60% trọng số tốc độ đã chuyển sang độ tin cậy.",
@@ -466,6 +480,8 @@
     "anthropicSave": "Lưu bản đồ",
     "anthropicSaved": "Đã lưu",
     "anthropicNote": "Máy khách Anthropic giữ nguyên tên mẫu Claude tích hợp của chúng; ánh xạ ở trên quyết định cách mỗi tuyến đường vào nhóm của bạn.",
+    "anthropicRefuse": "Từ chối tên Claude chưa có mô hình",
+    "anthropicRefuseHint": "Khi một họ ở trên đặt là Tự động, trả về lỗi thay vì câu trả lời từ mô hình khác.",
     "familyDefault": "Mặc định",
     "familyOpus": "tác phẩm",
     "familySonnet": "bài sonnet",
@@ -1238,7 +1254,8 @@
     "lt": "Lietuvių",
     "zh-TW": "中文 (繁體)",
     "pt-PT": "Português (Portugal)",
-    "ka": "ქართული"
+    "ka": "ქართული",
+    "kk": "Қазақша"
   },
   "errors": {
     "boundaryTitle": "Đã xảy ra lỗi",
@@ -1315,7 +1332,9 @@
       "intro": "Kết nối các công cụ lập trình với một cổng mô hình miễn phí duy nhất bằng cấu hình được tạo sẵn, an toàn khi sao lưu.",
       "all": "Tác nhân",
       "find": "Search",
-      "cursor": "Trình soạn thảo lấy AI làm gốc; đi qua đám mây của Cursor nên cần URL công khai."
+      "cursor": "Trình soạn thảo lấy AI làm gốc; đi qua đám mây của Cursor nên cần URL công khai.",
+      "shared": "Ứng dụng ChatGPT trên máy tính dùng chung các cài đặt này, nên cũng chuyển sang FreeLLMAPI. Bạn có thể hoàn tác tại đây bất cứ lúc nào.",
+      "undone": "Cài đặt trước đây của bạn đã được khôi phục. Hãy khởi động lại {name} và ứng dụng ChatGPT trên máy tính nếu đang mở."
     },
     "descriptions": {
       "claude": "Tác nhân dòng lệnh của Anthropic: lên kế hoạch, sửa tệp và chạy lệnh trong kho mã của bạn.",
@@ -1514,5 +1533,16 @@
     "keyPausedUntil": "Tạm dừng đến {time}",
     "keyPaused": "Tạm dừng do giới hạn miễn phí",
     "groupPaused": "{count} tạm dừng"
+  },
+  "agentLink": {
+    "title": "Kết nối tác nhân",
+    "body": "{client} trên máy tính này muốn dùng bộ định tuyến FreeLLMAPI của bạn.",
+    "code": "Kiểm tra xem tác nhân của bạn có hiển thị cùng mã này không:",
+    "access": "Khi chấp thuận, tác nhân nhận khóa API hợp nhất của bạn và máy chủ MCP được bật. Tác nhân không thể xem khóa nhà cung cấp của bạn.",
+    "approve": "Chấp thuận",
+    "deny": "Từ chối",
+    "approved": "Đã kết nối. Quay lại tác nhân của bạn để tiếp tục.",
+    "denied": "Đã từ chối yêu cầu. Không có gì được chia sẻ.",
+    "expired": "Yêu cầu này đã hết hạn hoặc đã được dùng. Hãy yêu cầu tác nhân kết nối lại."
   }
 }

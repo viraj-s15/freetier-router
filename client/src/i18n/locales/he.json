@@ -70,7 +70,8 @@
     "oidcErrorUnverifiedEmail": "Your identity provider must verify your email address before signing in.",
     "oidcErrorNoAccount": "No matching account exists and automatic account creation is disabled.",
     "oidcErrorFailed": "Single sign-on failed. Please try again.",
-    "serverUnreachableNotice": "אין גישה לשרת. העבודה שלך בדף הזה נשמרת."
+    "serverUnreachableNotice": "אין גישה לשרת. העבודה שלך בדף הזה נשמרת.",
+    "reauthProxyTitle": "הזינו את הסיסמה כדי לשנות את הפרוקסי"
   },
   "common": {
     "save": "שמור",
@@ -102,6 +103,7 @@
     "success": "הצלחה",
     "failures": "כישלונות",
     "dismiss": "דחה",
+    "undo": "Undo",
     "status": "סטטוס"
   },
   "settings": {
@@ -189,6 +191,8 @@
     "injectSystemDateAlways": "Always",
     "readyOnlyModels": "להציג רק מודלים שיכולים לפעול עכשיו",
     "readyOnlyModelsHelp": "אפליקציות שטוענות את רשימת המודלים, כמו Open WebUI, יראו רק מודלים שיכולים לקבל בקשה כרגע. מודל יופיע שוב ברגע שיוכל. אפליקציה עדיין יכולה לבקש את הרשימה המלאה.",
+    "keepPartialAnswers": "שמירת תשובות חלקיות",
+    "keepPartialAnswersHelp": "אם ספק נכשל באמצע תשובת צ'אט בהזרמה, היא מסתיימת בטקסט שהתקבל עד כה ולא בשגיאה. רק עבור /v1/chat/completions.",
     "updateNowSlow": "זה לוקח יותר זמן מהרגיל. הדף ייטען מחדש בסיום."
   },
   "models": {
@@ -309,9 +313,14 @@
     "bulkToggle": "Enable or disable every shown model",
     "enableAll": "Enable all",
     "disableAll": "Disable all",
-    "enableAllHint": "Turn on every model shown, then Save",
-    "disableAllHint": "Turn off every model shown, then Save",
+    "enableAllHint": "Turn on every model shown",
+    "disableAllHint": "Turn off every model shown",
     "enabledOfShown": "{enabled} of {shown} shown models are in the chain",
+    "bulkConfirmEnable": "Enable {count} models shown?",
+    "bulkConfirmDisable": "Disable {count} models shown?",
+    "bulkConfirmScope": "Only the models shown in the list change. All other models stay as they are.",
+    "bulkEnabledDone": "Enabled {count} models.",
+    "bulkDisabledDone": "Disabled {count} models.",
     "egressHeading": "נתיב רשת",
     "egressInherit": "ירושה",
     "egressDirect": "חיבור ישיר",
@@ -344,6 +353,11 @@
     "cooldownCeiling10m": "10 דקות",
     "cooldownCeiling1h": "שעה אחת",
     "cooldownCeiling6h": "6 שעות",
+    "maxConcurrencyPerKey": "מספר הבקשות המרבי בו-זמנית לכל מפתח",
+    "maxConcurrencyPerKeyHint": "כמה בקשות מפתח אחד יכול להריץ בו-זמנית. כשהמפתח עסוק, מודל פנוי אחר עונה. אם אף מודל אינו פנוי, הבקשה ממתינה עד 30 שניות.",
+    "maxConcurrencyPerKeyDefault": "ברירת מחדל",
+    "maxConcurrencyPerKeyUnlimited": "ללא הגבלה",
+    "maxConcurrencyPerKeyAdd": "הגבלת ספק אחד",
     "moreOptions": "אפשרויות נוספות",
     "peakActive": "(שעות שיא)",
     "peakActiveHint": "התאמת שעות השיא פעילה כרגע, ולכן אלו אינם המשקלים של הפריסט עצמו: 60% ממשקל המהירות הועברו לאמינות.",
@@ -466,6 +480,8 @@
     "anthropicSave": "שמיפוי שמירות",
     "anthropicSaved": "ניצל",
     "anthropicNote": "לקוחות Anthropic שומרים על שמות הדגם Claude המובנים שלהם; המיפוי למעלה מחליט איך כל מערכת נכנסת לבריכה שלך.",
+    "anthropicRefuse": "דחיית שמות Claude ללא מודל",
+    "anthropicRefuseHint": "כשמשפחה למעלה מוגדרת כאוטומטית, תוחזר שגיאה במקום תשובה ממודל אחר.",
     "familyDefault": "ברירת מחדל",
     "familyOpus": "אופוס",
     "familySonnet": "סונטה",
@@ -1238,7 +1254,8 @@
     "lt": "Lietuvių",
     "zh-TW": "中文 (繁體)",
     "pt-PT": "Português (Portugal)",
-    "ka": "ქართული"
+    "ka": "ქართული",
+    "kk": "Қазақша"
   },
   "errors": {
     "boundaryTitle": "משהו השתבש",
@@ -1315,7 +1332,9 @@
       "intro": "חבר כלי תכנות לשער אחד של מודלים חינמיים עם תצורה שנוצרת אוטומטית ובטוחה לגיבוי.",
       "all": "סוכנים",
       "find": "Search",
-      "cursor": "The AI-first editor; it calls through Cursor's cloud, so it needs a public URL."
+      "cursor": "The AI-first editor; it calls through Cursor's cloud, so it needs a public URL.",
+      "shared": "אפליקציית ChatGPT למחשב משתמשת באותן הגדרות, ולכן גם היא תעבור ל-FreeLLMAPI. אפשר לבטל זאת כאן בכל עת.",
+      "undone": "ההגדרות הקודמות שלך חזרו. הפעילו מחדש את {name} ואת אפליקציית ChatGPT למחשב אם הן פתוחות."
     },
     "descriptions": {
       "claude": "Anthropic's terminal agent: it plans, edits files, and runs commands in your repo.",
@@ -1514,5 +1533,16 @@
     "keyPausedUntil": "מושהה עד {time}",
     "keyPaused": "מושהה בגלל מגבלות חינמיות",
     "groupPaused": "{count} מושהים"
+  },
+  "agentLink": {
+    "title": "חיבור סוכן",
+    "body": "{client} במחשב זה מבקש להשתמש בנתב FreeLLMAPI שלך.",
+    "code": "ודאו שהסוכן שלכם מציג את אותו הקוד:",
+    "access": "אישור נותן לו את מפתח ה-API המאוחד שלך ומפעיל את שרת ה-MCP. הוא לא יכול לראות את מפתחות הספקים שלך.",
+    "approve": "אישור",
+    "deny": "דחייה",
+    "approved": "מחובר. חזרו לסוכן שלכם כדי להמשיך.",
+    "denied": "הבקשה נדחתה. שום דבר לא שותף.",
+    "expired": "תוקף הבקשה פג או שכבר נעשה בה שימוש. בקשו מהסוכן להתחבר שוב."
   }
 }

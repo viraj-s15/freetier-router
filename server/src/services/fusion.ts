@@ -2,7 +2,7 @@ import { z } from 'zod';
 import type { ChatMessage, ChatCompletionChoice, ChatCompletionResponse, ChatToolCall, TokenUsage } from '@freellmapi/shared/types.js';
 import {
   routePinnedModel, routeRequest, getOrderedFusionChain, resolveFusionCandidate,
-  pinnedModelFitsRequestSize,
+  pinnedModelFitsRequestSize, NO_KEY_QUEUE,
   recordRateLimitHit, recordSuccess, failureAttributionFor, type RouteResult, type FusionCandidate,
 } from './router.js';
 import {
@@ -10,10 +10,10 @@ import {
   learnLimitFromError, learnContextWindowFromError,
 } from './ratelimit.js';
 import { logRequest } from '../lib/request-log.js';
-import { applyCooldownForError } from '../lib/fallback-loop.js';
+import { applyCooldownForError, clearKeyStreaks } from '../lib/fallback-loop.js';
 import {
   isRetryableError, isRateLimitSignal, isPaymentRequiredError,
-  isModelNotFoundError, isModelAccessForbiddenError, isKeyScopedFailure,
+  isModelNotFoundError, isModelAccessForbiddenError, isKeyScopedFailure, isAccountScopedModelNotFound,
   isContextTooLargeError, isDailyQuotaExhaustedError, isClientAbortError,
 } from '../lib/error-classify.js';
 import { contentToString, stripImagesFromMessages } from '../lib/content.js';
@@ -380,7 +380,8 @@ export async function runModelCall(
   // instead of ending the call (the judge must never sink the request).
   judge?: JudgeLimits,
 ): Promise<CallOutcome> {
-  const skipKeys = new Set<string>();
+  // A panel slot whose key is busy is dropped, not queued: the others answer.
+  const skipKeys = new Set<string>([NO_KEY_QUEUE]);
   const skipModels = new Set<number>();
   let lastError: string | undefined;
   let failure: CallFailure | undefined;
@@ -441,6 +442,7 @@ export async function runModelCall(
       recordRequest(route.platform, route.modelId, route.keyId);
       recordTokens(route.platform, route.modelId, route.keyId, usage.total_tokens);
       recordSuccess(route.modelDbId);
+      clearKeyStreaks(route.keyId);
       logRequest(route.platform, route.modelId, route.keyId, 'success', usage.prompt_tokens ?? 0, usage.completion_tokens ?? 0, Date.now() - startedAt, null, null, FUSION_TAG, null, 'http');
       return {
         ok: true,
@@ -473,7 +475,7 @@ export async function runModelCall(
         continue;
       }
       if (isRetryableError(err)) {
-        if (isModelNotFoundError(err) || (isModelAccessForbiddenError(err) && !isKeyScopedFailure(err))) skipModels.add(route.modelDbId);
+        if ((isModelNotFoundError(err) && !isAccountScopedModelNotFound(err)) || (isModelAccessForbiddenError(err) && !isKeyScopedFailure(err))) skipModels.add(route.modelDbId);
         skipKeys.add(`${route.platform}:${route.modelId}:${route.keyId}`);
         // An adapter's own capability/allow-list rejection is request-specific,
         // not evidence that the key hit a rate limit.
@@ -539,7 +541,7 @@ async function runJudgeStreaming(
   cb: { onStart?: (r: { platform: string; model: string }) => void; onDelta?: (t: string) => void },
   limits: JudgeLimits,
 ): Promise<CallOutcome> {
-  const skipKeys = new Set<string>();
+  const skipKeys = new Set<string>([NO_KEY_QUEUE]);
   const skipModels = new Set<number>();
   let lastError: string | undefined;
 
@@ -603,6 +605,7 @@ async function runJudgeStreaming(
       recordRequest(route.platform, route.modelId, route.keyId);
       recordTokens(route.platform, route.modelId, route.keyId, usage.total_tokens);
       recordSuccess(route.modelDbId);
+      clearKeyStreaks(route.keyId);
       logRequest(route.platform, route.modelId, route.keyId, 'success', estimatedTokens, out, Date.now() - startedAt, null, null, FUSION_TAG, null, 'http');
       return { ok: true, route, text, usage };
     } catch (caught: any) {
@@ -630,7 +633,7 @@ async function runJudgeStreaming(
         continue;
       }
       if (isRetryableError(err)) {
-        if (isModelNotFoundError(err) || (isModelAccessForbiddenError(err) && !isKeyScopedFailure(err))) skipModels.add(route.modelDbId);
+        if ((isModelNotFoundError(err) && !isAccountScopedModelNotFound(err)) || (isModelAccessForbiddenError(err) && !isKeyScopedFailure(err))) skipModels.add(route.modelDbId);
         skipKeys.add(`${route.platform}:${route.modelId}:${route.keyId}`);
         if (err?.providerRejection === 'request' || err?.providerRejection === 'model') {
           skipModels.add(route.modelDbId);

@@ -70,7 +70,8 @@
     "oidcErrorUnverifiedEmail": "Your identity provider must verify your email address before signing in.",
     "oidcErrorNoAccount": "No matching account exists and automatic account creation is disabled.",
     "oidcErrorFailed": "Single sign-on failed. Please try again.",
-    "serverUnreachableNotice": "Haiwezi kufikia seva. Kazi yako kwenye ukurasa huu imehifadhiwa."
+    "serverUnreachableNotice": "Haiwezi kufikia seva. Kazi yako kwenye ukurasa huu imehifadhiwa.",
+    "reauthProxyTitle": "Weka nenosiri lako ili kubadilisha proksi"
   },
   "common": {
     "save": "Hifadhi",
@@ -102,6 +103,7 @@
     "success": "Mafanikio",
     "failures": "Kushindwa",
     "dismiss": "Ondoa",
+    "undo": "Undo",
     "status": "Hali"
   },
   "settings": {
@@ -189,6 +191,8 @@
     "injectSystemDateAlways": "Always",
     "readyOnlyModels": "Onyesha tu miundo inayoweza kufanya kazi sasa",
     "readyOnlyModelsHelp": "Programu zinazopakia orodha ya miundo, kama Open WebUI, zitaona tu miundo inayoweza kupokea ombi sasa hivi. Muundo utaonekana tena mara tu utakapoweza. Programu bado inaweza kuomba orodha kamili.",
+    "keepPartialAnswers": "Hifadhi majibu nusu",
+    "keepPartialAnswersHelp": "Mtoa huduma akishindwa wakati jibu la gumzo linatiririshwa, jibu linaishia kwa maandishi yaliyofika badala ya hitilafu. Kwa /v1/chat/completions pekee.",
     "updateNowSlow": "Inachukua muda zaidi kuliko kawaida. Ukurasa utapakia upya ikikamilika."
   },
   "models": {
@@ -309,9 +313,14 @@
     "bulkToggle": "Enable or disable every shown model",
     "enableAll": "Enable all",
     "disableAll": "Disable all",
-    "enableAllHint": "Turn on every model shown, then Save",
-    "disableAllHint": "Turn off every model shown, then Save",
+    "enableAllHint": "Turn on every model shown",
+    "disableAllHint": "Turn off every model shown",
     "enabledOfShown": "{enabled} of {shown} shown models are in the chain",
+    "bulkConfirmEnable": "Enable {count} models shown?",
+    "bulkConfirmDisable": "Disable {count} models shown?",
+    "bulkConfirmScope": "Only the models shown in the list change. All other models stay as they are.",
+    "bulkEnabledDone": "Enabled {count} models.",
+    "bulkDisabledDone": "Disabled {count} models.",
     "egressHeading": "Njia ya mtandao",
     "egressInherit": "Rithi",
     "egressDirect": "Muunganisho wa moja kwa moja",
@@ -344,6 +353,11 @@
     "cooldownCeiling10m": "Dakika 10",
     "cooldownCeiling1h": "Saa 1",
     "cooldownCeiling6h": "Saa 6",
+    "maxConcurrencyPerKey": "Maombi ya juu kwa wakati mmoja kwa kila ufunguo",
+    "maxConcurrencyPerKeyHint": "Idadi ya maombi ambayo ufunguo mmoja unaweza kuendesha kwa wakati mmoja. Ufunguo ukiwa na shughuli, modeli nyingine iliyo huru hujibu. Ikiwa hakuna iliyo huru, ombi husubiri hadi sekunde 30.",
+    "maxConcurrencyPerKeyDefault": "Chaguo-msingi",
+    "maxConcurrencyPerKeyUnlimited": "Bila kikomo",
+    "maxConcurrencyPerKeyAdd": "Wekea mtoa huduma mmoja kikomo",
     "moreOptions": "Chaguo zaidi",
     "peakActive": "(saa za msongamano)",
     "peakActiveHint": "Marekebisho ya saa za msongamano yanatumika sasa hivi, hivyo hizi si uzito wa kiolezo chenyewe: asilimia 60 ya uzito wa kasi umehamishiwa kwenye uaminifu.",
@@ -466,6 +480,8 @@
     "anthropicSave": "Hifadhi ramani",
     "anthropicSaved": "Imehifadhiwa",
     "anthropicNote": "Wateja wa Anthropic huweka majina yao ya mifano ya Claude yaliyojengewa ndani; uchoraji wa ramani hapo juu huamua jinsi kila moja itakavyoingia kwenye bwawa lako.",
+    "anthropicRefuse": "Kataa majina ya Claude yasiyo na modeli",
+    "anthropicRefuseHint": "Familia iliyo hapo juu ikiwa kwenye Otomatiki, rudisha hitilafu badala ya jibu la modeli nyingine.",
     "familyDefault": "Chaguomsingi",
     "familyOpus": "Opus",
     "familySonnet": "Sonnet",
@@ -1238,7 +1254,8 @@
     "lt": "Lietuvių",
     "zh-TW": "中文 (繁體)",
     "pt-PT": "Português (Portugal)",
-    "ka": "ქართული"
+    "ka": "ქართული",
+    "kk": "Қазақша"
   },
   "errors": {
     "boundaryTitle": "Hitilafu fulani imetokea",
@@ -1315,7 +1332,9 @@
       "intro": "Unganisha zana za usimbaji na lango moja la miundo ya bure kwa usanidi ulioundwa na ulio salama kwa hifadhi rudufu.",
       "all": "Mawakala",
       "find": "Search",
-      "cursor": "The AI-first editor; it calls through Cursor's cloud, so it needs a public URL."
+      "cursor": "The AI-first editor; it calls through Cursor's cloud, so it needs a public URL.",
+      "shared": "Programu ya ChatGPT ya kompyuta hutumia mipangilio hii hii, kwa hiyo nayo itahamia FreeLLMAPI. Unaweza kutendua hapa wakati wowote.",
+      "undone": "Mipangilio yako ya awali imerudi. Washa upya {name} na programu ya ChatGPT ya kompyuta kama zimefunguliwa."
     },
     "descriptions": {
       "claude": "Anthropic's terminal agent: it plans, edits files, and runs commands in your repo.",
@@ -1514,5 +1533,16 @@
     "keyPausedUntil": "Imesimama hadi {time}",
     "keyPaused": "Imesimama kwa kikomo cha bure",
     "groupPaused": "{count} zimesimama"
+  },
+  "agentLink": {
+    "title": "Unganisha wakala",
+    "body": "{client} kwenye kompyuta hii inataka kutumia ruta yako ya FreeLLMAPI.",
+    "code": "Hakikisha wakala wako anaonyesha msimbo uleule:",
+    "access": "Ukiidhinisha, itapata ufunguo wako wa API uliounganishwa na seva ya MCP itawashwa. Haiwezi kuona funguo za watoa huduma wako.",
+    "approve": "Idhinisha",
+    "deny": "Kataa",
+    "approved": "Imeunganishwa. Rudi kwa wakala wako ili kuendelea.",
+    "denied": "Ombi limekataliwa. Hakuna kilichoshirikiwa.",
+    "expired": "Ombi hili limeisha muda au tayari limetumika. Mwambie wakala wako aunganishe tena."
   }
 }

@@ -70,7 +70,8 @@
     "oidcErrorUnverifiedEmail": "Your identity provider must verify your email address before signing in.",
     "oidcErrorNoAccount": "No matching account exists and automatic account creation is disabled.",
     "oidcErrorFailed": "Single sign-on failed. Please try again.",
-    "serverUnreachableNotice": "Servern går inte att nå. Ditt arbete på sidan finns kvar."
+    "serverUnreachableNotice": "Servern går inte att nå. Ditt arbete på sidan finns kvar.",
+    "reauthProxyTitle": "Ange ditt lösenord för att ändra proxyn"
   },
   "common": {
     "save": "Spara",
@@ -102,6 +103,7 @@
     "success": "Framgång",
     "failures": "Misslyckanden",
     "dismiss": "Avslut",
+    "undo": "Undo",
     "status": "Status"
   },
   "settings": {
@@ -189,6 +191,8 @@
     "injectSystemDateAlways": "Always",
     "readyOnlyModels": "Visa bara modeller som kan köras nu",
     "readyOnlyModelsHelp": "Appar som hämtar modellistan, till exempel Open WebUI, ser bara modeller som kan ta emot en förfrågan just nu. En modell visas igen så snart den kan. En app kan fortfarande be om hela listan.",
+    "keepPartialAnswers": "Behåll delvisa svar",
+    "keepPartialAnswersHelp": "Om en leverantör slutar fungera under ett strömmat chattsvar avslutas det med texten hittills i stället för ett fel. Bara för /v1/chat/completions.",
     "updateNowSlow": "Det tar längre tid än vanligt. Sidan laddas om när det är klart."
   },
   "models": {
@@ -309,9 +313,14 @@
     "bulkToggle": "Enable or disable every shown model",
     "enableAll": "Enable all",
     "disableAll": "Disable all",
-    "enableAllHint": "Turn on every model shown, then Save",
-    "disableAllHint": "Turn off every model shown, then Save",
+    "enableAllHint": "Turn on every model shown",
+    "disableAllHint": "Turn off every model shown",
     "enabledOfShown": "{enabled} of {shown} shown models are in the chain",
+    "bulkConfirmEnable": "Enable {count} models shown?",
+    "bulkConfirmDisable": "Disable {count} models shown?",
+    "bulkConfirmScope": "Only the models shown in the list change. All other models stay as they are.",
+    "bulkEnabledDone": "Enabled {count} models.",
+    "bulkDisabledDone": "Disabled {count} models.",
     "egressHeading": "Nätverksrutt",
     "egressInherit": "Ärv",
     "egressDirect": "Direkt anslutning",
@@ -344,6 +353,11 @@
     "cooldownCeiling10m": "10 minuter",
     "cooldownCeiling1h": "1 timme",
     "cooldownCeiling6h": "6 timmar",
+    "maxConcurrencyPerKey": "Max antal samtidiga förfrågningar per nyckel",
+    "maxConcurrencyPerKeyHint": "Hur många förfrågningar en nyckel får köra samtidigt. Är nyckeln upptagen svarar en annan ledig modell. Är ingen ledig väntar förfrågan i upp till 30 sekunder.",
+    "maxConcurrencyPerKeyDefault": "Standard",
+    "maxConcurrencyPerKeyUnlimited": "Obegränsat",
+    "maxConcurrencyPerKeyAdd": "Begränsa en leverantör",
     "moreOptions": "Fler alternativ",
     "peakActive": "(rusningstid)",
     "peakActiveHint": "Justeringen för rusningstid är aktiv just nu, så det här är inte förinställningens egna vikter: 60 % av hastighetsvikten har flyttats till tillförlitlighet.",
@@ -466,6 +480,8 @@
     "anthropicSave": "Spara mappning",
     "anthropicSaved": "Räddad",
     "anthropicNote": "Anthropic klienter behåller sina inbyggda Claude modellnamn; Kartläggningen ovan avgör hur varje karta leder in i din pool.",
+    "anthropicRefuse": "Neka Claude-namn utan modell",
+    "anthropicRefuseHint": "När en familj ovan står på Auto returneras ett fel i stället för ett svar från en annan modell.",
     "familyDefault": "Standard",
     "familyOpus": "Opus",
     "familySonnet": "Sonett",
@@ -1238,7 +1254,8 @@
     "lt": "Lietuvių",
     "zh-TW": "中文 (繁體)",
     "pt-PT": "Português (Portugal)",
-    "ka": "ქართული"
+    "ka": "ქართული",
+    "kk": "Қазақша"
   },
   "errors": {
     "boundaryTitle": "Något gick fel",
@@ -1315,7 +1332,9 @@
       "intro": "Anslut kodningsverktyg till en gemensam gateway för gratismodeller med genererad konfiguration som säkerhetskopieras tryggt.",
       "all": "Agenter",
       "find": "Search",
-      "cursor": "The AI-first editor; it calls through Cursor's cloud, so it needs a public URL."
+      "cursor": "The AI-first editor; it calls through Cursor's cloud, so it needs a public URL.",
+      "shared": "ChatGPT:s skrivbordsapp använder samma inställningar och byter därför också till FreeLLMAPI. Du kan ångra det här när som helst.",
+      "undone": "Dina tidigare inställningar är tillbaka. Starta om {name} och ChatGPT:s skrivbordsapp om de är öppna."
     },
     "descriptions": {
       "claude": "Anthropic's terminal agent: it plans, edits files, and runs commands in your repo.",
@@ -1514,5 +1533,16 @@
     "keyPausedUntil": "Pausad till {time}",
     "keyPaused": "Pausad av gratisgränser",
     "groupPaused": "{count} pausade"
+  },
+  "agentLink": {
+    "title": "Anslut en agent",
+    "body": "{client} på den här datorn vill använda din FreeLLMAPI-router.",
+    "code": "Kontrollera att din agent visar samma kod:",
+    "access": "Om du godkänner får den din enhetliga API-nyckel och MCP-servern slås på. Den kan inte se dina leverantörsnycklar.",
+    "approve": "Godkänn",
+    "deny": "Neka",
+    "approved": "Ansluten. Gå tillbaka till din agent för att fortsätta.",
+    "denied": "Begäran nekades. Inget delades.",
+    "expired": "Begäran har gått ut eller redan använts. Be din agent att ansluta igen."
   }
 }

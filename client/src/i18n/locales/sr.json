@@ -70,7 +70,8 @@
     "oidcErrorUnverifiedEmail": "Your identity provider must verify your email address before signing in.",
     "oidcErrorNoAccount": "No matching account exists and automatic account creation is disabled.",
     "oidcErrorFailed": "Single sign-on failed. Please try again.",
-    "serverUnreachableNotice": "Сервер није доступан. Ваш рад на овој страници остаје."
+    "serverUnreachableNotice": "Сервер није доступан. Ваш рад на овој страници остаје.",
+    "reauthProxyTitle": "Унесите лозинку да бисте променили прокси"
   },
   "common": {
     "save": "Сачувај",
@@ -102,6 +103,7 @@
     "success": "Успех",
     "failures": "Неуспеси",
     "dismiss": "Одбаци",
+    "undo": "Undo",
     "status": "Статус"
   },
   "settings": {
@@ -189,6 +191,8 @@
     "injectSystemDateAlways": "Always",
     "readyOnlyModels": "Prikaži samo modele koji sada mogu da rade",
     "readyOnlyModelsHelp": "Aplikacije koje učitavaju listu modela, poput Open WebUI-ja, vide samo modele koji upravo sada mogu da prime zahtev. Model se ponovo prikazuje čim bude mogao. Aplikacija i dalje može da zatraži celu listu.",
+    "keepPartialAnswers": "Задржи делимичне одговоре",
+    "keepPartialAnswersHelp": "Ако провајдер откаже током стримованог одговора у чету, одговор се завршава досадашњим текстом уместо грешком. Само за /v1/chat/completions.",
     "updateNowSlow": "Траје дуже него обично. Страница се поново учитава када се заврши."
   },
   "models": {
@@ -309,9 +313,14 @@
     "bulkToggle": "Enable or disable every shown model",
     "enableAll": "Enable all",
     "disableAll": "Disable all",
-    "enableAllHint": "Turn on every model shown, then Save",
-    "disableAllHint": "Turn off every model shown, then Save",
+    "enableAllHint": "Turn on every model shown",
+    "disableAllHint": "Turn off every model shown",
     "enabledOfShown": "{enabled} of {shown} shown models are in the chain",
+    "bulkConfirmEnable": "Enable {count} models shown?",
+    "bulkConfirmDisable": "Disable {count} models shown?",
+    "bulkConfirmScope": "Only the models shown in the list change. All other models stay as they are.",
+    "bulkEnabledDone": "Enabled {count} models.",
+    "bulkDisabledDone": "Disabled {count} models.",
     "egressHeading": "Мрежна рута",
     "egressInherit": "Наследи",
     "egressDirect": "Директна веза",
@@ -344,6 +353,11 @@
     "cooldownCeiling10m": "10 минута",
     "cooldownCeiling1h": "1 сат",
     "cooldownCeiling6h": "6 сати",
+    "maxConcurrencyPerKey": "Највише истовремених захтева по кључу",
+    "maxConcurrencyPerKeyHint": "Колико захтева један кључ може да обрађује истовремено. Ако је кључ заузет, одговара други слободан модел. Ако ниједан није слободан, захтев чека до 30 секунди.",
+    "maxConcurrencyPerKeyDefault": "Подразумевано",
+    "maxConcurrencyPerKeyUnlimited": "Неограничено",
+    "maxConcurrencyPerKeyAdd": "Ограничи једног провајдера",
     "moreOptions": "Више опција",
     "peakActive": "(вршни сати)",
     "peakActiveHint": "Прилагођавање за вршне сате тренутно је активно, па ово нису тежине саме поставке: 60% тежине брзине пребачено је на поузданост.",
@@ -466,6 +480,8 @@
     "anthropicSave": "Сачувај мапирање",
     "anthropicSaved": "Сачувано",
     "anthropicNote": "Anthropic клијенти задржавају своје уграђене називе модела Claude; мапирање изнад одлучује како се свако од њих усмерава у ваш базен.",
+    "anthropicRefuse": "Одбиј Claude називе без модела",
+    "anthropicRefuseHint": "Када је породица изнад постављена на Ауто, враћа грешку уместо одговора другог модела.",
     "familyDefault": "Подразумевано",
     "familyOpus": "Опус",
     "familySonnet": "Сонет",
@@ -1238,7 +1254,8 @@
     "lt": "Lietuvių",
     "zh-TW": "中文 (繁體)",
     "pt-PT": "Português (Portugal)",
-    "ka": "ქართული"
+    "ka": "ქართული",
+    "kk": "Қазақша"
   },
   "errors": {
     "boundaryTitle": "Нешто је пошло по злу",
@@ -1315,7 +1332,9 @@
       "intro": "Повежите алате за кодирање са једним мрежним пролазом бесплатних модела уз генерисану конфигурацију безбедну за резервне копије.",
       "all": "Агенти",
       "find": "Search",
-      "cursor": "The AI-first editor; it calls through Cursor's cloud, so it needs a public URL."
+      "cursor": "The AI-first editor; it calls through Cursor's cloud, so it needs a public URL.",
+      "shared": "ChatGPT апликација за рачунар користи иста подешавања, па и она прелази на FreeLLMAPI. Ово можете опозвати овде у било ком тренутку.",
+      "undone": "Ваша ранија подешавања су враћена. Поново покрените {name} и ChatGPT апликацију за рачунар ако су отворени."
     },
     "descriptions": {
       "claude": "Anthropic's terminal agent: it plans, edits files, and runs commands in your repo.",
@@ -1514,5 +1533,16 @@
     "keyPausedUntil": "Паузирано до {time}",
     "keyPaused": "Паузирано због ограничења",
     "groupPaused": "{count} паузирано"
+  },
+  "agentLink": {
+    "title": "Повежите агента",
+    "body": "{client} на овом рачунару жели да користи ваш FreeLLMAPI рутер.",
+    "code": "Проверите да ли ваш агент приказује исти код:",
+    "access": "Одобрењем добија ваш јединствени API кључ и укључује се MCP сервер. Не може да види ваше кључеве провајдера.",
+    "approve": "Одобри",
+    "deny": "Одбиј",
+    "approved": "Повезано. Вратите се свом агенту да наставите.",
+    "denied": "Захтев је одбијен. Ништа није подељено.",
+    "expired": "Овај захтев је истекао или је већ искоришћен. Замолите агента да се поново повеже."
   }
 }

@@ -70,7 +70,8 @@
     "oidcErrorUnverifiedEmail": "Votre fournisseur d'identité doit vérifier votre adresse e-mail avant la connexion.",
     "oidcErrorNoAccount": "Aucun compte correspondant n'existe et la création automatique est désactivée.",
     "oidcErrorFailed": "L'authentification unique a échoué. Veuillez réessayer.",
-    "serverUnreachableNotice": "Impossible de joindre le serveur. Votre travail sur cette page est conservé."
+    "serverUnreachableNotice": "Impossible de joindre le serveur. Votre travail sur cette page est conservé.",
+    "reauthProxyTitle": "Saisissez votre mot de passe pour modifier le proxy"
   },
   "common": {
     "save": "Enregistrer",
@@ -102,6 +103,7 @@
     "success": "Réussite",
     "failures": "Échecs",
     "dismiss": "Fermer",
+    "undo": "Annuler",
     "status": "Statut"
   },
   "settings": {
@@ -189,6 +191,8 @@
     "injectSystemDateAlways": "Toujours",
     "readyOnlyModels": "Afficher uniquement les modèles disponibles maintenant",
     "readyOnlyModelsHelp": "Les applications qui chargent la liste des modèles, comme Open WebUI, ne voient que les modèles capables de traiter une requête maintenant. Un modèle réapparaît dès que possible. Une application peut toujours demander la liste complète.",
+    "keepPartialAnswers": "Garder les réponses partielles",
+    "keepPartialAnswersHelp": "Si un fournisseur échoue pendant une réponse de chat en streaming, elle se termine avec le texte déjà reçu, sans erreur. Uniquement pour /v1/chat/completions.",
     "updateNowSlow": "Cela prend plus de temps que d'habitude. La page se recharge une fois terminé."
   },
   "models": {
@@ -309,9 +313,14 @@
     "bulkToggle": "Activer ou désactiver tous les modèles affichés",
     "enableAll": "Tout activer",
     "disableAll": "Tout désactiver",
-    "enableAllHint": "Activer tous les modèles affichés, puis enregistrer",
-    "disableAllHint": "Désactiver tous les modèles affichés, puis enregistrer",
+    "enableAllHint": "Activer tous les modèles affichés",
+    "disableAllHint": "Désactiver tous les modèles affichés",
     "enabledOfShown": "{enabled} des {shown} modèles affichés sont dans la chaîne",
+    "bulkConfirmEnable": "Activer {count} modèles affichés ?",
+    "bulkConfirmDisable": "Désactiver {count} modèles affichés ?",
+    "bulkConfirmScope": "Seuls les modèles de la liste changent. Les autres modèles restent tels quels.",
+    "bulkEnabledDone": "{count} modèles activés.",
+    "bulkDisabledDone": "{count} modèles désactivés.",
     "egressHeading": "Route réseau",
     "egressInherit": "Hériter",
     "egressDirect": "Connexion directe",
@@ -344,6 +353,11 @@
     "cooldownCeiling10m": "10 minutes",
     "cooldownCeiling1h": "1 heure",
     "cooldownCeiling6h": "6 heures",
+    "maxConcurrencyPerKey": "Max. de requêtes en cours par clé",
+    "maxConcurrencyPerKeyHint": "Nombre de requêtes qu'une clé peut traiter en même temps. Si la clé est occupée, un autre modèle libre répond. Si aucun n'est libre, la requête attend jusqu'à 30 secondes.",
+    "maxConcurrencyPerKeyDefault": "Par défaut",
+    "maxConcurrencyPerKeyUnlimited": "Illimité",
+    "maxConcurrencyPerKeyAdd": "Limiter un fournisseur",
     "moreOptions": "Plus d'options",
     "peakActive": "(heures de pointe)",
     "peakActiveHint": "L'ajustement des heures de pointe est actif en ce moment, donc ce ne sont pas les pondérations propres au préréglage : 60 % du poids de la vitesse a été reporté sur la fiabilité.",
@@ -466,6 +480,8 @@
     "anthropicSave": "Enregistrer le mappage",
     "anthropicSaved": "Enregistré",
     "anthropicNote": "Les clients Anthropic conservent leurs noms de modèles Claude intégrés ; le mappage ci-dessus décide de l'acheminement de chacun vers votre pool.",
+    "anthropicRefuse": "Refuser les noms Claude sans modèle",
+    "anthropicRefuseHint": "Si une famille ci-dessus est sur Auto, renvoyer une erreur au lieu de la réponse d'un autre modèle.",
     "familyDefault": "Par défaut",
     "familyOpus": "Opus",
     "familySonnet": "Sonnet",
@@ -1238,7 +1254,8 @@
     "lt": "Lietuvių",
     "zh-TW": "中文 (繁體)",
     "pt-PT": "Português (Portugal)",
-    "ka": "ქართული"
+    "ka": "ქართული",
+    "kk": "Қазақша"
   },
   "errors": {
     "boundaryTitle": "Une erreur est survenue",
@@ -1315,7 +1332,9 @@
       "intro": "Connectez vos outils de codage à une passerelle unique de modèles gratuits, avec une configuration générée et sans risque pour vos sauvegardes.",
       "all": "Agents",
       "find": "Search",
-      "cursor": "L'éditeur pensé pour l'IA ; il passe par le cloud de Cursor, il lui faut donc une URL publique."
+      "cursor": "L'éditeur pensé pour l'IA ; il passe par le cloud de Cursor, il lui faut donc une URL publique.",
+      "shared": "L'application de bureau ChatGPT utilise les mêmes réglages : elle passe donc aussi à FreeLLMAPI. Vous pouvez annuler ici à tout moment.",
+      "undone": "Vos réglages précédents sont rétablis. Redémarrez {name} et l'application de bureau ChatGPT si elles sont ouvertes."
     },
     "descriptions": {
       "claude": "L'agent de terminal d'Anthropic : il planifie, modifie des fichiers et lance des commandes dans votre dépôt.",
@@ -1514,5 +1533,16 @@
     "keyPausedUntil": "En pause jusqu'à {time}",
     "keyPaused": "En pause (limites gratuites)",
     "groupPaused": "{count} en pause"
+  },
+  "agentLink": {
+    "title": "Connecter un agent",
+    "body": "{client}, sur cet ordinateur, souhaite utiliser votre routeur FreeLLMAPI.",
+    "code": "Vérifiez que votre agent affiche le même code :",
+    "access": "L'approbation lui donne votre clé API unifiée et active le serveur MCP. Il ne peut pas voir vos clés de fournisseurs.",
+    "approve": "Approuver",
+    "deny": "Refuser",
+    "approved": "Connecté. Revenez à votre agent pour continuer.",
+    "denied": "Demande refusée. Rien n'a été partagé.",
+    "expired": "Cette demande a expiré ou a déjà été utilisée. Demandez à votre agent de se reconnecter."
   }
 }

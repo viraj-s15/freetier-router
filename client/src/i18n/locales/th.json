@@ -70,7 +70,8 @@
     "oidcErrorUnverifiedEmail": "Your identity provider must verify your email address before signing in.",
     "oidcErrorNoAccount": "No matching account exists and automatic account creation is disabled.",
     "oidcErrorFailed": "Single sign-on failed. Please try again.",
-    "serverUnreachableNotice": "เชื่อมต่อเซิร์ฟเวอร์ไม่ได้ งานของคุณในหน้านี้ยังอยู่"
+    "serverUnreachableNotice": "เชื่อมต่อเซิร์ฟเวอร์ไม่ได้ งานของคุณในหน้านี้ยังอยู่",
+    "reauthProxyTitle": "ป้อนรหัสผ่านเพื่อเปลี่ยนพร็อกซี"
   },
   "common": {
     "save": "บันทึก",
@@ -102,6 +103,7 @@
     "success": "ความสำเร็จ",
     "failures": "ความล้มเหลว",
     "dismiss": "ยกเลิก",
+    "undo": "Undo",
     "status": "สถานะ"
   },
   "settings": {
@@ -189,6 +191,8 @@
     "injectSystemDateAlways": "Always",
     "readyOnlyModels": "แสดงเฉพาะโมเดลที่ใช้งานได้ตอนนี้",
     "readyOnlyModelsHelp": "แอปที่โหลดรายการโมเดล เช่น Open WebUI จะเห็นเฉพาะโมเดลที่รับคำขอได้ในตอนนี้ โมเดลจะกลับมาแสดงทันทีที่พร้อม แอปยังขอรายการทั้งหมดได้เหมือนเดิม",
+    "keepPartialAnswers": "เก็บคำตอบบางส่วนไว้",
+    "keepPartialAnswersHelp": "หากผู้ให้บริการล้มเหลวระหว่างการสตรีมคำตอบแชต คำตอบจะจบด้วยข้อความที่ได้รับแล้วแทนข้อผิดพลาด ใช้กับ /v1/chat/completions เท่านั้น",
     "updateNowSlow": "ใช้เวลานานกว่าปกติ หน้าจะโหลดใหม่เมื่อเสร็จ"
   },
   "models": {
@@ -309,9 +313,14 @@
     "bulkToggle": "Enable or disable every shown model",
     "enableAll": "Enable all",
     "disableAll": "Disable all",
-    "enableAllHint": "Turn on every model shown, then Save",
-    "disableAllHint": "Turn off every model shown, then Save",
+    "enableAllHint": "Turn on every model shown",
+    "disableAllHint": "Turn off every model shown",
     "enabledOfShown": "{enabled} of {shown} shown models are in the chain",
+    "bulkConfirmEnable": "Enable {count} models shown?",
+    "bulkConfirmDisable": "Disable {count} models shown?",
+    "bulkConfirmScope": "Only the models shown in the list change. All other models stay as they are.",
+    "bulkEnabledDone": "Enabled {count} models.",
+    "bulkDisabledDone": "Disabled {count} models.",
     "egressHeading": "เส้นทางเครือข่าย",
     "egressInherit": "สืบทอด",
     "egressDirect": "เชื่อมต่อโดยตรง",
@@ -344,6 +353,11 @@
     "cooldownCeiling10m": "10 นาที",
     "cooldownCeiling1h": "1 ชั่วโมง",
     "cooldownCeiling6h": "6 ชั่วโมง",
+    "maxConcurrencyPerKey": "จำนวนคำขอพร้อมกันสูงสุดต่อคีย์",
+    "maxConcurrencyPerKeyHint": "จำนวนคำขอที่คีย์หนึ่งทำงานได้พร้อมกัน เมื่อคีย์ไม่ว่าง โมเดลอื่นที่ว่างจะตอบแทน หากไม่มีโมเดลใดว่าง คำขอจะรอสูงสุด 30 วินาที",
+    "maxConcurrencyPerKeyDefault": "ค่าเริ่มต้น",
+    "maxConcurrencyPerKeyUnlimited": "ไม่จำกัด",
+    "maxConcurrencyPerKeyAdd": "จำกัดผู้ให้บริการหนึ่งราย",
     "moreOptions": "ตัวเลือกเพิ่มเติม",
     "peakActive": "(ช่วงเวลาเร่งด่วน)",
     "peakActiveHint": "การปรับช่วงเวลาเร่งด่วนกำลังทำงานอยู่ ค่าน้ำหนักเหล่านี้จึงไม่ใช่ของพรีเซ็ตเอง: 60% ของน้ำหนักความเร็วถูกย้ายไปที่ความน่าเชื่อถือ",
@@ -466,6 +480,8 @@
     "anthropicSave": "บันทึกการทำแผนที่",
     "anthropicSaved": "บันทึกแล้ว",
     "anthropicNote": "ไคลเอ็นต์ Anthropic เก็บชื่อรุ่น Claude ไว้ภายใน แผนที่ด้านบนจะตัดสินใจว่าแต่ละเส้นทางเข้าสู่สระของคุณอย่างไร",
+    "anthropicRefuse": "ปฏิเสธชื่อ Claude ที่ไม่มีโมเดล",
+    "anthropicRefuseHint": "เมื่อตระกูลด้านบนตั้งเป็นอัตโนมัติ ให้ส่งข้อผิดพลาดแทนคำตอบจากโมเดลอื่น",
     "familyDefault": "ค่าเริ่มต้น",
     "familyOpus": "บทประพันธ์",
     "familySonnet": "โคลง",
@@ -1238,7 +1254,8 @@
     "lt": "Lietuvių",
     "zh-TW": "中文 (繁體)",
     "pt-PT": "Português (Portugal)",
-    "ka": "ქართული"
+    "ka": "ქართული",
+    "kk": "Қазақша"
   },
   "errors": {
     "boundaryTitle": "มีบางอย่างผิดพลาด",
@@ -1315,7 +1332,9 @@
       "intro": "เชื่อมต่อเครื่องมือเขียนโค้ดกับเกตเวย์โมเดลฟรีเดียวด้วยการกำหนดค่าที่สร้างให้และปลอดภัยต่อการสำรองข้อมูล",
       "all": "เอเจนต์",
       "find": "Search",
-      "cursor": "The AI-first editor; it calls through Cursor's cloud, so it needs a public URL."
+      "cursor": "The AI-first editor; it calls through Cursor's cloud, so it needs a public URL.",
+      "shared": "แอป ChatGPT บนเดสก์ท็อปใช้การตั้งค่าเดียวกันนี้ จึงเปลี่ยนมาใช้ FreeLLMAPI ด้วย คุณเลิกทำได้ที่นี่ทุกเมื่อ",
+      "undone": "การตั้งค่าเดิมของคุณกลับมาแล้ว หากเปิด {name} และแอป ChatGPT บนเดสก์ท็อปอยู่ ให้เริ่มใหม่"
     },
     "descriptions": {
       "claude": "Anthropic's terminal agent: it plans, edits files, and runs commands in your repo.",
@@ -1514,5 +1533,16 @@
     "keyPausedUntil": "หยุดชั่วคราวถึง {time}",
     "keyPaused": "หยุดชั่วคราวตามขีดจำกัดฟรี",
     "groupPaused": "หยุดชั่วคราว {count}"
+  },
+  "agentLink": {
+    "title": "เชื่อมต่อเอเจนต์",
+    "body": "{client} บนคอมพิวเตอร์เครื่องนี้ต้องการใช้เราเตอร์ FreeLLMAPI ของคุณ",
+    "code": "ตรวจสอบว่าเอเจนต์ของคุณแสดงรหัสเดียวกัน:",
+    "access": "เมื่ออนุมัติ เอเจนต์จะได้รับคีย์ API แบบรวมของคุณและเซิร์ฟเวอร์ MCP จะเปิดใช้งาน เอเจนต์ไม่สามารถเห็นคีย์ผู้ให้บริการของคุณ",
+    "approve": "อนุมัติ",
+    "deny": "ปฏิเสธ",
+    "approved": "เชื่อมต่อแล้ว กลับไปที่เอเจนต์ของคุณเพื่อดำเนินการต่อ",
+    "denied": "ปฏิเสธคำขอแล้ว ไม่มีการแชร์ข้อมูลใด",
+    "expired": "คำขอนี้หมดอายุหรือถูกใช้ไปแล้ว ขอให้เอเจนต์ของคุณเชื่อมต่ออีกครั้ง"
   }
 }

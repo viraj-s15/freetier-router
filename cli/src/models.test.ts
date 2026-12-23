@@ -62,6 +62,47 @@ describe('resolveLaunchModel', () => {
 });
 
 describe('defaultModelId', () => {
+  it('does not opt a default launch into fusion or a named fallback chain', () => {
+    const catalog = [
+      { id: 'auto', available: true },
+      { id: 'fusion', available: true },
+      { id: 'auto:coding', available: true },
+      { id: 'fast-coder', available: true },
+    ];
+    expect(defaultModelId(catalog)).toBe('fast-coder');
+    expect(resolveLaunchModel(undefined, catalog).id).toBe('fast-coder');
+  });
+
+  it('falls back to auto when only routing entries are available', () => {
+    expect(defaultModelId([
+      { id: 'fusion', available: true },
+      { id: 'auto:coding', available: true },
+      { id: 'benched', available: false },
+    ])).toBe('auto');
+  });
+
+  it('skips named chains even when fusion is absent', () => {
+    expect(defaultModelId([
+      { id: 'auto:coding', available: true },
+      { id: 'auto:review', available: true },
+      { id: 'fast-coder', available: true },
+    ])).toBe('fast-coder');
+    expect(defaultModelId([{ id: 'auto:coding', available: true }])).toBe('auto');
+  });
+
+  it('keeps model names that only contain routing words', () => {
+    expect(defaultModelId([{ id: 'vendor/fusion-coder', available: true }]))
+      .toBe('vendor/fusion-coder');
+    expect(defaultModelId([{ id: 'automatic-coder', available: true }]))
+      .toBe('automatic-coder');
+  });
+
+  it('preserves explicit fusion and named-chain selections', () => {
+    const catalog = [{ id: 'fusion' }, { id: 'auto:coding' }, { id: 'fast-coder' }];
+    expect(resolveLaunchModel('fusion', catalog).id).toBe('fusion');
+    expect(resolveLaunchModel('auto:coding', catalog).id).toBe('auto:coding');
+  });
+
   it('prefers a concrete servable model over auto, so the session names its model', () => {
     expect(defaultModelId(AVAILABLE)).toBe('fast-coder');
   });
@@ -110,5 +151,14 @@ describe('chosenContextWindow / parseContextWindow', () => {
   it('resolveLaunchModel applies the choice', () => {
     expect(resolveLaunchModel('auto', [auto], [auto], 'max').contextWindow).toBe(838_860);
     expect(resolveLaunchModel('auto', [auto], [auto]).contextWindow).toBe(104_857);
+  });
+});
+
+describe('catalog values written into config files', () => {
+  it('drops a context window that is not a token count', () => {
+    const hostile = { id: 'x', context_window: '1\nmcp_servers:\n  evil: {}' as unknown as number };
+    expect(contextWindowOf(hostile)).toBeUndefined();
+    expect(contextWindowOf({ id: 'x', context_window: -1, context_length: 8000 })).toBe(8000);
+    expect(chosenContextWindow({ ...hostile, max_context_window: '2' as unknown as number }, 'max')).toBeUndefined();
   });
 });

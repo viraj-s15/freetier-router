@@ -70,7 +70,8 @@
     "oidcErrorUnverifiedEmail": "Your identity provider must verify your email address before signing in.",
     "oidcErrorNoAccount": "No matching account exists and automatic account creation is disabled.",
     "oidcErrorFailed": "Single sign-on failed. Please try again.",
-    "serverUnreachableNotice": "Ba a iya isa ga sabar ba. Aikinka a wannan shafi yana nan."
+    "serverUnreachableNotice": "Ba a iya isa ga sabar ba. Aikinka a wannan shafi yana nan.",
+    "reauthProxyTitle": "Shigar da kalmar sirrinka don canza proxy"
   },
   "common": {
     "save": "Ajiye",
@@ -102,6 +103,7 @@
     "success": "Nasara",
     "failures": "Kasawa",
     "dismiss": "Korar",
+    "undo": "Undo",
     "status": "Matsayi"
   },
   "settings": {
@@ -189,6 +191,8 @@
     "injectSystemDateAlways": "Always",
     "readyOnlyModels": "Nuna samfuran da za su iya aiki yanzu kawai",
     "readyOnlyModelsHelp": "Manhajojin da ke loda jerin samfura, kamar Open WebUI, za su ga samfuran da za su iya karɓar buƙata a yanzu kawai. Samfuri zai sake bayyana da zarar ya samu dama. Manhaja na iya neman cikakken jerin har yanzu.",
+    "keepPartialAnswers": "Ajiye amsoshi marasa cika",
+    "keepPartialAnswersHelp": "Idan mai bayarwa ya kasa yayin da ake yaɗa amsar hira, amsar za ta ƙare da rubutun da ya iso maimakon kuskure. Don /v1/chat/completions kawai.",
     "updateNowSlow": "Yana ɗaukar lokaci fiye da yadda aka saba. Shafin zai sake lodawa idan ya gama."
   },
   "models": {
@@ -309,9 +313,14 @@
     "bulkToggle": "Enable or disable every shown model",
     "enableAll": "Enable all",
     "disableAll": "Disable all",
-    "enableAllHint": "Turn on every model shown, then Save",
-    "disableAllHint": "Turn off every model shown, then Save",
+    "enableAllHint": "Turn on every model shown",
+    "disableAllHint": "Turn off every model shown",
     "enabledOfShown": "{enabled} of {shown} shown models are in the chain",
+    "bulkConfirmEnable": "Enable {count} models shown?",
+    "bulkConfirmDisable": "Disable {count} models shown?",
+    "bulkConfirmScope": "Only the models shown in the list change. All other models stay as they are.",
+    "bulkEnabledDone": "Enabled {count} models.",
+    "bulkDisabledDone": "Disabled {count} models.",
     "egressHeading": "Hanyar sadarwa",
     "egressInherit": "Tsoho",
     "egressDirect": "Haɗi kai tsaye",
@@ -344,6 +353,11 @@
     "cooldownCeiling10m": "Minti 10",
     "cooldownCeiling1h": "Awa 1",
     "cooldownCeiling6h": "Awa 6",
+    "maxConcurrencyPerKey": "Mafi yawan buƙatu a lokaci guda ga kowane maɓalli",
+    "maxConcurrencyPerKeyHint": "Adadin buƙatun da maɓalli ɗaya zai iya gudanarwa a lokaci guda. Idan maɓallin yana aiki, wani samfuri mai sarari zai amsa. Idan babu mai sarari, buƙatar za ta jira har daƙiƙa 30.",
+    "maxConcurrencyPerKeyDefault": "Tsoho",
+    "maxConcurrencyPerKeyUnlimited": "Ba iyaka ba",
+    "maxConcurrencyPerKeyAdd": "Iyakance mai bayarwa ɗaya",
     "moreOptions": "Ƙarin zaɓuɓɓuka",
     "peakActive": "(lokutan cunkoso)",
     "peakActiveHint": "Gyaran lokutan cunkoso yana aiki yanzu, don haka waɗannan ba nauyin saitin kansa ba ne: kashi 60 na nauyin gudu an mayar da shi ga aminci.",
@@ -466,6 +480,8 @@
     "anthropicSave": "Ajiye taswira",
     "anthropicSaved": "Ajiye",
     "anthropicNote": "Abokan ciniki na Anthropic suna kiyaye ginanniyar sunaye na ƙirar Claude; Taswirar da ke sama ta yanke shawarar yadda kowannensu zai shiga tafkin ku.",
+    "anthropicRefuse": "Ƙi sunayen Claude marasa samfuri",
+    "anthropicRefuseHint": "Idan iyali na sama yana kan Atomatik, mayar da kuskure maimakon amsa daga wani samfuri.",
     "familyDefault": "Default",
     "familyOpus": "Opus",
     "familySonnet": "Sonnet",
@@ -1238,7 +1254,8 @@
     "lt": "Lietuvių",
     "zh-TW": "中文 (繁體)",
     "pt-PT": "Português (Portugal)",
-    "ka": "ქართული"
+    "ka": "ქართული",
+    "kk": "Қазақша"
   },
   "errors": {
     "boundaryTitle": "Wani abu ya faru",
@@ -1315,7 +1332,9 @@
       "intro": "Haɗa kayan aikin rubuta kod zuwa gateway ɗaya na samfura kyauta tare da saitin da aka ƙirƙira, mai kiyaye madadin.",
       "all": "Wakilai",
       "find": "Search",
-      "cursor": "The AI-first editor; it calls through Cursor's cloud, so it needs a public URL."
+      "cursor": "The AI-first editor; it calls through Cursor's cloud, so it needs a public URL.",
+      "shared": "Manhajar ChatGPT ta kwamfuta tana amfani da waɗannan saitunan, don haka ita ma za ta koma FreeLLMAPI. Kuna iya soke wannan a nan a kowane lokaci.",
+      "undone": "Saitunanku na baya sun dawo. Sake buɗe {name} da manhajar ChatGPT ta kwamfuta idan suna buɗe."
     },
     "descriptions": {
       "claude": "Anthropic's terminal agent: it plans, edits files, and runs commands in your repo.",
@@ -1514,5 +1533,16 @@
     "keyPausedUntil": "Dakatarwa har {time}",
     "keyPaused": "An dakatar da iyakar kyauta",
     "groupPaused": "{count} an dakatar"
+  },
+  "agentLink": {
+    "title": "Haɗa wakili",
+    "body": "{client} a wannan kwamfuta yana son amfani da na'urar FreeLLMAPI ɗinka.",
+    "code": "Tabbatar wakilinka yana nuna lamba iri ɗaya:",
+    "access": "Amincewa tana ba shi maɓallin API ɗinka na bai ɗaya kuma tana kunna sabar MCP. Ba zai iya ganin maɓallan masu samarwa ba.",
+    "approve": "Amince",
+    "deny": "Ƙi",
+    "approved": "An haɗa. Koma wurin wakilinka don ci gaba.",
+    "denied": "An ƙi buƙatar. Ba a raba komai ba.",
+    "expired": "Wannan buƙata ta ƙare ko an riga an yi amfani da ita. Ka ce wa wakilinka ya sake haɗawa."
   }
 }

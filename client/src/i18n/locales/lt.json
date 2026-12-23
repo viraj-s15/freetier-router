@@ -70,7 +70,8 @@
     "oidcErrorUnverifiedEmail": "Your identity provider must verify your email address before signing in.",
     "oidcErrorNoAccount": "No matching account exists and automatic account creation is disabled.",
     "oidcErrorFailed": "Single sign-on failed. Please try again.",
-    "serverUnreachableNotice": "Nepavyksta pasiekti serverio. Jūsų darbas šiame puslapyje išlieka."
+    "serverUnreachableNotice": "Nepavyksta pasiekti serverio. Jūsų darbas šiame puslapyje išlieka.",
+    "reauthProxyTitle": "Įveskite slaptažodį, kad pakeistumėte tarpinį serverį"
   },
   "common": {
     "save": "Išsaugoti",
@@ -102,6 +103,7 @@
     "success": "Sėkmė",
     "failures": "Nesėkmės",
     "dismiss": "Atleisti",
+    "undo": "Undo",
     "status": "Statusas"
   },
   "settings": {
@@ -189,6 +191,8 @@
     "injectSystemDateAlways": "Always",
     "readyOnlyModels": "Rodyti tik modelius, kurie gali veikti dabar",
     "readyOnlyModelsHelp": "Programos, kurios įkelia modelių sąrašą, pavyzdžiui, Open WebUI, matys tik modelius, galinčius priimti užklausą dabar. Modelis vėl atsiras, kai tik galės. Programa vis tiek gali paprašyti viso sąrašo.",
+    "keepPartialAnswers": "Išlaikyti dalinius atsakymus",
+    "keepPartialAnswersHelp": "Jei tiekėjas sutrinka transliuojamo pokalbio atsakymo metu, atsakymas baigiamas jau gautu tekstu, o ne klaida. Tik /v1/chat/completions.",
     "updateNowSlow": "Užtrunka ilgiau nei įprastai. Baigus puslapis bus įkeltas iš naujo."
   },
   "models": {
@@ -309,9 +313,14 @@
     "bulkToggle": "Enable or disable every shown model",
     "enableAll": "Enable all",
     "disableAll": "Disable all",
-    "enableAllHint": "Turn on every model shown, then Save",
-    "disableAllHint": "Turn off every model shown, then Save",
+    "enableAllHint": "Turn on every model shown",
+    "disableAllHint": "Turn off every model shown",
     "enabledOfShown": "{enabled} of {shown} shown models are in the chain",
+    "bulkConfirmEnable": "Enable {count} models shown?",
+    "bulkConfirmDisable": "Disable {count} models shown?",
+    "bulkConfirmScope": "Only the models shown in the list change. All other models stay as they are.",
+    "bulkEnabledDone": "Enabled {count} models.",
+    "bulkDisabledDone": "Disabled {count} models.",
     "egressHeading": "Tinklo maršrutas",
     "egressInherit": "Paveldėti",
     "egressDirect": "Tiesioginis ryšys",
@@ -344,6 +353,11 @@
     "cooldownCeiling10m": "10 minučių",
     "cooldownCeiling1h": "1 valanda",
     "cooldownCeiling6h": "6 valandos",
+    "maxConcurrencyPerKey": "Daugiausia vienalaikių užklausų vienam raktui",
+    "maxConcurrencyPerKeyHint": "Kiek užklausų vienas raktas gali vykdyti vienu metu. Jei raktas užimtas, atsako kitas laisvas modelis. Jei laisvų nėra, užklausa laukia iki 30 sekundžių.",
+    "maxConcurrencyPerKeyDefault": "Numatytasis",
+    "maxConcurrencyPerKeyUnlimited": "Neribota",
+    "maxConcurrencyPerKeyAdd": "Apriboti vieną teikėją",
     "moreOptions": "Daugiau parinkčių",
     "peakActive": "(piko valandos)",
     "peakActiveHint": "Piko valandų korekcija dabar veikia, todėl tai nėra paties nustatymo svoriai: 60 % greičio svorio perkelta patikimumui.",
@@ -466,6 +480,8 @@
     "anthropicSave": "Išsaugoti žemėlapius",
     "anthropicSaved": "Išgelbėta",
     "anthropicNote": "Anthropic klientai išlaiko savo įmontuotus Claude modelių pavadinimus; Aukščiau pateiktas žemėlapis nusprendžia, kaip kiekvienas maršrutas patenka į jūsų baseiną.",
+    "anthropicRefuse": "Atmesti Claude vardus be modelio",
+    "anthropicRefuseHint": "Kai aukščiau esanti šeima nustatyta kaip Automatinė, grąžinama klaida vietoj kito modelio atsakymo.",
     "familyDefault": "Numatytasis",
     "familyOpus": "Opus",
     "familySonnet": "Sonetas",
@@ -1238,7 +1254,8 @@
     "lt": "Lietuvių",
     "zh-TW": "中文 (繁體)",
     "pt-PT": "Português (Portugal)",
-    "ka": "ქართული"
+    "ka": "ქართული",
+    "kk": "Қазақша"
   },
   "errors": {
     "boundaryTitle": "Kažkas nutiko ne taip",
@@ -1315,7 +1332,9 @@
       "intro": "Prijunkite kodavimo įrankius prie vieno nemokamų modelių šliuzo su sugeneruota, atsarginėms kopijoms saugia konfigūracija.",
       "all": "Agentai",
       "find": "Search",
-      "cursor": "The AI-first editor; it calls through Cursor's cloud, so it needs a public URL."
+      "cursor": "The AI-first editor; it calls through Cursor's cloud, so it needs a public URL.",
+      "shared": "„ChatGPT“ kompiuterio programa naudoja tuos pačius nustatymus, todėl ji taip pat pereis prie FreeLLMAPI. Tai čia galite bet kada anuliuoti.",
+      "undone": "Ankstesni nustatymai grąžinti. Jei {name} ir „ChatGPT“ kompiuterio programa atidarytos, paleiskite jas iš naujo."
     },
     "descriptions": {
       "claude": "Anthropic's terminal agent: it plans, edits files, and runs commands in your repo.",
@@ -1514,5 +1533,16 @@
     "keyPausedUntil": "Pristabdyta iki {time}",
     "keyPaused": "Pristabdyta dėl limitų",
     "groupPaused": "{count} pristabdyta"
+  },
+  "agentLink": {
+    "title": "Prijungti agentą",
+    "body": "{client} šiame kompiuteryje nori naudoti jūsų FreeLLMAPI maršrutizatorių.",
+    "code": "Patikrinkite, ar agentas rodo tą patį kodą:",
+    "access": "Patvirtinus jis gaus jūsų vieningą API raktą ir bus įjungtas MCP serveris. Teikėjų raktų jis nemato.",
+    "approve": "Patvirtinti",
+    "deny": "Atmesti",
+    "approved": "Prijungta. Grįžkite pas savo agentą ir tęskite.",
+    "denied": "Užklausa atmesta. Niekas nebuvo pasidalyta.",
+    "expired": "Ši užklausa nebegalioja arba jau panaudota. Paprašykite agento prisijungti iš naujo."
   }
 }

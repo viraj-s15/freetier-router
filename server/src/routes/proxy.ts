@@ -27,7 +27,8 @@ import { resolveTaskType } from '../lib/task-type.js';
 import { normalizeMessageImages } from '../lib/image-normalize.js';
 import { repairToolArguments, toolSchemaMap } from '../lib/tool-args.js';
 import { invalidToolArgumentsError, invalidToolCallReasons, isToolArgumentValidationEnabled } from '../lib/tool-validate.js';
-import { sanitizeProviderErrorMessage } from '../lib/error-redaction.js';
+import { isGracefulMidstreamCloseEnabled } from '../lib/graceful-midstream.js';
+import { midStreamErrorMessage, sanitizeProviderErrorMessage } from '../lib/error-redaction.js';
 import { rescueInlineToolCalls, startsWithDialectMarker, couldBecomeDialectMarker, containsDialectMarker } from '../lib/tool-call-rescue.js';
 import { ToolCallAccumulator } from '../lib/tool-call-accumulator.js';
 import { getContextHandoffMode, recordIncomingMessages, maybeInjectContextHandoff, recordSuccessfulModel, hasPriorModel, HANDOFF_MAX_TOKENS } from '../services/context-handoff.js';
@@ -45,13 +46,14 @@ import { enforceJsonContent } from '../lib/structured-output.js';
 import type { Platform } from '@freellmapi/shared/types.js';
 import { inferQuotaPoolKey, type QuotaObservationContext } from '../services/provider-quota.js';
 import { isUnifyEnabled, getModelGroups, resolveRequestedIdForDispatch } from '../services/model-groups.js';
-import { advertisedContextWindow, autoMaxContextWindow, buildModelListing, readyNowFilter, servableContextWindow, wantsReadyOnlyListing, type NormalizedModel } from '../services/model-listing.js';
+import { advertisedContextWindow, agentContextWindow, autoMaxContextWindow, buildModelListing, matchesCapabilityFilters, parseCapabilityFilters, readyNowFilter, wantsReadyOnlyListing, type CapabilityFilters, type NormalizedModel } from '../services/model-listing.js';
 import { buildCodexCatalog } from '../services/codex-catalog.js';
 import { claudeFamilyDiscoveryEntries, resolveListedClaudeAlias } from '../services/anthropic-map.js';
 import { compressRequest, formatCompressionHeader } from '../services/compression/pipeline.js';
 import { applyDecisionRouting, routingStrategyHeader } from '../services/routing-decision.js';
 import { startStreamKeepalive, streamKeepaliveMs } from '../lib/stream-keepalive.js';
 import { discoveredDisableReason } from '../services/discovered-model-checks.js';
+import { emptyCompletionError, isReasoningOnlyEmptyCompletion } from '../lib/empty-turn.js';
 
 export const proxyRouter = Router();
 
@@ -372,13 +374,25 @@ proxyRouter.get('/models', (req: Request, res: Response) => {
     ready: 'ready', needskey: 'needsKey', exhausted: 'exhausted',
   };
   const es = esValues[String(req.query.execution_status ?? '').toLowerCase()];
+  const capabilities = parseCapabilityFilters(req.query);
+  if ('message' in capabilities) {
+    res.status(400).json({
+      error: { message: capabilities.message, type: 'invalid_request_error', code: 'invalid_value', param: capabilities.param },
+    });
+    return;
+  }
 
   res.json({
     object: 'list',
     // #2051: with the dashboard switch on, a request that names no filter of
     // its own lists only what can take a request right now. Any filter in the
     // query (including `?execution_status=all`) keeps the behaviour above.
-    data: buildCatalogEntries({ onlyAvailable, executionStatus: es, readyOnly: wantsReadyOnlyListing(req.query) }),
+    data: buildCatalogEntries({
+      onlyAvailable,
+      executionStatus: es,
+      readyOnly: wantsReadyOnlyListing(req.query),
+      capabilities: capabilities.filters,
+    }),
   });
 });
 
@@ -432,8 +446,8 @@ proxyRouter.get(['/models/:id', '/models/*rest'], (req: Request, res: Response) 
 // is OpenAI's `models.retrieve`, which LiteLLM-style gateways and eval
 // harnesses (lm-evaluation-harness, OpenAI SDK `.models.retrieve()`) call
 // before routing; a 404 there breaks those clients even when chat works.
-// The `?available=` / `?execution_status=` filters narrow only the catalog
-// rows — `auto`, `fusion` and the named chains are router entries, not models
+// The `?available=` / `?execution_status=` and capability filters narrow only
+// the catalog rows — `auto`, `fusion` and the named chains are router entries, not models
 // with keys of their own.
 //
 // `readyOnly` is the stored ready-only default (#2051), never a request
@@ -446,6 +460,7 @@ function buildCatalogEntries(filters: {
   onlyAvailable?: boolean;
   executionStatus?: NormalizedModel['executionStatus'];
   readyOnly?: boolean;
+  capabilities?: CapabilityFilters;
 } = {}): Array<Record<string, unknown>> {
   const { models: allListed, autoContextWindow } = buildModelListing();
   const listed = filters.onlyAvailable ? allListed.filter(m => m.available === 1) : allListed;
@@ -468,7 +483,7 @@ function buildCatalogEntries(filters: {
                    AND (m.key_id IS NULL OR k.id = m.key_id)
                )
            ) AS usable,
-           (SELECT json_group_array(m2.context_window)
+           (SELECT json_group_array(json_object('contextWindow', m2.context_window, 'supportsTools', m2.supports_tools))
             FROM profile_models pm2
             JOIN models m2 ON m2.id = pm2.model_db_id AND m2.enabled = 1
             WHERE pm2.profile_id = p.id AND pm2.enabled = 1) AS ctxs
@@ -522,6 +537,10 @@ function buildCatalogEntries(filters: {
     : filters.executionStatus
       ? listed.filter(m => m.executionStatus === filters.executionStatus)
       : listed;
+  const { capabilities } = filters;
+  const catalogRows = capabilities
+    ? esFiltered.filter(m => matchesCapabilityFilters(m, capabilities))
+    : esFiltered;
 
   const chainReady = (model: string): boolean => {
     if (!readyNow) return true;
@@ -568,7 +587,10 @@ function buildCatalogEntries(filters: {
     ...(chainReady(AUTO_MODEL_ID) ? [autoEntry, fusionEntry] : []),
     ...claudeFamilyEntries,
     ...profileRows.filter(p => chainReady(`auto:${p.name.toLowerCase()}`)).map(p => {
-      const ctx = advertisedContextWindow(servableContextWindow(JSON.parse(p.ctxs ?? '[]') as (number | null)[]));
+      const members = JSON.parse(p.ctxs ?? '[]') as { contextWindow: number | null; supportsTools: number }[];
+      const ctx = advertisedContextWindow(agentContextWindow(
+        members.map(m => ({ contextWindow: m.contextWindow, supportsTools: m.supportsTools === 1 })),
+      ));
       return {
         id: `auto:${p.name.toLowerCase()}`,
         object: 'model',
@@ -581,7 +603,7 @@ function buildCatalogEntries(filters: {
         unavailable_reason: p.usable === 1 ? null : 'no_models',
       };
     }),
-    ...esFiltered.map(m => ({
+    ...catalogRows.map(m => ({
       id: m.id,
       object: 'model',
       created: 0,
@@ -601,6 +623,10 @@ function buildCatalogEntries(filters: {
       // param is only advertised when every platform the router might pick
       // honors it.
       supported_parameters: supportedParametersForPlatforms(m.platforms, { tools: m.supportsTools }),
+      // The values the capability filters above match on (#2555).
+      platforms: m.platforms,
+      supports_tools: m.supportsTools,
+      supports_vision: m.supportsVision,
     })),
   ];
 }
@@ -705,7 +731,6 @@ proxyRouter.get('/usage', (req: Request, res: Response) => {
 });
 
 
-const MAX_RETRIES = 20;
 
 // Echo-tolerant tool calls: agents replay OUR responses back as history, and
 // not all of them preserve the strict OpenAI shape. `type` may be dropped
@@ -1538,6 +1563,10 @@ proxyRouter.post('/completions', async (req: Request, res: Response) => {
   const requestedModelLabel = clientModel ?? 'auto';
   // Claude alias from GET /v1/models → the Claude family map, as on /v1/chat/completions.
   const claudeAlias = resolveListedClaudeAlias(clientModel);
+  if (claudeAlias?.kind === 'refused') {
+    res.status(404).json({ error: { message: claudeAlias.message, type: 'invalid_request_error', code: 'model_not_found', param: 'model' } });
+    return;
+  }
   const requestedModel = claudeAlias?.kind === 'model' ? claudeAlias.modelId : claudeAlias ? 'auto' : clientModel;
   const aliasTierChain = claudeAlias?.kind === 'tier' ? resolveModelGroupCandidates(claudeAlias.dbIds) : [];
   const max_tokens = parsed.data.max_tokens != null && parsed.data.max_tokens > 0
@@ -1686,7 +1715,6 @@ proxyRouter.post('/completions', async (req: Request, res: Response) => {
   // shared; only the text_completion request/stream translation lives here.
   try {
   await runFallbackLoop({
-    maxRetries: MAX_RETRIES,
     state,
     attemptLog,
     logIdentity: { surface: 'legacy completions', requestId: requestGroupId, requestedModel: requestedModelLabel },
@@ -1730,6 +1758,7 @@ proxyRouter.post('/completions', async (req: Request, res: Response) => {
         let headerSent = false;
         let ttfbMs: number | null = null;
         let sawText = false;
+        let sawReasoning = '';
         let upstreamFinish: string | null = null;
         const buffered: unknown[] = [];
 
@@ -1780,6 +1809,7 @@ proxyRouter.post('/completions', async (req: Request, res: Response) => {
             // ttfb must count the first token of ANY kind — otherwise the speed
             // shown is the thinking tail, or NULL when headers never flush.
             const reasoning = streamReasoningText(chunk);
+            if (!sawText && reasoning.length > 0) sawReasoning += reasoning;
             if (ttfbMs === null && (text.length > 0 || reasoning.length > 0)) {
               ttfbMs = Date.now() - start;
             }
@@ -1813,10 +1843,8 @@ proxyRouter.post('/completions', async (req: Request, res: Response) => {
             // finish_reason 'length' means the model spent the whole output
             // budget before any visible text (hidden reasoning) — fail over,
             // but skip the cooldown/penalty: not a provider-health signal.
-            throw Object.assign(
-              new Error(`empty completion from ${route.displayName} (legacy stream produced no text)`),
-              upstreamFinish === 'length' ? { skipBench: true } : {},
-            );
+            // Reasoning-only skips the model for this request (#2519).
+            throw emptyCompletionError(route.displayName, { reasoning: sawReasoning, finishReason: upstreamFinish, detail: 'legacy stream produced no text' });
           }
 
           flushHeaders();
@@ -1848,7 +1876,7 @@ proxyRouter.post('/completions', async (req: Request, res: Response) => {
           // try the next provider on the same open SSE stream (#2217).
           if (headerSent) {
             console.error(`[Proxy] Mid-stream legacy completion error from ${route.displayName}:`, streamErr.message);
-            const payload = { error: { message: `Provider error (${route.displayName}): stream interrupted`, type: 'stream_error' } };
+            const payload = { error: { message: midStreamErrorMessage(route.displayName, streamErr), type: 'stream_error' } };
             writeOpenAiSseError(res, payload);
             traceRouteEvent('Proxy', {
               event: 'fail',
@@ -1878,10 +1906,7 @@ proxyRouter.post('/completions', async (req: Request, res: Response) => {
       if (!text) {
         // finish_reason 'length' = output budget consumed by hidden reasoning
         // before any visible text: fail over without a cooldown/penalty.
-        throw Object.assign(
-          new Error(`empty completion from ${route.displayName}`),
-          result.choices?.[0]?.finish_reason === 'length' ? { skipBench: true } : {},
-        );
+        throw emptyCompletionError(route.displayName, { reasoning: completionReasoningText(result), finishReason: result.choices?.[0]?.finish_reason });
       }
       // #809: a bare "safe"/"unsafe" classification word from a relay is an
       // upstream filter, not the requested model — fail over like an empty
@@ -2046,6 +2071,10 @@ proxyRouter.post('/chat/completions', async (req: Request, res: Response) => {
   // A Claude alias from GET /v1/models routes through the Claude family map
   // (a pinned model, auto, or a tier pool), the same as on /v1/messages.
   const claudeAlias = resolveListedClaudeAlias(clientModel);
+  if (claudeAlias?.kind === 'refused') {
+    res.status(404).json({ error: { message: claudeAlias.message, type: 'invalid_request_error', code: 'model_not_found', param: 'model' } });
+    return;
+  }
   const requestedModel = claudeAlias?.kind === 'model' ? claudeAlias.modelId : claudeAlias ? 'auto' : clientModel;
   const aliasTierChain = claudeAlias?.kind === 'tier' ? resolveModelGroupCandidates(claudeAlias.dbIds) : [];
   // Agent-tolerant knob normalization (#200): max_tokens <= 0 means "no
@@ -2531,9 +2560,11 @@ proxyRouter.post('/chat/completions', async (req: Request, res: Response) => {
         generationOptions: { stop, parallel_tool_calls, ...samplingParams },
       })
     : null;
-  if (idemKey && idemFingerprint) {
-    const keyHash = hashIdempotencyKey(idemKey);
-    const claim = lookupIdempotencyReplay(keyHash, idemFingerprint);
+  // Two apps can pick the same key ("1" is common), so it only counts within the
+  // credential that sent it. An app must never read another app's answer.
+  const idemKeyHash = idemKey ? hashIdempotencyKey(callerScopedSessionKey(auth, idemKey)) : null;
+  if (idemKeyHash && idemFingerprint) {
+    const claim = lookupIdempotencyReplay(idemKeyHash, idemFingerprint);
     if (claim.kind === 'replay') {
       // Replay consumes NO provider quota — same zero-cost rationale as a
       // cache hit, so request/usage bookkeeping is skipped here too.
@@ -2755,7 +2786,6 @@ proxyRouter.post('/chat/completions', async (req: Request, res: Response) => {
   if (routingPick && !res.headersSent) res.setHeader('X-FreeLLM-Routing-Strategy', routingStrategyHeader(routingPick));
 
   await runFallbackLoop({
-    maxRetries: MAX_RETRIES,
     state,
     attemptLog,
     requireVision: hasImage,
@@ -2921,6 +2951,27 @@ proxyRouter.post('/chat/completions', async (req: Request, res: Response) => {
           res.write(frame);
         };
 
+        // Opt-in compatibility mode (#2370): close a text-only interrupted stream as
+        // a valid truncated completion. Never do this with buffered tool calls,
+        // because that could expose an incomplete invocation as a finished turn.
+        // Visible text must have reached the client ('passthrough'): after a
+        // #1642 reasoning-only commit, or with text still held (dialect/json),
+        // a "length" close would deliver an empty answer as if it were final.
+        const finishMidstreamGracefully = (): boolean => {
+          if (
+            !headerSent
+            || mode !== 'passthrough'
+            || toolCallAcc.entries().length > 0
+            || !isGracefulMidstreamCloseEnabled()
+          ) return false;
+          writeChunk(mkChunk({}, 'length'));
+          try {
+            res.write('data: [DONE]\n\n');
+            res.end();
+          } catch { /* socket gone */ }
+          return true;
+        };
+
         try {
           const gen = route.provider.streamChatCompletion(
             route.apiKey, outboundMessages, route.modelId,
@@ -2950,8 +3001,8 @@ proxyRouter.post('/chat/completions', async (req: Request, res: Response) => {
               const msg = anyChunk.error.message ?? JSON.stringify(anyChunk.error).slice(0, 200);
               if (!headerSent) throw new Error(`in-band provider error from ${route.displayName}: ${msg}`);
               console.error(`[Proxy] In-band error frame from ${route.displayName} mid-stream:`, msg);
-              writeChunk({ error: { message: `Provider error (${route.displayName}): ${sanitizeProviderErrorMessage(String(msg))}`, type: 'stream_error' } });
-              try { res.write('data: [DONE]\n\n'); res.end(); } catch { /* socket gone */ }
+              if (!finishMidstreamGracefully()) writeChunk({ error: { message: `Provider error (${route.displayName}): ${sanitizeProviderErrorMessage(String(msg))}`, type: 'stream_error' } });
+              if (!res.writableEnded) try { res.write('data: [DONE]\n\n'); res.end(); } catch { /* socket gone */ }
               traceRouteEvent('Proxy', {
                 event: 'fail',
                 requestId: requestGroupId,
@@ -3138,10 +3189,9 @@ proxyRouter.post('/chat/completions', async (req: Request, res: Response) => {
             // finish_reason 'length' = the model spent the whole output budget
             // on hidden reasoning before any visible text: fail over, but skip
             // the cooldown/penalty (not a provider-health signal).
-            throw Object.assign(
-              new Error(`empty completion from ${route.displayName} (stream produced no content and no tool calls)`),
-              upstreamFinish === 'length' ? { skipBench: true } : {},
-            );
+            // Reasoning-only skips the model for this request and may fail
+            // over even after a #1642 commit: no answer went out (#2519).
+            throw emptyCompletionError(route.displayName, { reasoning: streamReasoning, finishReason: upstreamFinish, detail: 'stream produced no content and no tool calls' });
           }
           // #809: a bare "safe"/"unsafe" classification word streamed by a
           // relay is an upstream filter, not the requested model — fail over
@@ -3284,13 +3334,16 @@ proxyRouter.post('/chat/completions', async (req: Request, res: Response) => {
           if (isClientAbortError(streamErr)) throw streamErr;
           // headerSent = real content went out. If only early keep-alive
           // headers + comments went out, throw so the fallback loop can still
-          // try the next provider on the same open SSE stream (#2217).
-          if (headerSent) {
+          // try the next provider on the same open SSE stream (#2217). The
+          // same holds for a reasoning-only turn after a #1642 commit: the
+          // client saw thinking, never an answer, so the next model answers
+          // on this stream instead of ending it with an error (#2519).
+          if (headerSent && !isReasoningOnlyEmptyCompletion(streamErr)) {
             // Mid-stream error after real payload reached the client — finish
             // the SSE response honestly instead of leaving the client hanging.
             console.error(`[Proxy] Mid-stream error from ${route.displayName}:`, streamErr.message);
-            const payload = { error: { message: `Provider error (${route.displayName}): stream interrupted`, type: 'stream_error' } };
-            writeOpenAiSseError(res, payload);
+            const payload = { error: { message: midStreamErrorMessage(route.displayName, streamErr), type: 'stream_error' } };
+            if (!finishMidstreamGracefully()) writeOpenAiSseError(res, payload);
             traceRouteEvent('Proxy', {
               event: 'fail',
               requestId: requestGroupId,
@@ -3341,10 +3394,8 @@ proxyRouter.post('/chat/completions', async (req: Request, res: Response) => {
           // hidden reasoning before any visible text (observed live: 5 of 11
           // hops in one chain). Still fail over, but skipBench tells the shared
           // loop not to cooldown/penalize a healthy model for a truncated turn.
-          throw Object.assign(
-            new Error(`empty completion from ${route.displayName}`),
-            result.choices?.[0]?.finish_reason === 'length' ? { skipBench: true } : {},
-          );
+          // Reasoning-only skips the model for this request (#2519).
+          throw emptyCompletionError(route.displayName, { reasoning: completionReasoningText(result), finishReason: result.choices?.[0]?.finish_reason });
         }
         // #809: a bare "safe"/"unsafe" classification word from a relay is an
         // upstream filter, not the requested model — fail over like an empty
@@ -3487,12 +3538,12 @@ proxyRouter.post('/chat/completions', async (req: Request, res: Response) => {
         // (finish_reason 'length') is NOT stored — replaying a cut-off answer
         // would be worse than regenerating, matching the cache policy below.
         if (
-          idemKey
+          idemKeyHash
           && idemFingerprint
           && result.choices?.[0]?.finish_reason !== 'length'
         ) {
           storeIdempotencyResult(
-            hashIdempotencyKey(idemKey),
+            idemKeyHash,
             idemFingerprint,
             200,
             outboundBody,

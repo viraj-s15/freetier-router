@@ -70,7 +70,8 @@
     "oidcErrorUnverifiedEmail": "Your identity provider must verify your email address before signing in.",
     "oidcErrorNoAccount": "No matching account exists and automatic account creation is disabled.",
     "oidcErrorFailed": "Single sign-on failed. Please try again.",
-    "serverUnreachableNotice": "Сървърът е недостъпен. Работата ви на тази страница се запазва."
+    "serverUnreachableNotice": "Сървърът е недостъпен. Работата ви на тази страница се запазва.",
+    "reauthProxyTitle": "Въведете паролата си, за да промените проксито"
   },
   "common": {
     "save": "Запази",
@@ -102,6 +103,7 @@
     "success": "Успех",
     "failures": "Провали",
     "dismiss": "Освободете се",
+    "undo": "Undo",
     "status": "Статус"
   },
   "settings": {
@@ -189,6 +191,8 @@
     "injectSystemDateAlways": "Always",
     "readyOnlyModels": "Показвай само модели, които могат да работят сега",
     "readyOnlyModelsHelp": "Приложенията, които зареждат списъка с модели, например Open WebUI, виждат само модели, които могат да приемат заявка в момента. Моделът се появява отново веднага щом може. Приложението все още може да поиска пълния списък.",
+    "keepPartialAnswers": "Запазване на частични отговори",
+    "keepPartialAnswersHelp": "Ако доставчик спре по време на поточен чат отговор, той завършва с досегашния текст вместо с грешка. Само за /v1/chat/completions.",
     "updateNowSlow": "Отнема повече време от обичайното. Страницата ще се презареди, когато приключи."
   },
   "models": {
@@ -309,9 +313,14 @@
     "bulkToggle": "Enable or disable every shown model",
     "enableAll": "Enable all",
     "disableAll": "Disable all",
-    "enableAllHint": "Turn on every model shown, then Save",
-    "disableAllHint": "Turn off every model shown, then Save",
+    "enableAllHint": "Turn on every model shown",
+    "disableAllHint": "Turn off every model shown",
     "enabledOfShown": "{enabled} of {shown} shown models are in the chain",
+    "bulkConfirmEnable": "Enable {count} models shown?",
+    "bulkConfirmDisable": "Disable {count} models shown?",
+    "bulkConfirmScope": "Only the models shown in the list change. All other models stay as they are.",
+    "bulkEnabledDone": "Enabled {count} models.",
+    "bulkDisabledDone": "Disabled {count} models.",
     "egressHeading": "Мрежов маршрут",
     "egressInherit": "Наследяване",
     "egressDirect": "Директна връзка",
@@ -344,6 +353,11 @@
     "cooldownCeiling10m": "10 минути",
     "cooldownCeiling1h": "1 час",
     "cooldownCeiling6h": "6 часа",
+    "maxConcurrencyPerKey": "Максимум одновременни заявки на ключ",
+    "maxConcurrencyPerKeyHint": "Колко заявки може да изпълнява един ключ едновременно. Ако ключът е зает, отговаря друг свободен модел. Ако няма свободен, заявката чака до 30 секунди.",
+    "maxConcurrencyPerKeyDefault": "По подразбиране",
+    "maxConcurrencyPerKeyUnlimited": "Неограничен",
+    "maxConcurrencyPerKeyAdd": "Ограничаване на един доставчик",
     "moreOptions": "Още опции",
     "peakActive": "(пикови часове)",
     "peakActiveHint": "Корекцията за пиковите часове е активна в момента, така че това не са собствените тегла на предварителната настройка: 60% от теглото на скоростта е прехвърлено към надеждността.",
@@ -466,6 +480,8 @@
     "anthropicSave": "Запазване на картографирането",
     "anthropicSaved": "Спасено",
     "anthropicNote": "Anthropic клиенти запазват вградените си имена Claude модели; Горното картографиране определя как всеки от тях се насочва към басейна ти.",
+    "anthropicRefuse": "Отказ на имена Claude без модел",
+    "anthropicRefuseHint": "Когато семейство по-горе е на Авто, се връща грешка вместо отговор от друг модел.",
     "familyDefault": "По подразбиране",
     "familyOpus": "Опус",
     "familySonnet": "Сонет",
@@ -1238,7 +1254,8 @@
     "lt": "Lietuvių",
     "zh-TW": "中文 (繁體)",
     "pt-PT": "Português (Portugal)",
-    "ka": "ქართული"
+    "ka": "ქართული",
+    "kk": "Қазақша"
   },
   "errors": {
     "boundaryTitle": "Нещо се обърка",
@@ -1315,7 +1332,9 @@
       "intro": "Свържете инструменти за програмиране към един шлюз за безплатни модели с генерирана конфигурация и безопасно архивиране.",
       "all": "Агенти",
       "find": "Search",
-      "cursor": "The AI-first editor; it calls through Cursor's cloud, so it needs a public URL."
+      "cursor": "The AI-first editor; it calls through Cursor's cloud, so it needs a public URL.",
+      "shared": "Настолното приложение ChatGPT използва същите настройки, затова и то преминава към FreeLLMAPI. Можете да отмените това тук по всяко време.",
+      "undone": "Предишните ви настройки са върнати. Рестартирайте {name} и настолното приложение ChatGPT, ако са отворени."
     },
     "descriptions": {
       "claude": "Anthropic's terminal agent: it plans, edits files, and runs commands in your repo.",
@@ -1514,5 +1533,16 @@
     "keyPausedUntil": "На пауза до {time}",
     "keyPaused": "На пауза (лимити)",
     "groupPaused": "{count} на пауза"
+  },
+  "agentLink": {
+    "title": "Свързване на агент",
+    "body": "{client} на този компютър иска да използва вашия рутер FreeLLMAPI.",
+    "code": "Проверете дали агентът ви показва същия код:",
+    "access": "Одобрението му дава вашия единен API ключ и включва MCP сървъра. Той не може да вижда ключовете ви за доставчици.",
+    "approve": "Одобряване",
+    "deny": "Отказ",
+    "approved": "Свързано. Върнете се към агента си, за да продължите.",
+    "denied": "Заявката е отказана. Нищо не беше споделено.",
+    "expired": "Тази заявка е изтекла или вече е използвана. Помолете агента си да се свърже отново."
   }
 }

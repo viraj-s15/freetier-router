@@ -1,3 +1,4 @@
+import { checkSixtyDbPlan, SIXTY_DB_URL, SixtyDbError } from '../providers/sixtydb.js';
 import { nyckelCredentials } from '../providers/cloudinary-nyckel.js';
 import { reserveMonthlyCalls } from './specialist-allowance.js';
 import { getDb } from '../db/index.js';
@@ -6,6 +7,7 @@ import { isToolcallDecision } from '../lib/specialist-ids.js';
 import { BEATAPI_BASE_URL } from '../providers/beatapi.js';
 import { APINEX_BASE_URL } from '../providers/apinex.js';
 import { BLOCKRUN_BASE_URL } from '../providers/blockrun.js';
+import { ELECTRONHUB_BASE_URL } from '../providers/electronhub.js';
 import { SILVR_BASE_URL } from '../providers/silvr.js';
 import { tanodLabels, tanodStatus } from '../providers/tanod.js';
 import { parseRetryAfterMs, parseStatedRetryMs } from '../providers/base.js';
@@ -234,9 +236,13 @@ async function upstream(url: string, platform: string, init: RequestInit, signal
     FETCH_TIMEOUT_MS,
   );
   if (!res.ok) {
-    if (platform === 'nyckel') {
+    if (platform === '60db' || platform === 'electronhub') {
       await res.body?.cancel();
-      throw new DecisionError('Nyckel request failed (' + res.status + ')', res.status, undefined, parseRetryAfterMs(res.headers.get('retry-after')));
+      throw new DecisionError(platform + ' decision failed (' + res.status + ')', res.status, undefined, parseRetryAfterMs(res.headers.get('retry-after')));
+    }
+    if (platform === 'nyckel' || platform === 'apiverve') {
+      await res.body?.cancel();
+      throw new DecisionError((platform === 'nyckel' ? 'Nyckel' : 'APIVerve') + ' request failed (' + res.status + ')', res.status, undefined, parseRetryAfterMs(res.headers.get('retry-after')));
     }
     if (platform === 'silvr' || platform === 'nutrient') {
       await res.body?.cancel();
@@ -309,17 +315,63 @@ function toolcallAdapter(platform: 'kilo' | 'openrouter'): Adapter {
     return {answers:{[id]:{type:'choice',choice:selected.label}},usage:usageOf({input_tokens:j.usage?.prompt_tokens,output_tokens:j.usage?.completion_tokens})};
   };
 }
+function sentimentQuestion(body: DecisionRequest, name: string) {
+  const entries = Object.entries(body.questions);
+  const [id, q] = entries[0] ?? [];
+  const labels = ['positive', 'negative', 'neutral'];
+  if (typeof body.state !== 'string' || !body.state.trim() ||
+      entries.length !== 1 || !id || q?.type !== 'choice' || q.instructions !== 'Classify sentiment' ||
+      !q.criteria || typeof q.criteria !== 'object' || Array.isArray(q.criteria) ||
+      Object.keys(q.criteria).length !== 3 || !Object.entries(q.criteria).every(([k,v]) => labels.includes(k) && v === null)) {
+    throw new DecisionError(name + ' accepts text and one choice: "Classify sentiment" with positive, negative and neutral set to null', 400);
+  }
+  return { id, labels, text: body.state };
+}
+
 const ADAPTERS: Record<string, Adapter> = {
-  nyckel: async (cred, modelId, body, signal) => {
-    const entries = Object.entries(body.questions);
-    const [id, q] = entries[0] ?? [];
-    const labels = ['positive', 'negative', 'neutral'];
-    if (modelId !== 'text-sentiment-analyzer' || typeof body.state !== 'string' || !body.state.trim() ||
-        entries.length !== 1 || !id || q?.type !== 'choice' || q.instructions !== 'Classify sentiment' ||
-        !q.criteria || typeof q.criteria !== 'object' || Array.isArray(q.criteria) ||
-        Object.keys(q.criteria).length !== 3 || !Object.entries(q.criteria).every(([k,v]) => labels.includes(k) && v === null)) {
-      throw new DecisionError('Nyckel accepts text and one choice: "Classify sentiment" with positive, negative and neutral set to null', 400);
+  electronhub: async (cred, model, body, signal) => {
+    if (model !== 'jev') throw new DecisionError('Unsupported ElectronHub decision model', 400);
+    const json = await upstream(`${ELECTRONHUB_BASE_URL}/decisions`, 'electronhub', {
+      method: 'POST', redirect: 'error',
+      headers: { Authorization: `Bearer ${cred.key}`, 'Content-Type': 'application/json' },
+      body: JSON.stringify({ model, state: body.state, questions: body.questions }),
+    }, signal);
+    return checkedDecisionResult(json, 'electronhub', model, body);
+  },
+  '60db': async (cred, modelId, body, signal) => {
+    if (modelId !== '60db-judge-model-v1') throw new DecisionError('Unsupported 60db decision model', 400);
+    try { await checkSixtyDbPlan(cred.key, signal); }
+    catch (e) {
+      if (e instanceof SixtyDbError) throw new DecisionError(e.message, e.status);
+      throw e;
     }
+    const result = await upstream(SIXTY_DB_URL + '/v1/systemone', '60db', {
+      method: 'POST', redirect: 'error',
+      headers: { Authorization: 'Bearer ' + cred.key, 'Content-Type': 'application/json' },
+      body: JSON.stringify({ model: modelId, state: body.state, questions: body.questions }),
+    }, signal);
+    return checkedDecisionResult(result, '60db', modelId, body);
+  },
+  apiverve: async (cred, modelId, body, signal) => {
+    if (modelId !== 'sentimentanalysis') throw new DecisionError('Unsupported APIVerve decision', 400);
+    const { id, text } = sentimentQuestion(body, 'APIVerve');
+    const result = await upstream('https://api.apiverve.com/v1/sentimentanalysis', 'apiverve', {
+      method: 'POST', redirect: 'error',
+      headers: { 'X-API-Key': cred.key, 'Content-Type': 'application/json' },
+      body: JSON.stringify({ text }),
+    }, signal) as { status?: string; error?: unknown; data?: { sentiment?: number; isNegative?: boolean; isPositive?: boolean } };
+    const score = result?.data?.sentiment;
+    if (result?.status !== 'ok' || result.error || typeof score !== 'number' || !Number.isFinite(score) ||
+        result.data?.isPositive !== (score > 0) || result.data?.isNegative !== (score < 0)) {
+      throw new DecisionError('Invalid APIVerve sentiment response', 502);
+    }
+    // Polarity is not a calibrated probability. Do not invent a confidence.
+    const choice = score > 0 ? 'positive' : score < 0 ? 'negative' : 'neutral';
+    return { answers: { [id]: { type: 'choice', choice } }, usage: { input_tokens: 0, output_tokens: 0 } };
+  },
+  nyckel: async (cred, modelId, body, signal) => {
+    if (modelId !== 'text-sentiment-analyzer') throw new DecisionError('Unsupported Nyckel decision', 400);
+    const { id, labels } = sentimentQuestion(body, 'Nyckel');
     const auth = nyckelCredentials(cred.key);
     if (!auth) throw new DecisionError('Invalid Nyckel credential format', 401);
     const { client_id, client_secret, functionId } = auth;
@@ -429,7 +481,7 @@ const ADAPTERS: Record<string, Adapter> = {
   // Gemini Decisions uses input (not System One's state) and reports usage
   // under total_input_tokens. It is not a generateContent/chat model.
   google: async (cred, modelId, body, signal) => {
-    if (modelId !== 'gemini-decision-1') throw new DecisionError('Unsupported Google decision model', 400);
+    if (!['gemini-decision-1', 'gemini-decision-2'].includes(modelId)) throw new DecisionError('Unsupported Google decision model', 400);
     const json = await upstream('https://generativelanguage.googleapis.com/v1beta/decisions', 'google', {
       method: 'POST', redirect: 'error',
       headers: { 'x-goog-api-key': cred.key, 'Content-Type': 'application/json' },
@@ -906,7 +958,7 @@ function hasUsableKey(platform: string): boolean {
  *  any key of platform 'custom', so it checks that key specifically. */
 export function decisionsAvailable(): boolean {
   return allDecisionRows().some(r => {
-    if (r.enabled !== 1 || r.platform === 'nyckel' || isClairic(r.model_id) || !ADAPTERS[r.platform]) return false;
+    if (r.enabled !== 1 || r.platform === 'nyckel' || r.platform === 'apiverve' || isClairic(r.model_id) || !ADAPTERS[r.platform]) return false;
     if (r.platform === 'custom') {
       if (r.key_id == null) return false;
       return !!getDb()
@@ -1008,7 +1060,7 @@ function decisionChain(model: string | undefined, skipPlatforms?: ReadonlySet<st
     if (!pinned) throw new DecisionError('Decision model is unavailable or turned off', 400);
     return [pinned];
   }
-  if (!model || model === 'auto') return enabled.filter(r => r.platform !== 'nyckel' && r.platform !== 'meganova' && !skipPlatforms?.has(r.platform));
+  if (!model || model === 'auto') return enabled.filter(r => r.platform !== 'nyckel' && r.platform !== 'apiverve' && r.platform !== 'meganova' && !skipPlatforms?.has(r.platform));
   const pinned = enabled.filter(r => r.model_id === model);
   if (pinned.length === 0) {
     const known = allDecisionRows().some(r => r.model_id === model);

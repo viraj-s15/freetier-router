@@ -70,7 +70,8 @@
     "oidcErrorUnverifiedEmail": "Your identity provider must verify your email address before signing in.",
     "oidcErrorNoAccount": "No matching account exists and automatic account creation is disabled.",
     "oidcErrorFailed": "Single sign-on failed. Please try again.",
-    "serverUnreachableNotice": "ସର୍ଭର ପର୍ଯ୍ୟନ୍ତ ପହଞ୍ଚି ହେଉନାହିଁ। ଏହି ପୃଷ୍ଠାରେ ଆପଣଙ୍କ କାମ ରହିବ।"
+    "serverUnreachableNotice": "ସର୍ଭର ପର୍ଯ୍ୟନ୍ତ ପହଞ୍ଚି ହେଉନାହିଁ। ଏହି ପୃଷ୍ଠାରେ ଆପଣଙ୍କ କାମ ରହିବ।",
+    "reauthProxyTitle": "ପ୍ରକ୍ସି ବଦଳାଇବାକୁ ଆପଣଙ୍କ ପାସୱାର୍ଡ ଦିଅନ୍ତୁ"
   },
   "common": {
     "save": "ସଞ୍ଚୟ କରନ୍ତୁ",
@@ -102,6 +103,7 @@
     "success": "ସଫଳତା",
     "failures": "ବିଫଳତା",
     "dismiss": "ବରଖାସ୍ତ କରନ୍ତୁ",
+    "undo": "Undo",
     "status": "ସ୍ଥିତି"
   },
   "settings": {
@@ -189,6 +191,8 @@
     "injectSystemDateAlways": "Always",
     "readyOnlyModels": "କେବଳ ବର୍ତ୍ତମାନ ଚାଲିପାରୁଥିବା ମଡେଲ ଦେଖାନ୍ତୁ",
     "readyOnlyModelsHelp": "ମଡେଲ ତାଲିକା ଲୋଡ କରୁଥିବା ଆପ୍, ଯେପରି Open WebUI, କେବଳ ସେହି ମଡେଲ ଦେଖିବେ ଯାହା ବର୍ତ୍ତମାନ ଅନୁରୋଧ ନେଇପାରିବ। ମଡେଲ ପ୍ରସ୍ତୁତ ହେବା ମାତ୍ରେ ପୁଣି ଦେଖାଯିବ। ଆପ୍ ଏବେ ବି ସମ୍ପୂର୍ଣ୍ଣ ତାଲିକା ମାଗିପାରିବ।",
+    "keepPartialAnswers": "ଅଧା ଉତ୍ତର ରଖନ୍ତୁ",
+    "keepPartialAnswersHelp": "ଷ୍ଟ୍ରିମ ହେଉଥିବା ଚାଟ ଉତ୍ତର ମଝିରେ କୌଣସି ପ୍ରଦାନକାରୀ ବିଫଳ ହେଲେ, ଉତ୍ତରଟି ତ୍ରୁଟି ବଦଳରେ ଏପର୍ଯ୍ୟନ୍ତ ଆସିଥିବା ଲେଖାରେ ଶେଷ ହୁଏ। କେବଳ /v1/chat/completions ପାଇଁ।",
     "updateNowSlow": "ସାଧାରଣ ଠାରୁ ଅଧିକ ସମୟ ଲାଗୁଛି। ସରିଲେ ପୃଷ୍ଠା ପୁଣି ଲୋଡ୍ ହେବ।"
   },
   "models": {
@@ -309,9 +313,14 @@
     "bulkToggle": "Enable or disable every shown model",
     "enableAll": "Enable all",
     "disableAll": "Disable all",
-    "enableAllHint": "Turn on every model shown, then Save",
-    "disableAllHint": "Turn off every model shown, then Save",
+    "enableAllHint": "Turn on every model shown",
+    "disableAllHint": "Turn off every model shown",
     "enabledOfShown": "{enabled} of {shown} shown models are in the chain",
+    "bulkConfirmEnable": "Enable {count} models shown?",
+    "bulkConfirmDisable": "Disable {count} models shown?",
+    "bulkConfirmScope": "Only the models shown in the list change. All other models stay as they are.",
+    "bulkEnabledDone": "Enabled {count} models.",
+    "bulkDisabledDone": "Disabled {count} models.",
     "egressHeading": "ନେଟୱର୍କ ମାର୍ଗ",
     "egressInherit": "ଡିଫଲ୍ଟ ବ୍ୟବହାର",
     "egressDirect": "ସିଧାସଳଖ ସଂଯୋଗ",
@@ -344,6 +353,11 @@
     "cooldownCeiling10m": "10 ମିନିଟ୍",
     "cooldownCeiling1h": "1 ଘଣ୍ଟା",
     "cooldownCeiling6h": "6 ଘଣ୍ଟା",
+    "maxConcurrencyPerKey": "ପ୍ରତି କୀ ପାଇଁ ଏକା ସମୟରେ ସର୍ବାଧିକ ଅନୁରୋଧ",
+    "maxConcurrencyPerKeyHint": "ଗୋଟିଏ କୀ ଏକା ସମୟରେ କେତେ ଅନୁରୋଧ ଚଲାଇପାରିବ। କୀ ବ୍ୟସ୍ତ ଥିଲେ ଅନ୍ୟ ଏକ ଖାଲି ମଡେଲ ଉତ୍ତର ଦିଏ। କୌଣସିଟି ଖାଲି ନଥିଲେ ଅନୁରୋଧ 30 ସେକେଣ୍ଡ ପର୍ଯ୍ୟନ୍ତ ଅପେକ୍ଷା କରେ।",
+    "maxConcurrencyPerKeyDefault": "ଡିଫଲ୍ଟ",
+    "maxConcurrencyPerKeyUnlimited": "ଅସୀମିତ",
+    "maxConcurrencyPerKeyAdd": "ଗୋଟିଏ ପ୍ରଦାତାଙ୍କୁ ସୀମିତ କରନ୍ତୁ",
     "moreOptions": "ଅଧିକ ବିକଳ୍ପ",
     "peakActive": "(ବ୍ୟସ୍ତ ସମୟ)",
     "peakActiveHint": "ବ୍ୟସ୍ତ-ସମୟ ସମନ୍ୱୟ ବର୍ତ୍ତମାନ ସକ୍ରିୟ, ତେଣୁ ଏଗୁଡ଼ିକ ପ୍ରିସେଟର ନିଜସ୍ୱ ଓଜନ ନୁହେଁ: ବେଗ ଓଜନର 60% ବିଶ୍ୱସନୀୟତାକୁ ସ୍ଥାନାନ୍ତରିତ ହୋଇଛି।",
@@ -466,6 +480,8 @@
     "anthropicSave": "ମ୍ୟାପିଂ ସଞ୍ଚୟ କରନ୍ତୁ",
     "anthropicSaved": "ସଞ୍ଚୟ ହୋଇଛି",
     "anthropicNote": "Anthropic ଗ୍ରାହକମାନେ ସେମାନଙ୍କର ବିଲ୍ଟ-ଇନ୍ Claude ମଡେଲ୍ ନାମ ରଖନ୍ତି; ଉପରୋକ୍ତ ମ୍ୟାପିଂ ସ୍ଥିର କରେ ଯେ ପ୍ରତ୍ୟେକ କିପରି ଆପଣଙ୍କ ପୁଲ୍ ଭିତରକୁ ଯିବେ ।",
+    "anthropicRefuse": "ମଡେଲ୍ ନଥିବା Claude ନାମ ପ୍ରତ୍ୟାଖ୍ୟାନ କରନ୍ତୁ",
+    "anthropicRefuseHint": "ଉପରର କୌଣସି ପରିବାର ଅଟୋରେ ଥିଲେ, ଅନ୍ୟ ମଡେଲର ଉତ୍ତର ବଦଳରେ ତ୍ରୁଟି ଫେରାନ୍ତୁ।",
     "familyDefault": "ଡିଫଲ୍ଟ",
     "familyOpus": "ଓପସ୍",
     "familySonnet": "ସନେଟ",
@@ -1238,7 +1254,8 @@
     "lt": "Lietuvių",
     "zh-TW": "中文 (繁體)",
     "pt-PT": "Português (Portugal)",
-    "ka": "ქართული"
+    "ka": "ქართული",
+    "kk": "Қазақша"
   },
   "errors": {
     "boundaryTitle": "କିଛି ଭୁଲ୍ ହୋଇଛି",
@@ -1315,7 +1332,9 @@
       "intro": "କୋଡିଂ ଉପକରଣଗୁଡ଼ିକୁ ସୃଷ୍ଟି କରାଯାଇଥିବା, ବ୍ୟାକଅପ୍-ସୁରକ୍ଷିତ କନଫିଗରେସନ୍ ସହିତ ଗୋଟିଏ ମାଗଣା-ମଡେଲ ଗେଟୱେ ସହ ସଂଯୋଗ କରନ୍ତୁ।",
       "all": "ଏଜେଣ୍ଟଗୁଡ଼ିକ",
       "find": "Search",
-      "cursor": "The AI-first editor; it calls through Cursor's cloud, so it needs a public URL."
+      "cursor": "The AI-first editor; it calls through Cursor's cloud, so it needs a public URL.",
+      "shared": "ChatGPT ଡେସ୍କଟପ୍ ଆପ୍ ମଧ୍ୟ ଏହି ସେଟିଂସ୍ ବ୍ୟବହାର କରେ, ତେଣୁ ସେ ମଧ୍ୟ FreeLLMAPI କୁ ଯିବ। ଆପଣ ଏହାକୁ ଏଠାରେ ଯେକୌଣସି ସମୟରେ ପୂର୍ବବତ୍ କରିପାରିବେ।",
+      "undone": "ଆପଣଙ୍କ ପୂର୍ବ ସେଟିଂସ୍ ଫେରିଆସିଛି। {name} ଓ ChatGPT ଡେସ୍କଟପ୍ ଆପ୍ ଖୋଲା ଥିଲେ ପୁଣି ଆରମ୍ଭ କରନ୍ତୁ।"
     },
     "descriptions": {
       "claude": "Anthropic's terminal agent: it plans, edits files, and runs commands in your repo.",
@@ -1514,5 +1533,16 @@
     "keyPausedUntil": "{time} ପର୍ଯ୍ୟନ୍ତ ବିରତି",
     "keyPaused": "ମାଗଣା ସୀମା ଯୋଗୁଁ ବିରତି",
     "groupPaused": "{count} ବିରତିରେ"
+  },
+  "agentLink": {
+    "title": "ଏକ ଏଜେଣ୍ଟ ସଂଯୋଗ କରନ୍ତୁ",
+    "body": "ଏହି କମ୍ପ୍ୟୁଟରରେ ଥିବା {client} ଆପଣଙ୍କ FreeLLMAPI ରାଉଟର ବ୍ୟବହାର କରିବାକୁ ଚାହେଁ।",
+    "code": "ଆପଣଙ୍କ ଏଜେଣ୍ଟ ସମାନ କୋଡ୍ ଦେଖାଉଛି କି ନାହିଁ ଯାଞ୍ଚ କରନ୍ତୁ:",
+    "access": "ଅନୁମୋଦନ କଲେ ଏହାକୁ ଆପଣଙ୍କ ଏକୀକୃତ API କୀ ମିଳିବ ଏବଂ MCP ସର୍ଭର ଚାଲୁ ହେବ। ଏହା ଆପଣଙ୍କ ପ୍ରଦାତା କୀଗୁଡ଼ିକୁ ଦେଖିପାରିବ ନାହିଁ।",
+    "approve": "ଅନୁମୋଦନ କରନ୍ତୁ",
+    "deny": "ପ୍ରତ୍ୟାଖ୍ୟାନ କରନ୍ତୁ",
+    "approved": "ସଂଯୁକ୍ତ ହୋଇଛି। ଜାରି ରଖିବାକୁ ଆପଣଙ୍କ ଏଜେଣ୍ଟକୁ ଫେରନ୍ତୁ।",
+    "denied": "ଅନୁରୋଧ ପ୍ରତ୍ୟାଖ୍ୟାନ ହେଲା। କିଛି ସେୟାର ହୋଇନାହିଁ।",
+    "expired": "ଏହି ଅନୁରୋଧର ସମୟ ସମାପ୍ତ ହୋଇଛି କିମ୍ବା ପୂର୍ବରୁ ବ୍ୟବହୃତ ହୋଇଛି। ଆପଣଙ୍କ ଏଜେଣ୍ଟକୁ ପୁଣି ସଂଯୋଗ କରିବାକୁ କୁହନ୍ତୁ।"
   }
 }
